@@ -86,7 +86,9 @@ Buttons, palette and future shortcuts all run `executeSpec(spec, context)`: chec
 
 **Teardown** uses `registerEvent()` and `registerDomEvent()` for workspace and document listeners. `ViewToolbar` is not a Component, so it cancels its own rAF handle and each surface disconnects its own `ResizeObserver` in `destroy()`.
 
-**Deferred views** are never force-loaded for pre-rendering; `active-leaf-change` awaits `loadIfDeferred()` first. `editor-change` triggers only a coalesced state refresh, layout events one coalesced rediscovery. Context accepts only an editing-mode `MarkdownView`, so Reading view, Canvas and settings windows cannot invoke editor commands.
+**Deferred views** are never force-loaded for pre-rendering; `active-leaf-change` awaits `loadIfDeferred()` first. `editor-change` triggers only a coalesced state refresh, layout events one coalesced rediscovery. Context is an editing-mode `MarkdownView`, or the workspace's `activeEditor` for a Canvas card, so Reading view and settings windows cannot invoke editor commands.
+
+**Canvas** gets a Following-only toolbar. Its card editor lives in an iframe: `positionFollowing` reads the focused frame's selection and scales its rect by the board zoom; the undocumented `editor-selection-change` workspace event stands in for the frame's `selectionchange`, and a `MutationObserver` on the board's `style` follows pan and zoom.
 
 **Multi-window:** one lightweight listener set per `Document`, tracked in a `Set` held strongly — a settings change has to reach every window — and dropped on `window-close`.
 

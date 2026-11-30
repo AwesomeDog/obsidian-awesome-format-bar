@@ -1,5 +1,6 @@
 import type { Extension } from "@codemirror/state";
 import {
+  ItemView,
   MarkdownView,
   Notice,
   Platform,
@@ -7,6 +8,7 @@ import {
   addIcon,
   getLanguage,
   type Editor,
+  type Events,
   type MarkdownFileInfo,
   type Menu,
 } from "obsidian";
@@ -141,7 +143,7 @@ const TABLE_COLUMN_DELETE = [
 export default class AwesomeFormatBarPlugin extends Plugin {
   settings: Settings = structuredClone(DEFAULT_SETTINGS);
 
-  private readonly toolbars = new Map<MarkdownView, ViewToolbar>();
+  private readonly toolbars = new Map<ItemView, ViewToolbar>();
 
   /** Pop-out windows bind their own; `window-close` unbinds theirs. */
   private readonly boundDocuments = new Map<Document, () => void>();
@@ -177,6 +179,12 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on("window-open", reload));
     this.registerEvent(
       this.app.workspace.on("editor-change", () => this.queueRefresh()),
+    );
+    // Undocumented; a Canvas card edits in an iframe the document never hears.
+    this.registerEvent(
+      (this.app.workspace as Events).on("editor-selection-change", () =>
+        this.queueRefresh(),
+      ),
     );
     this.registerEvent(
       this.app.workspace.on("editor-menu", (menu, editor, info) =>
@@ -254,12 +262,15 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     const active = this.app.workspace.getActiveViewOfType(MarkdownView)?.leaf;
     if (active?.isDeferred) await active.loadIfDeferred();
 
-    const views = new Set<MarkdownView>();
+    const views = new Set<ItemView>();
     this.app.workspace.iterateAllLeaves((leaf) => {
       if (leaf.isDeferred) return;
-      if (!(leaf.view instanceof MarkdownView)) return;
-      this.bindDocument(leaf.view.contentEl.ownerDocument);
-      if (leaf.view.getMode() === "source") views.add(leaf.view);
+      const view = leaf.view;
+      if (!(view instanceof ItemView)) return;
+      const isNote = view instanceof MarkdownView;
+      if (!isNote && view.getViewType() !== "canvas") return;
+      this.bindDocument(view.contentEl.ownerDocument);
+      if (!isNote || view.getMode() === "source") views.add(view);
     });
 
     for (const [view, toolbar] of this.toolbars) {
@@ -362,15 +373,22 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     return { padWidth: this.settings.padCellWidthWithSpaces };
   }
 
-  private createHost(view: MarkdownView): ToolbarHost {
+  private createHost(view: ItemView): ToolbarHost {
     const settings = (): Settings => this.settings;
+    const note = view instanceof MarkdownView ? view : undefined;
+    // A Canvas card has no view: its editor is the active one while this is.
+    const target = (): MarkdownFileInfo | null => {
+      if (note) return note.getMode() === "source" ? note : null;
+      const active = this.app.workspace.getActiveViewOfType(ItemView) === view;
+      return active ? this.app.workspace.activeEditor : null;
+    };
     return {
       containerEl: view.contentEl,
       execute: (spec: CommandSpec, optionValue?: string): void => {
-        void this.execute(spec, view, optionValue);
+        void this.execute(spec, note, optionValue);
       },
       focusEditor: (): void => {
-        if (view.getMode() === "source") view.editor.focus();
+        target()?.editor?.focus();
       },
       charUsage: (): Readonly<Record<string, number>> =>
         this.settings.charUsage,
@@ -396,18 +414,18 @@ export default class AwesomeFormatBarPlugin extends Plugin {
           ? t("Stop Recording · {time}", { time: recordingClock() })
           : spec.name,
       get positions(): readonly ToolbarPosition[] {
-        return enabledToolbarPositions(settings(), Platform.isMobile);
+        const all = enabledToolbarPositions(settings(), Platform.isMobile);
+        // Top and Fixed would frame the whole board, not the card being edited.
+        return note ? all : all.filter((position) => position === "following");
       },
       pinnedSpecs: (): CommandSpec[] => this.pinnedSpecs(),
       pinnedCommands: (): readonly PinnedCommand[] => this.settings.pinned,
       editPinned: (): void => this.openPinnedManager(),
       state: (): ToolbarState => {
         // Conditions come from the owning view, not the active one.
-        const editable = view.getMode() === "source";
-        const conditions = runConditions(
-          this.app,
-          editable ? view.editor : null,
-        );
+        const info = target();
+        const editor = info?.editor ?? null;
+        const conditions = runConditions(this.app, editor);
         const focusedEl = view.contentEl.ownerDocument.activeElement;
         // Mirrors Obsidian's title/properties gate; CSS survives pop-out realms.
         const inTitleOrProperties =
@@ -416,8 +434,8 @@ export default class AwesomeFormatBarPlugin extends Plugin {
             ".metadata-container, .inline-title, .view-header-title",
           ) !== null;
         const active =
-          editable && !inTitleOrProperties
-            ? activeFormatCommands(this.app, view.editor, view)
+          info && editor && !inTitleOrProperties
+            ? activeFormatCommands(this.app, editor, info)
             : new Set<string>();
         return {
           inTable: conditions.inTable,
@@ -427,7 +445,9 @@ export default class AwesomeFormatBarPlugin extends Plugin {
             (spec.id === "format-painter" && this.painter !== null) ||
             (spec.id === "show-whitespace" && this.settings.showWhitespace) ||
             (spec.id === "typewriter-mode" && isTypewriterModeEnabled()) ||
-            (spec.id === "zen-mode" && isZenModeOn(view)) ||
+            (spec.id === "zen-mode" &&
+              note !== undefined &&
+              isZenModeOn(note)) ||
             (spec.id === "focus-mode" && isFocusModeOn(this.app)) ||
             // A recording runs app-wide, so every bar lights, not just this one.
             (spec.id === "record-audio" && isRecording(this.app)) ||

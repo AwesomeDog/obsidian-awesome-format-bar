@@ -50,6 +50,8 @@ The three positions are not mutually exclusive: each can be toggled independentl
 
 Defaults: Top only. Turning every position off keeps it off.
 
+In a Canvas text card only Following renders: Top and Fixed would frame the whole board, not the card.
+
 ### Layouts
 
 **Ribbon** — six tabs (Home, Insert, View, Table, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.

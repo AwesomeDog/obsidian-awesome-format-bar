@@ -40,6 +40,7 @@ export class ToolbarSurface {
   private readonly host: ToolbarHost;
   private readonly position: ToolbarPosition;
   private readonly observer: ResizeObserver | null = null;
+  private readonly boardObserver: MutationObserver | null = null;
   private activeTab: TabId = "home";
   private wasInTable = false;
   private autoSwitched = false;
@@ -66,6 +67,13 @@ export class ToolbarSurface {
     else this.renderCompact();
     if (position === "following") this.el.hide();
 
+    // Canvas pans and zooms by restyling its board, frame by frame, with no event.
+    const board = host.containerEl.querySelector(".canvas");
+    if (position === "following" && board) {
+      this.boardObserver = new MutationObserver(() => this.positionFollowing());
+      this.boardObserver.observe(board, { attributeFilter: ["style"] });
+    }
+
     if (!ribbon) {
       // The view is watched too, or widening it never unfolds.
       this.observer = new ResizeObserver(() => this.layoutCompact(true));
@@ -76,6 +84,7 @@ export class ToolbarSurface {
 
   destroy(): void {
     this.observer?.disconnect();
+    this.boardObserver?.disconnect();
     this.el.remove();
   }
 
@@ -424,11 +433,15 @@ export class ToolbarSurface {
 
   private positionFollowing(): void {
     const doc = this.el.ownerDocument;
-    const selection = doc.defaultView?.getSelection();
+    // A Canvas card edits in an iframe, so the selection is the frame's own.
+    const focused = doc.activeElement;
+    const frame = focused?.instanceOf(HTMLIFrameElement) ? focused : null;
+    // Null for a cross-origin frame, such as a web page card.
+    const selection = (frame ? frame.contentDocument : doc)?.getSelection();
     const range =
       selection && !selection.isCollapsed ? selection.getRangeAt(0) : null;
     const container = this.host.containerEl;
-    if (!range || !container.contains(range.commonAncestorContainer)) {
+    if (!range || !container.contains(frame ?? range.commonAncestorContainer)) {
       this.el.hide();
       return;
     }
@@ -437,7 +450,9 @@ export class ToolbarSurface {
     const box = container.getBoundingClientRect();
     const originX = box.left + container.clientLeft;
     const originY = box.top + container.clientTop;
-    const target = range.getBoundingClientRect();
+    const target = frame
+      ? frameRect(frame, range.getBoundingClientRect())
+      : range.getBoundingClientRect();
     const size = this.el.getBoundingClientRect();
     const above = target.top - originY - size.height - FOLLOWING_GAP;
     const below = target.bottom - originY + FOLLOWING_GAP;
@@ -454,4 +469,16 @@ export class ToolbarSurface {
     this.el.style.top = `${top}px`;
     this.el.style.left = `${Math.min(Math.max(SIDE_MARGIN, centered), limit)}px`;
   }
+}
+
+/** Lifts a rect out of an iframe; Canvas zoom scales the frame, not its inside. */
+function frameRect(frame: HTMLIFrameElement, inner: DOMRect): DOMRect {
+  const outer = frame.getBoundingClientRect();
+  const scale = frame.offsetWidth ? outer.width / frame.offsetWidth : 1;
+  return new DOMRect(
+    outer.left + inner.left * scale,
+    outer.top + inner.top * scale,
+    inner.width * scale,
+    inner.height * scale,
+  );
 }
