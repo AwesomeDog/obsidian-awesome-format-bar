@@ -297,6 +297,11 @@ export default {
   "Capitalize Each Word":
     "Mettre en majuscule la première lettre de chaque mot",
   "tOGGLE cASE": "iNVERSER lA cASSE",
+  "Sentence case": "Majuscule en début de phrase",
+  "Half-width": "En demi-chasse",
+  "Full-width": "En pleine chasse",
+  Hiragana: "Hiragana",
+  Katakana: "Katakana",
   Default: "Par défaut",
   Serif: "Serif",
   "Sans Serif": "Sans-serif",

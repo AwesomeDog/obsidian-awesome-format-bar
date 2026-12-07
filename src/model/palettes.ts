@@ -277,4 +277,9 @@ export const CASE_OPTIONS = [
   { label: "PascalCase", mode: "pascal" },
   { label: "snake_case", mode: "snake" },
   { label: "kebab-case", mode: "kebab" },
+  { label: "Sentence case", mode: "sentence" },
+  { label: "Half-width", mode: "half" },
+  { label: "Full-width", mode: "full" },
+  { label: "Hiragana", mode: "hiragana" },
+  { label: "Katakana", mode: "katakana" },
 ] as const;

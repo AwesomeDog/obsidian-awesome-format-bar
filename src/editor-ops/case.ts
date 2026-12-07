@@ -1,3 +1,9 @@
+import {
+  toFullwidthKana,
+  toHalfwidthKana,
+  toHiragana,
+  toKatakana,
+} from "./kana";
 import { transformRanges, type Plan, type Range } from "./plan";
 
 export type CaseMode =
@@ -8,11 +14,19 @@ export type CaseMode =
   | "camel"
   | "pascal"
   | "snake"
-  | "kebab";
+  | "kebab"
+  | "sentence"
+  | "half"
+  | "full"
+  | "hiragana"
+  | "katakana";
 
 type JoinMode = "camel" | "pascal" | "snake" | "kebab";
 
 const WORD = /\p{L}[\p{L}\p{M}\p{Nd}'’]*/gu;
+const SENTENCE_START = /(^[^\S\n]*|[.!?。！？]\s*)([\p{Ll}])/gmu;
+/** Fullwidth ASCII and halfwidth ASCII sit exactly 0xFEE0 codepoints apart. */
+const WIDTH_OFFSET = 0xfee0;
 
 /** Splits on separators and humps: `foo barBaz` -> `["foo", "bar", "Baz"]`. */
 function splitWords(text: string): string[] {
@@ -41,6 +55,33 @@ function joinWords(words: readonly string[], mode: JoinMode): string {
   }
 }
 
+function sentenceCase(text: string): string {
+  return text
+    .toLocaleLowerCase("en-US")
+    .replace(
+      SENTENCE_START,
+      (_, lead: string, char: string) => lead + char.toLocaleUpperCase("en-US"),
+    );
+}
+
+function convertWidth(text: string, mode: "half" | "full"): string {
+  if (mode === "half")
+    return toHalfwidthKana(
+      text
+        .replace(/[\uFF01-\uFF5E]/g, (char) =>
+          String.fromCharCode(char.charCodeAt(0) - WIDTH_OFFSET),
+        )
+        .replace(/\u3000/g, " "),
+    );
+  return toFullwidthKana(
+    text
+      .replace(/[\u0021-\u007E]/g, (char) =>
+        String.fromCharCode(char.charCodeAt(0) + WIDTH_OFFSET),
+      )
+      .replace(/ /g, "\u3000"),
+  );
+}
+
 export function convertCase(text: string, mode: CaseMode): string {
   switch (mode) {
     case "upper":
@@ -64,6 +105,15 @@ export function convertCase(text: string, mode: CaseMode): string {
     case "snake":
     case "kebab":
       return joinWords(splitWords(text), mode);
+    case "sentence":
+      return sentenceCase(text);
+    case "half":
+    case "full":
+      return convertWidth(text, mode);
+    case "hiragana":
+      return toHiragana(text);
+    case "katakana":
+      return toKatakana(text);
   }
 }
 

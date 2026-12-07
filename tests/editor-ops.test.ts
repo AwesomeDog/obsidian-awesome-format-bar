@@ -68,6 +68,7 @@ import {
   styleValue,
 } from "../src/editor-ops/spans";
 import { formatDate, formatDateTime } from "../src/editor-ops/text";
+import { CASE_OPTIONS } from "../src/model/palettes";
 
 function run(doc: string, plan: Plan): string {
   return applyChanges(doc, plan.changes);
@@ -646,12 +647,88 @@ describe("case", () => {
     expect(convertCase("Hello", "lower")).toBe("hello");
     expect(convertCase("hello wORLD", "capitalize")).toBe("Hello World");
     expect(convertCase("Hello", "toggle")).toBe("hELLO");
+    expect(convertCase("hello WORLD. aGAIN! last?", "sentence")).toBe(
+      "Hello world. Again! Last?",
+    );
+    expect(convertCase("FIRST LINE\nSECOND LINE", "sentence")).toBe(
+      "First line\nSecond line",
+    );
+    expect(convertCase("  HELLO\u3002aGAIN", "sentence")).toBe(
+      "  Hello\u3002Again",
+    );
+    expect(convertCase("\uFF21\uFF22\uFF11\uFF01\u3000Z", "half")).toBe(
+      "AB1! Z",
+    );
+    expect(convertCase("AB1! Z", "full")).toBe(
+      "\uFF21\uFF22\uFF11\uFF01\u3000\uFF3A",
+    );
+    expect(convertCase(convertCase("A b, 1", "full"), "half")).toBe("A b, 1");
+    expect(convertCase("\uFF21", "full")).toBe("\uFF21");
+    expect(convertCase("abc", "half")).toBe("abc");
+  });
+
+  it("gives every case option a conversion", () => {
+    for (const option of CASE_OPTIONS)
+      expect(typeof convertCase("hello WORLD 1", option.mode)).toBe("string");
   });
 
   it("only rewrites the selection", () => {
     expect(apply("keep [this] keep", (d, r) => changeCase(d, r, "upper"))).toBe(
       "keep THIS keep",
     );
+    expect(
+      apply("keep [THIS] keep", (d, r) => changeCase(d, r, "sentence")),
+    ).toBe("keep This keep");
+  });
+});
+
+describe("kana conversion", () => {
+  it("composes and splits voiced marks on the width modes", () => {
+    expect(convertCase("\uFF76\uFF9E\uFF8A\uFF9F\uFF73\uFF9E", "full")).toBe(
+      "\u30AC\u30D1\u30F4",
+    );
+    expect(convertCase("\u30AC\u30D1\u30F4", "half")).toBe(
+      "\uFF76\uFF9E\uFF8A\uFF9F\uFF73\uFF9E",
+    );
+    expect(convertCase("\u30AB\u309B", "full")).toBe("\u30AC");
+    expect(convertCase("\u30AB\u309B", "half")).toBe("\uFF76\uFF9E");
+    expect(convertCase("\u30AB\u309C", "full")).toBe("\u30AB\u309C");
+  });
+
+  it("maps halfwidth kana punctuation and leaves other characters alone", () => {
+    expect(convertCase("\uFF61\uFF70\uFF71", "full")).toBe(
+      "\u3002\u30FC\u30A2",
+    );
+    expect(convertCase("\u3002\u30FC\u30A2", "half")).toBe(
+      "\uFF61\uFF70\uFF71",
+    );
+    expect(convertCase("\uFF61", "half")).toBe("\uFF61");
+    expect(convertCase("\u3042\u6F22", "half")).toBe("\u3042\u6F22");
+    expect(convertCase("\u3042\u6F22", "full")).toBe("\u3042\u6F22");
+  });
+
+  it("switches between hiragana and katakana", () => {
+    expect(convertCase("\u304C\u3071\u3042", "katakana")).toBe(
+      "\u30AC\u30D1\u30A2",
+    );
+    expect(convertCase("\u30AC\u30D1\u30A2", "hiragana")).toBe(
+      "\u304C\u3071\u3042",
+    );
+    expect(convertCase("\uFF76\uFF9E\uFF71", "hiragana")).toBe("\u304C\u3042");
+    expect(convertCase("\uFF76\uFF9E\uFF71", "katakana")).toBe("\u30AC\u30A2");
+    expect(convertCase("\u6F22\u30FC", "hiragana")).toBe("\u6F22\u30FC");
+  });
+
+  it("round-trips a mixed line through the width modes", () => {
+    expect(convertCase(convertCase("A \uFF76\uFF9E 1", "full"), "half")).toBe(
+      "A \uFF76\uFF9E 1",
+    );
+  });
+
+  it("only rewrites the selection", () => {
+    expect(
+      apply("keep [\uFF76\uFF9E] keep", (d, r) => changeCase(d, r, "hiragana")),
+    ).toBe("keep \u304C keep");
   });
 });
 
