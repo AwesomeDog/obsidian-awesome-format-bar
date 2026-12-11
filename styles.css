@@ -884,8 +884,22 @@ body.awesome-format-bar-ribbon-collapsed {
 }
 
 /* ------------------------------- Zen Mode ------------------------------- */
+/* Obsidian checks titleEl.offsetParent before focusing the title. Keep the
+   header rendered and collapse it, or obsidian://new opens a rename dialog. */
 :fullscreen > .view-header {
-  display: none;
+  display: flex;
+  flex-shrink: 0;
+}
+
+:fullscreen > .view-header:not(:has(.view-header-title:focus)) {
+  border-block-width: 0;
+  height: 0;
+  margin-block: 0;
+  min-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-block: 0;
+  pointer-events: none;
 }
 
 /* -------------------------------- Settings -------------------------------- */
