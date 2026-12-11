@@ -831,6 +831,12 @@ export const COMMANDS = [
     kind: "editor",
   },
   {
+    id: "fold-callout",
+    name: "Fold Callout",
+    icon: "fold-vertical",
+    kind: "editor",
+  },
+  {
     id: "code-block",
     name: "Code Block",
     icon: "square-code",

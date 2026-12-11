@@ -77,6 +77,7 @@ export default {
   "Bug Callout": "Выноска «Ошибка»",
   "Example Callout": "Выноска «Пример»",
   "Quote Callout": "Выноска «Цитата»",
+  "Fold Callout": "Сворачивание выноски",
   "Code Block": "Блок кода",
   "Math Block": "Блок формул",
   Table: "Таблица",

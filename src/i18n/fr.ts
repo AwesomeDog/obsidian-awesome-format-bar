@@ -77,6 +77,7 @@ export default {
   "Bug Callout": "Encadré Bogue",
   "Example Callout": "Encadré Exemple",
   "Quote Callout": "Encadré Citation",
+  "Fold Callout": "Replier l'encadré",
   "Code Block": "Bloc de code",
   "Math Block": "Bloc de formule",
   Table: "Tableau",

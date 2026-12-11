@@ -7,6 +7,7 @@ import {
 } from "obsidian";
 import { t } from "../i18n/i18n";
 import {
+  cycleCalloutFold,
   insertBlockReference,
   insertCallout,
   insertChartBlock,
@@ -409,6 +410,8 @@ export function planFor(context: CommandContext, id: string): Plan | null {
     }
     case "drop-cap":
       return toggleDropCap(doc, ranges);
+    case "fold-callout":
+      return cycleCalloutFold(doc, ranges);
     case "renumber-list":
       return renumberList(doc, ranges);
     case "sort-lines":

@@ -98,6 +98,45 @@ export function insertCallout(
     : { changes: order(changes) };
 }
 
+/** Obsidian folds on `-`, stays open on `+`, and is static with no marker. */
+const CALLOUT_HEAD = /^((?:>\s*)*\[![^\]]+\])([-+]?)/;
+const QUOTE_LINE = /^>\s?/;
+
+function calloutHeadAt(lines: Lines, line: number): number {
+  for (let at = line; at >= 0; at--) {
+    const text = lines.at(at);
+    if (CALLOUT_HEAD.test(text)) return at;
+    if (!QUOTE_LINE.test(text)) return -1;
+  }
+  return -1;
+}
+
+export function cycleCalloutFold(doc: string, ranges: readonly Range[]): Plan {
+  const lines = new Lines(doc);
+  const fenced = fenceMask(lines);
+  const heads = new Set<number>();
+  for (const [a, b] of blocksFor(lines, ranges)) {
+    for (let line = a; line <= b; line++) {
+      if (fenced[line]) continue;
+      const head = calloutHeadAt(lines, line);
+      if (head >= 0 && !fenced[head]) heads.add(head);
+    }
+  }
+  const changes: Change[] = [];
+  for (const line of heads) {
+    const marker = CALLOUT_HEAD.exec(lines.at(line));
+    if (!marker) continue;
+    const from = lines.start(line) + (marker[1] ?? "").length;
+    const mark = marker[2] ?? "";
+    changes.push({
+      from,
+      to: from + mark.length,
+      text: mark === "" ? "-" : mark === "-" ? "+" : "",
+    });
+  }
+  return { changes: order(changes) };
+}
+
 const HEADING = /^(#{1,6})\s/;
 
 /** A fenced `#` is code, not a heading, but it rides with the section above. */

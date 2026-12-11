@@ -77,6 +77,7 @@ export default {
   "Bug Callout": "Fehler-Callout",
   "Example Callout": "Beispiel-Callout",
   "Quote Callout": "Zitat-Callout",
+  "Fold Callout": "Callout falten",
   "Code Block": "Codeblock",
   "Math Block": "Formelblock",
   Table: "Tabelle",

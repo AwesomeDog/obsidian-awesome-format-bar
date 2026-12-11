@@ -76,6 +76,7 @@ export default {
   "Bug Callout": "버그 콜아웃",
   "Example Callout": "예시 콜아웃",
   "Quote Callout": "인용 콜아웃",
+  "Fold Callout": "콜아웃 접기",
   "Code Block": "코드 블록",
   "Math Block": "수식 블록",
   Table: "표",

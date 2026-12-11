@@ -76,6 +76,7 @@ export default {
   "Bug Callout": "缺陷标注",
   "Example Callout": "示例标注",
   "Quote Callout": "引用标注",
+  "Fold Callout": "折叠标注",
   "Code Block": "代码块",
   "Math Block": "公式块",
   Table: "表格",

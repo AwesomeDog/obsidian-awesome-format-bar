@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Editor } from "obsidian";
 import { commit } from "../src/commands/apply";
 import {
+  cycleCalloutFold,
   insertBlockReference,
   insertCallout,
   insertChartBlock,
@@ -1465,6 +1466,64 @@ describe("toggleDropCap", () => {
     // Half added and half removed is not a thing: the first paragraph decides.
     const { doc, ranges } = parse(`[${cap("3.4em")}A</span>lpha]\n\n[Beta]`);
     expect(run(doc, toggleDropCap(doc, ranges))).toBe("Alpha\n\nBeta");
+  });
+});
+
+describe("callout folding", () => {
+  /** `parse` eats brackets as selection marks, so this helper keeps them. */
+  function fold(input: string): string {
+    const at = input.indexOf("|");
+    const doc = input.replace("|", "");
+    return run(doc, cycleCalloutFold(doc, [{ from: at, to: at }]));
+  }
+
+  it("cycles the marker on the head line", () => {
+    expect(fold("> [!note]|")).toBe("> [!note]-");
+    expect(fold("> [!note]-|")).toBe("> [!note]+");
+    expect(fold("> [!note]+|")).toBe("> [!note]");
+  });
+
+  it("finds the head from a line in the body", () => {
+    expect(fold("> [!tip]\n> bo|dy")).toBe("> [!tip]-\n> body");
+  });
+
+  it("keeps the title after the marker", () => {
+    expect(fold("> [!warning] Ti|tle")).toBe("> [!warning]- Title");
+    expect(fold("> [!warning]- Ti|tle")).toBe("> [!warning]+ Title");
+  });
+
+  it("folds an inner callout from its own body", () => {
+    expect(fold("> [!note]\n> > [!info]\n> > bo|dy")).toBe(
+      "> [!note]\n> > [!info]-\n> > body",
+    );
+  });
+
+  it("changes each head once for a selection and for several carets", () => {
+    const doc = "> [!note]\n> a\n\n> [!tip]\n> b";
+    expect(run(doc, cycleCalloutFold(doc, [{ from: 0, to: doc.length }]))).toBe(
+      "> [!note]-\n> a\n\n> [!tip]-\n> b",
+    );
+    const two = "> [!note]\n\n> [!tip]";
+    const plan = cycleCalloutFold(two, [
+      { from: 9, to: 9 },
+      { from: two.length, to: two.length },
+    ]);
+    expect(run(two, plan)).toBe("> [!note]-\n\n> [!tip]-");
+  });
+
+  it("leaves plain text, bare quotes and fenced lookalikes alone", () => {
+    expect(fold("plain|\n> quoted")).toBe("plain\n> quoted");
+    expect(fold("> quoted|")).toBe("> quoted");
+    expect(fold("```\n> [!note]\n```\n> [!tip]|")).toBe(
+      "```\n> [!note]\n```\n> [!tip]-",
+    );
+  });
+
+  it("writes sorted, non-overlapping changes", () => {
+    const doc = "> [!note]\n> a\n\n> [!tip]\n> b";
+    const plan = cycleCalloutFold(doc, [{ from: 0, to: doc.length }]);
+    expect(plan.changes).toHaveLength(2);
+    expect(nonOverlapping(plan)).toBe(true);
   });
 });
 
