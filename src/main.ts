@@ -7,6 +7,7 @@ import {
   Plugin,
   addIcon,
   getLanguage,
+  type App,
   type Editor,
   type Events,
   type MarkdownFileInfo,
@@ -76,6 +77,7 @@ import {
   toggleRecording,
 } from "./recording";
 import { FormatBarSettingTab } from "./settings";
+import { CodeLanguageSuggest } from "./suggest";
 import type { ToolbarHost, ToolbarState } from "./toolbar/host";
 import { missingIcons } from "./toolbar/icons";
 import { closeFloating } from "./toolbar/floating";
@@ -101,6 +103,13 @@ const DOUBLE_CLICK_MS = 400;
 
 /** The recorder keeps its state to itself, so the bar has to ask. */
 const RECORDING_POLL_MS = 1000;
+
+/** Two suggesters on one fence stack two popovers; the others came first. */
+const CONFLICTING_SUGGESTERS = new Set([
+  "code-fence-completer",
+  "code-language-completer",
+  "tips",
+]);
 
 /** A keyboard selection ends on a keyup, so navigation keys paint too. */
 const NAVIGATION_KEYS = new Set([
@@ -164,6 +173,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     addIcon("table-row-delete", TABLE_ROW_DELETE);
     addIcon("table-column-delete", TABLE_COLUMN_DELETE);
     this.registerCommands();
+    this.registerLanguageSuggest();
     // Started early: the drop-down wants the machine's fonts cached.
     loadLocalFonts();
     this.addSettingTab(new FormatBarSettingTab(this.app, this));
@@ -250,6 +260,15 @@ export default class AwesomeFormatBarPlugin extends Plugin {
 
   refreshToolbars(): Promise<void> {
     return this.rebuild();
+  }
+
+  private registerLanguageSuggest(): void {
+    const plugins = (
+      this.app as App & { plugins?: { enabledPlugins?: Iterable<string> } }
+    ).plugins?.enabledPlugins;
+    if (plugins && [...plugins].some((id) => CONFLICTING_SUGGESTERS.has(id)))
+      return;
+    this.registerEditorSuggest(new CodeLanguageSuggest(this.app));
   }
 
   private async enterSourceMode(): Promise<void> {

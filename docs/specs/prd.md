@@ -64,6 +64,12 @@ In a Canvas text card only Following renders: Top and Fixed would frame the whol
 
 A fixed built-in subset of commands, grouped by dividers. Buttons that don't fit collapse into the overflow menu (`⋯`), which also carries the rest of the command table: the folded buttons first under *Hidden by width*, then every Ribbon group under a `Tab · Group` heading, then Pinned — so anything the bar cannot show is still one click away.
 
+### Editor suggestions
+
+Beside the toolbar, typing an opening code fence — three or more backticks or tildes, with up to three spaces of indent — opens Obsidian's own suggestion popover with a bundled list of about sixty language identifiers. Putting the caret on an existing fence's info string opens it too, filtered by the fragment before the caret, and editing that line re-filters as it goes. Matching prefers exact and prefix hits over substrings, and aliases such as `py`, `js` and `yml` insert the canonical Prism identifier, the one Reading view renders. The list is fixed and offline, with no setting, command or toolbar button of its own, so the command counts stay as they are.
+
+Picking a suggestion writes only the first token of the info string, so `title=demo` and later attributes survive; a block without a matching closing fence gets one, and the caret lands inside the block. Closing fences, code block bodies and `$$` math fences never trigger it, and moving the caret off the info line closes the popover. When another code-block language suggester is enabled, this one stays unregistered so two popovers never stack.
+
 ---
 
 ## 5. Commands
