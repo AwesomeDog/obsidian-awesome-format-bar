@@ -2,6 +2,7 @@
 <defs>
 <filter id="barShadow" x="-15%" y="-40%" width="130%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="10" flood-color="#000" flood-opacity="0.18"/></filter>
 <filter id="tipShadow" x="-60%" y="-80%" width="220%" height="260%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.14"/></filter>
+<filter id="menuShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity="0.18"/></filter>
 <radialGradient id="bg0" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="620"><stop offset="0" stop-color="#5F5047"/><stop offset="0.35" stop-color="#5F5047"/><stop offset="1" stop-color="#5F5047" stop-opacity="0"/></radialGradient>
 <radialGradient id="bg1" gradientUnits="userSpaceOnUse" cx="1576" cy="0" r="620"><stop offset="0" stop-color="#7098C9"/><stop offset="0.35" stop-color="#7098C9"/><stop offset="1" stop-color="#7098C9" stop-opacity="0"/></radialGradient>
 <radialGradient id="bg2" gradientUnits="userSpaceOnUse" cx="0" cy="867" r="620"><stop offset="0" stop-color="#544F67"/><stop offset="0.35" stop-color="#544F67"/><stop offset="1" stop-color="#544F67" stop-opacity="0"/></radialGradient>
@@ -54,6 +55,9 @@
 <text x="343.0" y="148.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#5C5C5C" text-anchor="middle">Table</text>
 <text x="429.5" y="148.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#5C5C5C" text-anchor="middle">Utilities</text>
 <text x="521.0" y="148.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#5C5C5C" text-anchor="middle">Pinned</text>
+<rect x="1478.0" y="120.0" width="39.0" height="39.0" rx="6" fill="#E9E9E9"/>
+<g transform="translate(1484.00,126.00) scale(1.1250)" fill="none" stroke="#5C5C5C" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g>
+<g transform="translate(1529.00,126.00) scale(1.1250)" fill="none" stroke="#747474" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></g>
 <rect x="65.0" y="165.0" width="1511.0" height="115.0" fill="#FFFFFF"/>
 <line x1="232.5" y1="171.0" x2="232.5" y2="277.0" stroke="#E4E4E4" stroke-width="1.0"/>
 <text x="154.5" y="270.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#ABABAB" text-anchor="middle">Clipboard</text>
@@ -209,5 +213,22 @@
 <text x="1347.0" y="855.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#5C5C5C" text-anchor="start">1 word</text>
 <text x="1414.0" y="855.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#5C5C5C" text-anchor="start">7 characters</text>
 <g transform="translate(1534.50,836.50) scale(1.0000)" fill="none" stroke="#E93147" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8L18.74 5.74A9.75 9.75 0 0 0 12 3C11 3 10.03 3.16 9.13 3.47"/><path d="M8 16H3v5"/><path d="M3 12C3 9.51 4 7.26 5.64 5.64"/><path d="m3 16 2.26 2.26A9.75 9.75 0 0 0 12 21c2.49 0 4.74-1 6.36-2.64"/><path d="M21 12c0 1-.16 1.97-.47 2.87"/><path d="M21 3v5h-5"/><path d="M22 22 2 2"/></g>
+<g filter="url(#menuShadow)"><rect x="1198.0" y="166.0" width="366.0" height="278.0" rx="10" fill="#F6F6F6" stroke="#E0E0E0" stroke-width="1.5"/></g>
+<rect x="1208.0" y="176.0" width="346.0" height="44.0" rx="6" fill="#FFFFFF" stroke="#8A5CF5" stroke-width="1.5"/>
+<g transform="translate(1220.00,186.00) scale(1.0000)" fill="none" stroke="#ABABAB" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g>
+<text x="1258.0" y="205.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#222222" text-anchor="start">paste</text>
+<rect x="1306.0" y="188.0" width="1.5" height="26.0" fill="#222222"/>
+<text x="1218.0" y="248.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#ABABAB" text-anchor="start">Home · Clipboard</text>
+<rect x="1208.0" y="256.0" width="346.0" height="34.0" rx="5" fill="#E9E9E9"/>
+<g transform="translate(1222.00,261.00) scale(1.0000)" fill="none" stroke="#5C5C5C" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h10"/><path d="M16 4h2a2 2 0 0 1 2 2v1.344"/><path d="m17 18 4-4-4-4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></g>
+<text x="1258.0" y="279.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#222222" text-anchor="start">Paste</text>
+<g transform="translate(1222.00,295.00) scale(1.0000)" fill="none" stroke="#5C5C5C" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12v-1h6v1"/><path d="M11 17h2"/><path d="M12 11v6"/></g>
+<text x="1258.0" y="313.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#222222" text-anchor="start">Paste as Plain Text</text>
+<g transform="translate(1222.00,329.00) scale(1.0000)" fill="none" stroke="#5C5C5C" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g>
+<text x="1258.0" y="347.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#222222" text-anchor="start">Paste URI as Link</text>
+<line x1="1208.0" y1="366.0" x2="1554.0" y2="366.0" stroke="#E4E4E4" stroke-width="1.0"/>
+<text x="1218.0" y="392.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#ABABAB" text-anchor="start">Insert · Tables</text>
+<g transform="translate(1222.00,405.00) scale(1.0000)" fill="none" stroke="#5C5C5C" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h10"/><path d="M16 4h2a2 2 0 0 1 2 2v1.344"/><path d="m17 18 4-4-4-4"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></g>
+<text x="1258.0" y="423.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" fill="#222222" text-anchor="start">Paste as Table</text>
 </g>
 </svg>
