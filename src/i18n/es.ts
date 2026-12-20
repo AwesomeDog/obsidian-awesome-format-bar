@@ -263,6 +263,9 @@ export default {
   "Editor menu": "Menú del editor",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Añade al menú contextual del editor un submenú con todos los comandos.",
+  "Collapse the ribbon automatically": "Contraer la cinta automáticamente",
+  "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
+    "Pliega la cinta tras un comando o un clic fuera. Haz doble clic en una pestaña para plegarla o haz clic en el espacio vacío de la barra de pestañas para desplegarla.",
   "Enable on Mobile": "Habilitar en móvil",
   "Hides every bar on mobile without clearing its positions.":
     "Oculta todas las barras en móvil sin borrar sus posiciones.",

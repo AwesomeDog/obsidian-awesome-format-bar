@@ -79,13 +79,13 @@ Buttons, palette and future shortcuts all run `executeSpec(spec, context)`: chec
 - A version mismatch resets everything — no migration table.
 - The result is written back once at load, so nothing downstream handles dirty data.
 - `pinned` and `charUsage` never bump the version: a mismatch wipes the file, far worse than one empty list.
-- Interaction state (active tab, overflow, selection snapshots) stays in memory.
+- Interaction state (active tab, overflow, ribbon fold, selection snapshots) stays in memory.
 
 `enabledToolbarPositions()` derives visibility without mutating storage, so disabling hides the toolbars without clearing the three switches.
 
 ## 4. Lifecycle and rendering
 
-**Teardown** uses `registerEvent()` and `registerDomEvent()` for workspace and document listeners. `ViewToolbar` is not a Component, so it cancels its own rAF handle and each surface disconnects its own `ResizeObserver` in `destroy()`.
+**Teardown** uses `registerEvent()` and `registerDomEvent()` for workspace and document listeners. `ViewToolbar` is not a Component, so it cancels its own rAF handle and each surface disconnects its own `ResizeObserver` in `destroy()`. The window surface also owns its document-level `pointerdown` / `pointerup` listeners for auto-collapse and removes them there; the switch rides on a body class so frameless drag regions can hand the empty tab strip its clicks back.
 
 **Deferred views** are never force-loaded for pre-rendering; `active-leaf-change` awaits `loadIfDeferred()` first. `editor-change` triggers only a coalesced state refresh, layout events one coalesced rediscovery. Context is an editing-mode `MarkdownView`, or the workspace's `activeEditor` for a Canvas card, so Reading view and settings windows cannot invoke editor commands.
 

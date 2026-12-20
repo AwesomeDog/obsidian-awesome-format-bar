@@ -262,6 +262,9 @@ export default {
   "Editor menu": "편집기 메뉴",
   "Adds a submenu with every command to the editor's right-click menu.":
     "편집기 오른쪽 클릭 메뉴에 모든 명령이 담긴 하위 메뉴를 추가합니다.",
+  "Collapse the ribbon automatically": "리본 자동 접기",
+  "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
+    "명령을 실행하거나 다른 곳을 클릭하면 리본이 접힙니다. 탭을 더블 클릭하여 접고, 탭 행의 빈 곳을 클릭하여 다시 펼칩니다.",
   "Enable on Mobile": "모바일에서 사용",
   "Hides every bar on mobile without clearing its positions.":
     "모바일에서 모든 도구 모음을 숨기며, 각 위치 설정은 지워지지 않습니다.",

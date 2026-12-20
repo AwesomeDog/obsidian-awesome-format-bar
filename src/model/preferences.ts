@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS = {
   desktop: { top: true, following: false, fixed: false, editorMenu: true },
   mobile: { top: true, following: false, fixed: false, editorMenu: true },
   enableOnMobile: true,
+  autoCollapseRibbon: false,
   tableKeyNavigation: true,
   padCellWidthWithSpaces: true,
   sortTableOnHeaderClick: true,
@@ -100,6 +101,10 @@ export function normalizeSettings(raw: unknown): Settings {
     desktop: normalizeVisibility(source["desktop"], DEFAULT_SETTINGS.desktop),
     mobile: normalizeVisibility(source["mobile"], DEFAULT_SETTINGS.mobile),
     enableOnMobile: normalizeFlag(source["enableOnMobile"], "enableOnMobile"),
+    autoCollapseRibbon: normalizeFlag(
+      source["autoCollapseRibbon"],
+      "autoCollapseRibbon",
+    ),
     tableKeyNavigation: normalizeFlag(
       source["tableKeyNavigation"],
       "tableKeyNavigation",

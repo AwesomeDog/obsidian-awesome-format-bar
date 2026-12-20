@@ -8,6 +8,10 @@ export interface FloatingLayer {
 let openEl: HTMLElement | null = null;
 let release: (() => void) | null = null;
 
+export function isFloatingOpen(): boolean {
+  return openEl !== null;
+}
+
 export function closeFloating(): void {
   release?.();
   release = null;

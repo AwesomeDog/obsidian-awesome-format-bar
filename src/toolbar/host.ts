@@ -14,6 +14,8 @@ export interface ToolbarState {
 export interface ToolbarHost {
   readonly containerEl: HTMLElement;
   readonly positions: readonly ToolbarPosition[];
+  /** Fold the window ribbon after a command or an outside click. */
+  readonly autoCollapse: boolean;
   pinnedSpecs(): readonly CommandSpec[];
   pinnedCommands(): readonly PinnedCommand[];
   editPinned(): void;

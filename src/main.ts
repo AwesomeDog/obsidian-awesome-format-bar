@@ -94,6 +94,7 @@ const PLACEHOLDER_SVG =
 
 /** On <body>: the Reading view sort arrow is drawn by CSS. */
 const SORTABLE_CLASS = "awesome-format-bar-sortable";
+const AUTO_COLLAPSE_CLASS = "awesome-format-bar-autocollapse";
 
 /** On <body>: the Format Painter is armed, so the editor shows a crosshair. */
 const PAINTER_CLASS = "awesome-format-bar-painter";
@@ -235,8 +236,10 @@ export default class AwesomeFormatBarPlugin extends Plugin {
 
   override onunload(): void {
     this.disarmPainter();
-    for (const doc of this.boundDocuments.keys())
+    for (const doc of this.boundDocuments.keys()) {
       doc.body.removeClass(SORTABLE_CLASS);
+      doc.body.removeClass(AUTO_COLLAPSE_CLASS);
+    }
     for (const off of this.boundDocuments.values()) off();
     this.boundDocuments.clear();
     for (const toolbar of this.toolbars.values()) toolbar.destroy();
@@ -250,6 +253,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
   async saveSettings(): Promise<void> {
     await this.saveData(this.settings);
     this.markSortable();
+    this.markAutoCollapse();
     await this.refreshToolbars();
   }
 
@@ -259,6 +263,10 @@ export default class AwesomeFormatBarPlugin extends Plugin {
 
   private markSortable(): void {
     this.markBodyClass(SORTABLE_CLASS, this.settings.sortTableOnHeaderClick);
+  }
+
+  private markAutoCollapse(): void {
+    this.markBodyClass(AUTO_COLLAPSE_CLASS, this.settings.autoCollapseRibbon);
   }
 
   private applyEditorExtensions(): void {
@@ -383,6 +391,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     };
     this.registerDomEvent(doc, "click", onClick, { signal });
     this.markSortable();
+    this.markAutoCollapse();
     this.markPainter();
     if (this.painter) this.listenForPaint();
 
@@ -470,6 +479,12 @@ export default class AwesomeFormatBarPlugin extends Plugin {
       containerEl,
       execute: (spec: CommandSpec, optionValue?: string): void => {
         void this.execute(spec, activeNote(), optionValue);
+        this.windowRibbons
+          .get(containerEl.ownerDocument)
+          ?.toolbar.afterCommand();
+      },
+      get autoCollapse(): boolean {
+        return settings().autoCollapseRibbon && Platform.isDesktopApp;
       },
       focusEditor: (): void => {
         target()?.editor?.focus();

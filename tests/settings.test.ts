@@ -68,6 +68,22 @@ describe("normalizeSettings", () => {
     });
   });
 
+  it("keeps an explicit auto-collapse and defaults it off", () => {
+    expect(DEFAULT_SETTINGS.autoCollapseRibbon).toBe(false);
+    expect(
+      normalizeSettings({
+        version: CURRENT_SETTINGS_VERSION,
+        autoCollapseRibbon: true,
+      }).autoCollapseRibbon,
+    ).toBe(true);
+    expect(
+      normalizeSettings({
+        version: CURRENT_SETTINGS_VERSION,
+        autoCollapseRibbon: "yes",
+      }).autoCollapseRibbon,
+    ).toBe(false);
+  });
+
   it("resets on a version mismatch or a wrong shape", () => {
     expect(normalizeSettings({ version: 0, desktop: { top: false } })).toEqual(
       DEFAULT_SETTINGS,
@@ -264,6 +280,7 @@ describe("setting keys", () => {
       "mobile.fixed",
       "mobile.editorMenu",
       "enableOnMobile",
+      "autoCollapseRibbon",
       "tableKeyNavigation",
       "padCellWidthWithSpaces",
       "sortTableOnHeaderClick",

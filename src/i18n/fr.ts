@@ -263,6 +263,9 @@ export default {
   "Editor menu": "Menu de l'éditeur",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Ajoute au menu contextuel de l'éditeur un sous-menu avec toutes les commandes.",
+  "Collapse the ribbon automatically": "Réduire le ruban automatiquement",
+  "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
+    "Replie le ruban après une commande ou un clic ailleurs. Double-cliquez sur un onglet pour le replier, ou cliquez sur la zone vide de la barre d'onglets pour le rouvrir.",
   "Enable on Mobile": "Activer sur mobile",
   "Hides every bar on mobile without clearing its positions.":
     "Masque toutes les barres sur mobile sans réinitialiser leurs positions.",

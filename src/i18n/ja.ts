@@ -262,6 +262,9 @@ export default {
   "Editor menu": "エディターメニュー",
   "Adds a submenu with every command to the editor's right-click menu.":
     "エディターの右クリックメニューに、すべてのコマンドを含むサブメニューを追加します。",
+  "Collapse the ribbon automatically": "リボンを自動的に折りたたむ",
+  "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
+    "コマンドの実行後、または別の場所をクリックするとリボンを折りたたみます。タブをダブルクリックで折りたたみ、タブバーの空白をクリックで再展開します。",
   "Enable on Mobile": "モバイルで有効にする",
   "Hides every bar on mobile without clearing its positions.":
     "モバイルではすべてのバーを非表示にします。各位置のオン/オフの設定は保持されます。",

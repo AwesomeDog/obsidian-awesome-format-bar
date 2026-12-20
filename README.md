@@ -226,7 +226,7 @@ Settings → **Community plugins** → **Browse** → search for **"Awesome Form
 
 | Section     | Contents                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **Toolbar** | Independent toggles for Top / Following / Fixed / Editor menu — one set for Desktop, one for Mobile                       |
+| **Toolbar** | Independent toggles for Top / Following / Fixed / Editor menu — one set for Desktop, one for Mobile; Collapse the ribbon automatically |
 | **Pinned**  | Open the Pinned manager to add commands, choose icons, manage groups, reorder, and delete                                  |
 | **Table**   | Keyboard navigation: Enter moves down a cell, Tab / Shift+Tab move between cells, Tab at the right edge adds a column and Enter on the last row adds a row; pad cell width with spaces; sort on header click in Reading view (never modifies the file)   |
 

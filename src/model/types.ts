@@ -14,6 +14,8 @@ export interface Settings {
   desktop: ToolbarVisibility;
   mobile: ToolbarVisibility;
   enableOnMobile: boolean;
+  /** Fold the window ribbon after a command or an outside click. */
+  autoCollapseRibbon: boolean;
   tableKeyNavigation: boolean;
   padCellWidthWithSpaces: boolean;
   sortTableOnHeaderClick: boolean;

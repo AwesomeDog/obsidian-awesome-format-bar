@@ -263,6 +263,9 @@ export default {
   "Editor menu": "Editor-Menü",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Fügt dem Rechtsklick-Menü des Editors ein Untermenü mit allen Befehlen hinzu.",
+  "Collapse the ribbon automatically": "Menüband automatisch einklappen",
+  "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
+    "Klapp das Menüband nach einem Befehl oder einem Klick außerhalb ein. Ein Doppelklick auf eine Registerkarte klappt es ein, ein Klick auf den leeren Bereich der Registerleiste klappt es wieder aus.",
   "Enable on Mobile": "Auf Mobilgeräten aktivieren",
   "Hides every bar on mobile without clearing its positions.":
     "Blendet auf Mobilgeräten alle Leisten aus, ohne die Positionen zurückzusetzen.",

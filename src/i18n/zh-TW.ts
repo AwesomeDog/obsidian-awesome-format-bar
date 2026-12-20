@@ -261,6 +261,9 @@ export default {
   "Editor menu": "編輯器選單",
   "Adds a submenu with every command to the editor's right-click menu.":
     "在編輯器的右鍵選單中加入一個包含所有指令的子選單。",
+  "Collapse the ribbon automatically": "自動摺疊功能區",
+  "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
+    "執行命令或點擊其他位置後折疊功能區。按兩下索引標籤可手動折疊，點擊索引標籤列空白處可重新展開。",
   "Enable on Mobile": "在行動裝置上啟用",
   "Hides every bar on mobile without clearing its positions.":
     "在行動裝置上隱藏所有工具列，但不會清除各位置的開關狀態。",

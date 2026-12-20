@@ -66,6 +66,10 @@ export class ViewToolbar {
     for (const surface of this.surfaces.values()) surface.rerender();
   }
 
+  afterCommand(): void {
+    for (const surface of this.surfaces.values()) surface.afterCommand();
+  }
+
   queueRefresh(): void {
     const win = this.host.containerEl.ownerDocument.defaultView ?? window;
     if (this.frame) win.cancelAnimationFrame(this.frame);

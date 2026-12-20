@@ -781,6 +781,14 @@ body.is-hidden-frameless:not(.is-fullscreen)
   .ribbon-tab-spacer {
   -webkit-app-region: drag;
 }
+/* A folded strip has to take clicks, so it gives up dragging the window. */
+body.awesome-format-bar-autocollapse.awesome-format-bar-ribbon-collapsed.is-hidden-frameless:not(
+    .is-fullscreen
+  )
+  .awesome-format-bar-topbar
+  .ribbon-tab-spacer {
+  -webkit-app-region: no-drag;
+}
 body.is-hidden-frameless
   .awesome-format-bar-topbar
   .tab-row

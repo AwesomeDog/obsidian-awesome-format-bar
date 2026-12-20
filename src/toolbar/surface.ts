@@ -20,6 +20,7 @@ import {
   runCommand,
 } from "./button";
 import { fitRibbon, fitTabs, RIBBON_LEVELS } from "./fit";
+import { isFloatingOpen } from "./floating";
 import { createSearchBox } from "./search-box";
 import type { ToolbarHost } from "./host";
 import { resolveIcon } from "./icons";
@@ -69,6 +70,32 @@ export class ToolbarSurface {
   private ribbonFrame = 0;
   private ribbonWidth = -1;
   private styleTimer = 0;
+  private collapseTimer = 0;
+  private outsideDown = false;
+
+  /** Menus, dialogs, notices and our own layers belong to what the ribbon is doing. */
+  private readonly onOutsideDown = (event: PointerEvent): void => {
+    const target = event.target as Element | null;
+    this.outsideDown =
+      this.autoCollapses() &&
+      !!target &&
+      !this.el.contains(target) &&
+      !target.closest?.(
+        ".awesome-format-bar--menu, .menu, .modal-container, .notice-container, .tooltip",
+      );
+  };
+
+  private readonly onOutsideUp = (): void => {
+    if (!this.outsideDown) return;
+    this.outsideDown = false;
+    // Fold after the click is over, so the page never moves under the pointer.
+    const win = this.el.ownerDocument.defaultView;
+    if (win) win.clearTimeout(this.collapseTimer);
+    this.collapseTimer =
+      win?.setTimeout(() => {
+        if (this.autoCollapses() && !isFloatingOpen()) this.setCollapsed(true);
+      }, 0) ?? 0;
+  };
 
   constructor(
     host: ToolbarHost,
@@ -107,6 +134,11 @@ export class ToolbarSurface {
       this.observer.observe(this.el);
       this.observer.observe(host.containerEl);
     }
+    if (this.windowRibbon) {
+      const doc = this.el.ownerDocument;
+      doc.addEventListener("pointerdown", this.onOutsideDown, true);
+      doc.addEventListener("pointerup", this.onOutsideUp, true);
+    }
   }
 
   /** The window bar's tab survives a rerender; a view bar owns its own. */
@@ -125,7 +157,13 @@ export class ToolbarSurface {
     this.ribbonObserver?.disconnect();
     const win = this.el.ownerDocument.defaultView ?? window;
     win.clearInterval(this.styleTimer);
+    win.clearTimeout(this.collapseTimer);
     if (this.ribbonFrame) win.cancelAnimationFrame(this.ribbonFrame);
+    if (this.windowRibbon) {
+      const doc = this.el.ownerDocument;
+      doc.removeEventListener("pointerdown", this.onOutsideDown, true);
+      doc.removeEventListener("pointerup", this.onOutsideUp, true);
+    }
     this.el.remove();
   }
 
@@ -155,7 +193,10 @@ export class ToolbarSurface {
         attr: { role: "tablist" },
         cls: "ribbon-tabs",
       });
-      tabs.createDiv({ cls: "ribbon-tab-spacer" });
+      const spacer = tabs.createDiv({ cls: "ribbon-tab-spacer" });
+      spacer.addEventListener("click", () => {
+        if (this.host.autoCollapse && this.collapsed) this.setCollapsed(false);
+      });
       end = tabs.createDiv({ cls: "ribbon-tab-end" });
     } else tabs.setAttr("role", "tablist");
     const panel = this.el.createDiv({
@@ -165,13 +206,14 @@ export class ToolbarSurface {
 
     for (const tab of RIBBON_TABS) {
       const active = tab.id === this.activeTab;
-      createTabButton(tabList, {
+      const button = createTabButton(tabList, {
         active,
         cls: "tab",
         onClick: () => this.pickTab(tab.id),
         onKeydown: (event) => this.onTabKeydown(event, tab.id),
         text: tab.name,
       });
+      button.addEventListener("dblclick", () => this.setCollapsed(true));
     }
     if (this.windowRibbon) {
       const more = createIconButton(tabList, {
@@ -241,6 +283,14 @@ export class ToolbarSurface {
 
   private get collapsed(): boolean {
     return this.el.ownerDocument.body.hasClass(RIBBON_COLLAPSED);
+  }
+
+  private autoCollapses(): boolean {
+    return this.windowRibbon && this.host.autoCollapse && !this.collapsed;
+  }
+
+  afterCommand(): void {
+    if (this.autoCollapses() && !isFloatingOpen()) this.setCollapsed(true);
   }
 
   private setCollapsed(collapsed: boolean): void {

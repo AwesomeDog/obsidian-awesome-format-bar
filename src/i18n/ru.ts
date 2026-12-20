@@ -263,6 +263,9 @@ export default {
   "Editor menu": "Меню редактора",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Добавляет в контекстное меню редактора подменю со всеми командами.",
+  "Collapse the ribbon automatically": "Автоматически сворачивать ленту",
+  "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
+    "Сворачивает ленту после команды или щелчка в другом месте. Двойной щелчок по вкладке сворачивает ленту, щелчок по пустой области строки вкладок разворачивает.",
   "Enable on Mobile": "Включить на мобильных устройствах",
   "Hides every bar on mobile without clearing its positions.":
     "Скрывает все панели на мобильных устройствах, не сбрасывая их положение.",

@@ -80,6 +80,7 @@ function makeHost(): { host: ToolbarHost; executed: string[] } {
   const host: ToolbarHost = {
     containerEl: document.body,
     positions: ["top", "following", "fixed"],
+    autoCollapse: false,
     pinnedSpecs: () => [],
     pinnedCommands: () => [],
     editPinned: () => {},

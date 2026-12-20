@@ -20,7 +20,10 @@ const TABLE_KEYS = [
 ] as const;
 type TableKey = (typeof TABLE_KEYS)[number];
 type SettingKey =
-  `${PlatformKey}.${ToolbarToggle}` | "enableOnMobile" | TableKey;
+  | `${PlatformKey}.${ToolbarToggle}`
+  | "enableOnMobile"
+  | "autoCollapseRibbon"
+  | TableKey;
 
 function isTableKey(key: string): key is TableKey {
   return (TABLE_KEYS as readonly string[]).includes(key);
@@ -58,7 +61,15 @@ export class FormatBarSettingTab extends PluginSettingTab {
     return [
       {
         heading: t("Toolbar"),
-        items: [this.platformRow("desktop"), this.platformRow("mobile")],
+        items: [
+          this.platformRow("desktop"),
+          this.platformRow("mobile"),
+          toggle(
+            "autoCollapseRibbon",
+            "Collapse the ribbon automatically",
+            "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.",
+          ),
+        ],
         type: "group",
       },
       {
@@ -148,6 +159,7 @@ export class FormatBarSettingTab extends PluginSettingTab {
 
 export function readSettingKey(settings: Settings, key: SettingKey): boolean {
   if (key === "enableOnMobile") return settings.enableOnMobile;
+  if (key === "autoCollapseRibbon") return settings.autoCollapseRibbon;
   if (isTableKey(key)) return settings[key];
   const [platform, toggle] = key.split(".") as [PlatformKey, ToolbarToggle];
   return settings[platform][toggle];
@@ -160,6 +172,10 @@ export function writeSettingKey(
 ): void {
   if (key === "enableOnMobile") {
     settings.enableOnMobile = value;
+    return;
+  }
+  if (key === "autoCollapseRibbon") {
+    settings.autoCollapseRibbon = value;
     return;
   }
   if (isTableKey(key)) {

@@ -230,7 +230,7 @@ The character data ships with the plugin — emoji from `@emoji-mart/data`, kaom
 
 | Section | Contents |
 |---|---|
-| **Toolbar** | Independent toggles for Top / Following / Fixed / Editor menu |
+| **Toolbar** | Independent toggles for Top / Following / Fixed / Editor menu; Collapse the ribbon automatically (off) |
 | **Pinned** | Open the Pinned manager to add commands, choose icons, create or rename groups, drag to reorder, move commands, and delete |
 | **Table** | Keyboard navigation: Enter moves down a cell, Tab moves between cells, Tab at the right edge adds a column and Enter on the last row adds a row (on); pad cell width with spaces (on); sort by clicking a header in Reading view (on) |
 
