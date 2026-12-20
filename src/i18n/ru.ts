@@ -290,6 +290,7 @@ export default {
 
   // Toolbar, panels and pickers
   "More commands": "Другие команды",
+  "More tabs": "Другие вкладки",
   "Hidden by width": "Скрыто из-за нехватки ширины",
   "Hide commands": "Скрыть команды",
   "Show commands": "Показать команды",

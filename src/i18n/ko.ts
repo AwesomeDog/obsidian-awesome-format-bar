@@ -288,6 +288,7 @@ export default {
 
   // Toolbar, panels and pickers
   "More commands": "추가 명령",
+  "More tabs": "추가 탭",
   "Hidden by width": "너비 부족으로 숨김",
   "Hide commands": "명령 숨기기",
   "Show commands": "명령 표시",

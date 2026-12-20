@@ -5,6 +5,7 @@ import {
   BUILT_IN_COMMAND_TABS,
   COMPACT_GROUPS,
   PINNED_TAB,
+  RIBBON_LARGE_COMMANDS,
   RIBBON_TABS,
   type RibbonGroup,
   type TabId,
@@ -18,7 +19,7 @@ import {
   createTabButton,
   runCommand,
 } from "./button";
-import { fitRibbon } from "./fit";
+import { fitRibbon, fitTabs, RIBBON_LEVELS } from "./fit";
 import { createSearchBox } from "./search-box";
 import type { ToolbarHost } from "./host";
 import { resolveIcon } from "./icons";
@@ -62,6 +63,8 @@ export class ToolbarSurface {
     [];
   private ribbonPanel: HTMLElement | null = null;
   private ribbonMoreEl: HTMLButtonElement | null = null;
+  private tabMoreEl: HTMLButtonElement | null = null;
+  private tabOverflow: TabId[] = [];
   private ribbonObserver: ResizeObserver | null = null;
   private ribbonFrame = 0;
   private ribbonWidth = -1;
@@ -132,6 +135,8 @@ export class ToolbarSurface {
     this.ribbonObserver?.disconnect();
     this.ribbonObserver = null;
     this.ribbonMoreEl = null;
+    this.tabMoreEl = null;
+    this.tabOverflow = [];
     this.ribbonGroups = [];
     this.ribbonWidth = -1;
     this.el.empty();
@@ -167,6 +172,16 @@ export class ToolbarSurface {
         onKeydown: (event) => this.onTabKeydown(event, tab.id),
         text: tab.name,
       });
+    }
+    if (this.windowRibbon) {
+      const more = createIconButton(tabList, {
+        cls: "tab-more",
+        icon: "chevron-down",
+        label: t("More tabs"),
+        onClick: () => this.openTabOverflow(),
+      });
+      more.addEventListener("pointerdown", (event) => event.preventDefault());
+      this.tabMoreEl = more;
     }
     this.renderSearchToggle(end);
     this.renderCollapseToggle(end);
@@ -247,16 +262,22 @@ export class ToolbarSurface {
     label: string,
     specs: readonly CommandSpec[],
   ): void {
-    const groupEl = panel.createDiv({ cls: "group" });
+    const groupEl = panel.createDiv({
+      attr: { "data-level": "0" },
+      cls: "group",
+    });
     const row = groupEl.createDiv({ cls: "group-buttons" });
-    for (const spec of specs)
-      this.buttons.set(createButton(row, spec, this.host), spec);
+    if (this.windowRibbon) this.renderColumns(row, specs);
+    else
+      for (const spec of specs)
+        this.buttons.set(createButton(row, spec, this.host), spec);
     if (this.windowRibbon) {
       const more = groupEl.createEl("button", {
         attr: { "aria-label": label, type: "button" },
-        cls: "format-button group-more",
+        cls: "format-button group-more is-large",
       });
-      resolveIcon(more, "chevron-down");
+      resolveIcon(more.createSpan({ cls: "button-icon" }), "chevron-down");
+      more.createSpan({ cls: "button-label", text: label });
       setTooltip(more, label);
       more.addEventListener("pointerdown", (event) => event.preventDefault());
       more.addEventListener("click", () =>
@@ -280,6 +301,56 @@ export class ToolbarSurface {
     }
     groupEl.createDiv({ cls: "group-name", text: label });
     if (this.windowRibbon) this.ribbonGroups.push({ el: groupEl, specs });
+  }
+
+  /** Word stacks three small buttons per column; a large button owns its column. */
+  private renderColumns(row: HTMLElement, specs: readonly CommandSpec[]): void {
+    let column: HTMLElement | null = null;
+    let stacked = 0;
+    for (const spec of specs) {
+      const large = (RIBBON_LARGE_COMMANDS as readonly string[]).includes(
+        spec.id,
+      );
+      if (!large && column && stacked < 3) {
+        this.buttons.set(
+          createButton(column, spec, this.host, { label: true }),
+          spec,
+        );
+        stacked += 1;
+        continue;
+      }
+      column = row.createDiv({ cls: "group-column" });
+      stacked = 0;
+      this.buttons.set(
+        createButton(
+          column,
+          spec,
+          this.host,
+          large ? { large: true } : { label: true },
+        ),
+        spec,
+      );
+      if (large) column = null;
+      else stacked = 1;
+    }
+  }
+
+  private openTabOverflow(): void {
+    const more = this.tabMoreEl;
+    if (!more) return;
+    openPopover(
+      more,
+      [
+        {
+          items: this.tabOverflow.map((id) => ({
+            label: RIBBON_TABS.find((tab) => tab.id === id)?.name ?? id,
+            onChoose: () => this.pickTab(id),
+          })),
+          title: t("More tabs"),
+        },
+      ],
+      () => this.host.focusEditor(),
+    );
   }
 
   private renderGroups(panel: HTMLElement): void {
@@ -336,25 +407,50 @@ export class ToolbarSurface {
     const width = panel.clientWidth;
     if (!force && width === this.ribbonWidth) return;
     this.ribbonWidth = width;
-    for (const { el } of groups) {
-      el.removeClass("is-collapsed");
-      el.removeClass("is-hidden");
-    }
+    for (const { el } of groups) el.removeClass("is-hidden");
     more.removeClass("is-visible");
     const hit = more.offsetWidth || 26;
-    const full = groups.map(({ el }) => el.offsetWidth);
-    const folded = groups.map(
-      ({ el }) =>
-        Math.max(
-          el.querySelector<HTMLElement>(".group-name")?.offsetWidth ?? 0,
-          hit,
-        ) + 8,
+    const widths = groups.map(({ el }) => {
+      const at: number[] = [];
+      for (let level = 0; level < RIBBON_LEVELS; level++) {
+        el.setAttr("data-level", String(level));
+        at.push(el.offsetWidth);
+      }
+      el.setAttr("data-level", "0");
+      return at;
+    });
+    const fit = fitRibbon(widths, width, hit + 8);
+    groups.forEach(({ el }, index) =>
+      el.setAttr("data-level", String(fit.levels[index] ?? 0)),
     );
-    const fit = fitRibbon(full, folded, width, hit + 8);
-    for (const index of fit.collapsed)
-      groups[index]?.el.addClass("is-collapsed");
     for (const index of fit.hidden) groups[index]?.el.addClass("is-hidden");
     if (fit.hidden.length) more.addClass("is-visible");
+    this.layoutTabs();
+  }
+
+  /** Narrow windows keep the active tab and move the rest into one drop-down. */
+  private layoutTabs(): void {
+    const list = this.el.querySelector<HTMLElement>(".ribbon-tabs");
+    const more = this.tabMoreEl;
+    if (!list || !more) return;
+    const tabs = Array.from(list.querySelectorAll<HTMLElement>(".tab"));
+    for (const tab of tabs) tab.removeClass("is-hidden");
+    more.removeClass("is-visible");
+    const active = RIBBON_TABS.findIndex((tab) => tab.id === this.activeTab);
+    const fit = fitTabs(
+      tabs.map((tab) => tab.offsetWidth),
+      list.clientWidth,
+      active,
+      26,
+    );
+    const hidden = new Set(fit.overflow);
+    tabs.forEach((tab, index) =>
+      tab.toggleClass("is-hidden", hidden.has(index)),
+    );
+    this.tabOverflow = fit.overflow
+      .map((index) => RIBBON_TABS[index]?.id)
+      .filter((id): id is TabId => Boolean(id));
+    if (fit.overflow.length) more.addClass("is-visible");
   }
 
   /** The stylesheet can arrive after the bar; widths measured too early are wrong. */
@@ -450,6 +546,7 @@ export class ToolbarSurface {
     });
     const panel = this.el.querySelector<HTMLElement>(".tab-panel");
     if (panel) this.renderGroups(panel);
+    this.layoutTabs();
   }
 
   private onTabKeydown(event: KeyboardEvent, id: TabId): void {

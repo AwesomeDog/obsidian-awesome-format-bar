@@ -31,16 +31,34 @@ export function runCommand(
   else host.execute(spec);
 }
 
+export interface ButtonOptions {
+  readonly label?: boolean;
+  readonly large?: boolean;
+}
+
 export function createButton(
   parent: HTMLElement,
   spec: CommandSpec,
   host: ToolbarHost,
+  options: ButtonOptions = {},
 ): HTMLButtonElement {
+  const cls = [
+    "format-button",
+    options.large ? "is-large" : "",
+    options.label ? "is-small" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const button = parent.createEl("button", {
     attr: { "aria-label": spec.name, "data-command": spec.id, type: "button" },
-    cls: "format-button",
+    cls,
   });
-  resolveIcon(button, spec.icon);
+  const labelled = options.label || options.large;
+  resolveIcon(
+    labelled ? button.createSpan({ cls: "button-icon" }) : button,
+    spec.icon,
+  );
+  if (labelled) button.createSpan({ cls: "button-label", text: spec.name });
   if (spec.popup) button.addClass("has-menu");
   setTooltip(button, spec.name, { placement: "top" });
   // This listener runs before the delegated one, so a rebound key shows at once.

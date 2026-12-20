@@ -56,9 +56,9 @@ In a Canvas text card only Following renders: Top and Fixed would frame the whol
 
 ### Layouts
 
-**Ribbon** — seven tabs (Home, Insert, View, Table, Links, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.
+**Ribbon** — seven tabs (Home, Insert, View, Table, Links, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. A group's main action is a large button with its icon above the label; the rest are small buttons with an icon and label, stacked three high in columns. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.
 
-On desktop the tab row sits in the title bar area: Undo / Redo on the left, the seven tabs, an empty drag strip, then a search field and the collapse button on the right; frameless Windows, Linux and macOS leave room for their window buttons. As the window narrows, groups shrink from the right: a group first folds into one drop-down, then moves into **More** at the right end. The ribbon never shows a horizontal scroll bar.
+On desktop the tab row sits in the title bar area: Undo / Redo on the left, the seven tabs, an empty drag strip, then a search field and the collapse button on the right; frameless Windows, Linux and macOS leave room for their window buttons. As the window narrows, groups shrink one level at a time from the right: large buttons become small, then all buttons lose their labels, then a group folds into one drop-down, and finally groups move into **More** at the right end. Tab labels that no longer fit go into a drop-down at the end of the tab row, which keeps the active tab visible. The ribbon never shows a horizontal scroll bar.
 
 **Compact**
 

@@ -290,6 +290,7 @@ export default {
 
   // Toolbar, panels and pickers
   "More commands": "Más comandos",
+  "More tabs": "Más pestañas",
   "Hidden by width": "Oculto por falta de ancho",
   "Hide commands": "Ocultar comandos",
   "Show commands": "Mostrar comandos",

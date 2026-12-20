@@ -289,6 +289,7 @@ export default {
 
   // Toolbar, panels and pickers
   "More commands": "その他のコマンド",
+  "More tabs": "その他のタブ",
   "Hidden by width": "幅が不足しているため非表示",
   "Hide commands": "コマンドを隠す",
   "Show commands": "コマンドを表示",

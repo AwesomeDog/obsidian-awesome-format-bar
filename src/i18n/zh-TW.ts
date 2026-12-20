@@ -287,6 +287,7 @@ export default {
 
   // Toolbar, panels and pickers
   "More commands": "更多命令",
+  "More tabs": "更多索引標籤",
   "Hidden by width": "因寬度不足而隱藏",
   "Hide commands": "隱藏命令",
   "Show commands": "顯示命令",

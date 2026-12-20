@@ -23,7 +23,7 @@ src/
   editor-ops/   pure transforms returning a Plan
   commands/     registered.ts (registry bridge), apply, dispatch, execute
   toolbar/      button, floating, popover, char-panel, surface (Ribbon + Compact),
-                view (ViewToolbar, topbarMount), fit (group shrink decisions),
+                view (ViewToolbar, topbarMount), fit (shrink and tab-overflow decisions),
                 search-box (+ vanilla-picker types)
 ```
 
@@ -99,7 +99,7 @@ Fixed still sits in normal flow inside the view, so the editor shrinks by exactl
 
 **DOM:** `setIcon()`, `setText()`, `addIcon()`; never `innerHTML`.
 
-**Overflow:** a `ResizeObserver` re-measures on width change; the rest go into sections by the `BUILT_IN_COMMAND_TABS` groups and by each Pinned group. The window ribbon uses `fit.ts` for the same purpose: groups fold from the right into one drop-down each, then hide into **More**, with no horizontal scroll bar. A probe re-measures once the stylesheet arrives, since widths read before that would fold everything. Pinned editing uses one small Modal shared by the Ribbon edit button and the Settings fallback.
+**Overflow:** a `ResizeObserver` re-measures on width change; the rest go into sections by the `BUILT_IN_COMMAND_TABS` groups and by each Pinned group. The window ribbon uses `fit.ts` for the same purpose: four levels (full, small, icon-only, one drop-down per group), then groups hide into **More**, while tab labels overflow into one drop-down; no horizontal scroll bar. Each level's width is measured by setting `data-level` on the group, so the fit decisions read real widths and CSS owns every level's appearance. A probe re-measures once the stylesheet arrives, since widths read before that would fold everything. Pinned editing uses one small Modal shared by the Ribbon edit button and the Settings fallback.
 
 **Following placement:** prefer above the selection, fall back below, clamp horizontally to the view, and **hide rather than cover the selection** when neither fits — a bar that would spill outside the view is hidden rather than clamped, so the vertical direction is never traded away. `pointerdown` calls `preventDefault()` to keep focus and selection.
 

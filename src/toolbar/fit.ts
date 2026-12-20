@@ -1,44 +1,71 @@
+export const RIBBON_LEVELS = 4;
+
 export interface RibbonFit {
-  readonly collapsed: readonly number[];
+  readonly levels: readonly number[];
   readonly hidden: readonly number[];
 }
 
-/** Shrinks groups from the right: full, one drop-down, then into More. */
+export interface TabFit {
+  readonly visible: readonly number[];
+  readonly overflow: readonly number[];
+}
+
+/** Shrinks one level at a time across all groups, then hides from the right into More. */
 export function fitRibbon(
-  full: readonly number[],
-  collapsedWidths: readonly number[],
+  widths: readonly (readonly number[])[],
   available: number,
   moreWidth = 0,
   gap = 0,
 ): RibbonFit {
-  const widths = [...full];
+  const levels = widths.map(() => 0);
   const hidden = new Set<number>();
-  const used = (): number => {
-    const visible = widths.filter((_, index) => !hidden.has(index));
-    return (
-      visible.reduce((sum, width) => sum + width, 0) +
-      gap * Math.max(0, visible.length - 1) +
-      (hidden.size ? moreWidth : 0)
-    );
-  };
-  const collapsed: number[] = [];
-  for (
-    let index = widths.length - 1;
-    index >= 0 && used() > available;
-    index--
-  ) {
-    const full = widths[index] ?? 0;
-    const folded = collapsedWidths[index] ?? full;
-    if (folded >= full) continue;
-    widths[index] = folded;
-    collapsed.push(index);
+  const used = (): number =>
+    levels.reduce(
+      (sum, level, index) =>
+        hidden.has(index) ? sum : sum + (widths[index]?.[level] ?? 0),
+      0,
+    ) +
+    gap * Math.max(0, levels.length - hidden.size - 1) +
+    (hidden.size ? moreWidth : 0);
+  const fits = (): boolean => used() <= available;
+
+  for (let level = 1; level < RIBBON_LEVELS && !fits(); level++) {
+    for (let index = widths.length - 1; index >= 0 && !fits(); index--) {
+      const next = widths[index]?.[level] ?? Infinity;
+      const current = widths[index]?.[levels[index] ?? 0] ?? Infinity;
+      if (next >= current) continue;
+      levels[index] = level;
+    }
   }
-  for (let index = widths.length - 1; index >= 0 && used() > available; index--)
+  for (let index = widths.length - 1; index >= 0 && !fits(); index--)
     hidden.add(index);
   return {
-    collapsed,
+    levels,
     hidden: widths
       .map((_, index) => index)
       .filter((index) => hidden.has(index)),
+  };
+}
+
+/** Tabs that don't fit go into a drop-down; the active tab keeps its place. */
+export function fitTabs(
+  widths: readonly number[],
+  available: number,
+  active: number,
+  moreWidth = 0,
+): TabFit {
+  const all = widths.map((_, index) => index);
+  const total = widths.reduce((sum, width) => sum + width, 0);
+  if (total <= available) return { visible: all, overflow: [] };
+  const hidden = new Set<number>();
+  let used = total + moreWidth;
+  for (let index = widths.length - 1; index >= 0 && used > available; index--) {
+    if (index === active) continue;
+    hidden.add(index);
+    used -= widths[index] ?? 0;
+  }
+  return {
+    visible: all.filter((index) => !hidden.has(index)),
+    overflow: all.filter((index) => hidden.has(index)),
   };
 }

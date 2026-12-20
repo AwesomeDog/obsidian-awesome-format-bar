@@ -595,9 +595,21 @@
     }
     & .tab {
       border-radius: var(--radius-s) var(--radius-s) 0 0;
+      flex: 0 0 auto;
       padding: 0 var(--size-4-2);
       position: relative;
       white-space: nowrap;
+    }
+    & .tab.is-hidden,
+    & .tab-more {
+      display: none;
+    }
+    & .tab-more {
+      flex: 0 0 auto;
+      inline-size: 26px;
+    }
+    & .tab-more.is-visible {
+      display: inline-flex;
     }
     & .tab.is-active {
       background: var(--background-primary);
@@ -655,13 +667,107 @@
       block-size: 98px;
       overflow: hidden;
     }
+    & .group-buttons {
+      flex-wrap: nowrap;
+      gap: 2px;
+    }
+    & .group-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    & .button-icon {
+      display: inline-flex;
+      flex: 0 0 auto;
+    }
+    & .button-label {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & .group .format-button.is-small {
+      block-size: 24px;
+      gap: 6px;
+      inline-size: auto;
+      justify-content: flex-start;
+      max-inline-size: 160px;
+      min-block-size: 24px;
+      min-inline-size: 0;
+      padding: 0 7px 0 5px;
+    }
+    & .group .format-button.is-large {
+      block-size: 72px;
+      flex-direction: column;
+      gap: 3px;
+      inline-size: auto;
+      justify-content: flex-start;
+      max-inline-size: 84px;
+      min-block-size: 72px;
+      min-inline-size: 46px;
+      padding: 6px 5px 2px;
+      text-align: center;
+    }
+    & .format-button.is-large .button-label {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      max-inline-size: 72px;
+      white-space: normal;
+    }
+    & .format-button.is-large .button-icon .svg-icon {
+      block-size: 26px;
+      inline-size: 26px;
+    }
+    & .format-button.is-small .button-icon .svg-icon {
+      block-size: 16px;
+      inline-size: 16px;
+    }
+    & .group[data-level="1"] .format-button.is-large {
+      block-size: 24px;
+      flex-direction: row;
+      gap: 6px;
+      justify-content: flex-start;
+      max-inline-size: 160px;
+      min-block-size: 24px;
+      min-inline-size: 0;
+      padding: 0 7px 0 5px;
+      text-align: start;
+    }
+    & .group[data-level="1"] .format-button.is-large .button-label {
+      display: block;
+      max-inline-size: none;
+      white-space: nowrap;
+    }
+    & .group[data-level="1"] .format-button.is-large .button-icon .svg-icon {
+      block-size: 16px;
+      inline-size: 16px;
+    }
+    &
+      .group[data-level="2"]
+      :is(.format-button.is-small, .format-button.is-large) {
+      block-size: 24px;
+      inline-size: 28px;
+      justify-content: center;
+      max-inline-size: 28px;
+      min-block-size: 24px;
+      min-inline-size: 28px;
+      padding: 0;
+    }
+    & .group[data-level="2"] .button-label {
+      display: none;
+    }
+    & .group[data-level="2"] .button-icon .svg-icon {
+      block-size: 16px;
+      inline-size: 16px;
+    }
     & .group.is-hidden,
-    & .group.is-collapsed .group-buttons,
+    & .group[data-level="3"] .group-buttons,
     & .group-more,
     & .ribbon-more {
       display: none;
     }
-    & .group.is-collapsed .group-more,
+    & .group[data-level="3"] .group-more,
     & .ribbon-more.is-visible {
       align-self: center;
       display: inline-flex;

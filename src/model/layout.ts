@@ -249,6 +249,19 @@ export const RIBBON_TABS = [...BUILT_IN_COMMAND_TABS, PINNED_TAB] as const;
 
 export type TabId = (typeof RIBBON_TABS)[number]["id"];
 
+/** Word's own large buttons: one main action per group, icon above the label. */
+export const RIBBON_LARGE_COMMANDS: readonly CommandId[] = [
+  "paste",
+  "table",
+  "attach-file",
+  "internal-link",
+  "emoji",
+  "toggle-live-preview-source",
+  "zoom-in",
+  "zoom-out",
+  "zoom-reset",
+];
+
 export const COMPACT_GROUPS = [
   ["bold", "italic", "underline", "strikethrough", "highlight"],
   [
