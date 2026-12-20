@@ -1,4 +1,10 @@
-import type { App, Command, Editor, MarkdownFileInfo } from "obsidian";
+import type {
+  App,
+  Command,
+  Editor,
+  MarkdownFileInfo,
+  MarkdownView,
+} from "obsidian";
 import type { CommandSpec } from "../model/types";
 
 /** 1.15.1 keeps active state on the command object, outside the public API. */
@@ -60,6 +66,72 @@ export function activeFormatCommands(
     }
   }
   return active;
+}
+
+/** A mode that stays on keeps its button pressed, like Word's ¶. */
+export interface ToggleSnapshot {
+  readonly source: boolean;
+  readonly preview: boolean;
+  readonly pinned: boolean;
+  readonly leftSidebar: boolean;
+  readonly rightSidebar: boolean;
+  readonly lineNumbers: boolean;
+  readonly readableLineLength: boolean;
+  readonly spellcheck: boolean;
+}
+
+/** getConfig reads Obsidian's own app.json; it sits outside the public API. */
+type AppWithVaultConfig = App & {
+  vault: { getConfig(key: string): unknown };
+};
+
+function configFlag(app: App, key: string, fallback: boolean): boolean {
+  const vault = (app as AppWithVaultConfig).vault;
+  if (typeof vault?.getConfig !== "function") return fallback;
+  try {
+    const value = vault.getConfig(key);
+    return typeof value === "boolean" ? value : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function readToggleSnapshot(
+  app: App,
+  note: MarkdownView | undefined,
+): ToggleSnapshot {
+  const workspace = app.workspace;
+  const leaf = note?.leaf ?? workspace.getMostRecentLeaf();
+  const viewState = leaf?.getViewState();
+  const state = viewState?.state ?? {};
+  return {
+    source: state.source === true,
+    preview: state.mode === "preview",
+    pinned: viewState?.pinned === true,
+    leftSidebar: !workspace.leftSplit.collapsed,
+    rightSidebar: !workspace.rightSplit.collapsed,
+    lineNumbers: configFlag(app, "showLineNumber", false),
+    readableLineLength: configFlag(app, "readableLineLength", true),
+    spellcheck: configFlag(app, "spellcheck", true),
+  };
+}
+
+/** Keyed by command id, so a pinned button lights up too. */
+const LATCHED: Readonly<Record<string, (state: ToggleSnapshot) => boolean>> = {
+  "editor:toggle-source": (s) => s.source,
+  "markdown:toggle-preview": (s) => s.preview,
+  "workspace:toggle-pin": (s) => s.pinned,
+  "app:toggle-left-sidebar": (s) => s.leftSidebar,
+  "app:toggle-right-sidebar": (s) => s.rightSidebar,
+  "editor:toggle-line-numbers": (s) => s.lineNumbers,
+  "editor:toggle-readable-line-length": (s) => s.readableLineLength,
+  "editor:toggle-spellcheck": (s) => s.spellcheck,
+};
+
+export function latchedCommands(state: ToggleSnapshot): ReadonlySet<string> {
+  const lit = new Set<string>();
+  for (const [id, on] of Object.entries(LATCHED)) if (on(state)) lit.add(id);
+  return lit;
 }
 
 /** `listCommands()` cannot stand in: it drops commands while no editor has focus. */

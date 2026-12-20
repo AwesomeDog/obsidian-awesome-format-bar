@@ -245,6 +245,7 @@ The Table options govern editing behavior and text output, not toolbar layout, s
 - **Icons** — Obsidian's built-in Lucide set, with 3 custom SVGs where Lucide has no equivalent: delete row, delete column, and the placeholder drawn when a name resolves to nothing. Heading 1–6 are Lucide's own; the plugin icon ships with the release and is not plugin code.
 - **Naming** — Word terminology, initial capitals, no `Toggle` prefix.
 - **Styling** — colors and icon size follow the active Obsidian theme, so the toolbar scales with the user's global settings. Ribbon icons take a tint from that palette by group; large buttons use the accent color. Each tint is mixed toward black in light themes and white in dark ones, so icons keep 3:1 contrast against the ribbon in both.
+- **Pressed state** — a button whose mode is on stays pressed until the mode ends, like the ¶ button in Word: Source mode, reading view, line numbers, readable line length, spellcheck, the sidebars and a pinned tab, alongside the modes the plugin owns itself.
 - **Exception** — the 10 standard colors are fixed values, because they become document content rather than UI decoration and must not drift when the user changes theme.
 - **Window ribbon** — the desktop tab row uses the title bar's own colors (`--titlebar-background` / `--titlebar-text-color`); the empty strip is the window-drag area in frameless windows, where the left icon ribbon is pushed down to clear it.
 

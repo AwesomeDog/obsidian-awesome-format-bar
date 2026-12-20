@@ -28,7 +28,9 @@ import {
 } from "./commands/execute";
 import {
   activeFormatCommands,
+  latchedCommands,
   missingForwardedCommands,
+  readToggleSnapshot,
   registeredCommandName,
   registeredHotkey,
 } from "./commands/registered";
@@ -192,6 +194,9 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     };
     this.registerEvent(this.app.workspace.on("active-leaf-change", reload));
     this.registerEvent(this.app.workspace.on("layout-change", reload));
+    this.registerEvent(
+      this.app.workspace.on("css-change", () => this.queueRefresh()),
+    );
     this.registerEvent(this.app.workspace.on("file-open", reload));
     this.registerEvent(this.app.workspace.on("window-open", reload));
     this.registerEvent(
@@ -543,6 +548,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
             ? activeFormatCommands(this.app, editor, info)
             : new Set<string>();
         const note = activeNote();
+        const latched = latchedCommands(readToggleSnapshot(this.app, note));
         return {
           inTable: conditions.inTable,
           isEnabled: (spec: CommandSpec): boolean => canRun(spec, conditions),
@@ -558,7 +564,8 @@ export default class AwesomeFormatBarPlugin extends Plugin {
             // A recording runs app-wide, so every bar lights, not just this one.
             (spec.id === "record-audio" && isRecording(this.app)) ||
             (spec.registeredCommandId !== undefined &&
-              active.has(spec.registeredCommandId)),
+              (active.has(spec.registeredCommandId) ||
+                latched.has(spec.registeredCommandId))),
         };
       },
     };

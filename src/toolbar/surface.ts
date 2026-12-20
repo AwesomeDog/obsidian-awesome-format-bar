@@ -783,7 +783,10 @@ export class ToolbarSurface {
       const enabled = state.isEnabled(spec);
       button.disabled = !enabled;
       button.setAttribute("aria-disabled", String(!enabled));
-      button.toggleClass("is-active", state.isLatched(spec));
+      const latched = state.isLatched(spec);
+      button.toggleClass("is-active", latched);
+      if (latched) button.setAttr("aria-pressed", "true");
+      else button.removeAttribute("aria-pressed");
     }
     if (this.position !== "top") this.layoutCompact();
     if (this.position === "following") this.positionFollowing();
