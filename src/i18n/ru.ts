@@ -258,7 +258,8 @@ export default {
     "Компактная панель закреплена в нижней части редактора.",
   "Compact bar above the selection.":
     "Компактная панель отображается над выделенным фрагментом.",
-  "Ribbon pinned above the editor.": "Лента закреплена над редактором.",
+  "Window ribbon across the top of Obsidian.":
+    "Лента в верхней части окна Obsidian.",
   "Editor menu": "Меню редактора",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Добавляет в контекстное меню редактора подменю со всеми командами.",

@@ -84,7 +84,7 @@ Obsidian est rapide **à condition** de déjà parler Markdown. Pour tous les au
 
 ### 🧭 Quatre positions de barre, à combiner librement
 
-- **Ruban（Haut）** —— la barre complète à onglets, épinglée au-dessus de l'éditeur. *Activée par défaut.*
+- **Ruban（Haut）** —— sur ordinateur, la barre complète à onglets déployée en haut de la fenêtre et partagée par tous les volets ; sur mobile, épinglée au-dessus de l'éditeur. *Activée par défaut.*
 - **Flottante** —— une barre compacte qui suit votre sélection, comme la barre de sélection de Word ou Google Docs. **La barre flottante ne recouvre jamais ce que vous êtes en train de modifier.**
 - **Bas** —— une barre compacte épinglée en bas de l'éditeur.
 - **Menu de l'éditeur** —— toute la table de commandes dans un sous-menu du menu contextuel de la note.

@@ -23,7 +23,8 @@ src/
   editor-ops/   pure transforms returning a Plan
   commands/     registered.ts (registry bridge), apply, dispatch, execute
   toolbar/      button, floating, popover, char-panel, surface (Ribbon + Compact),
-                view (ViewToolbar) (+ vanilla-picker types)
+                view (ViewToolbar, topbarMount), fit (group shrink decisions),
+                search-box (+ vanilla-picker types)
 ```
 
 Direction: `main → toolbar → commands → editor-ops`, `main → settings → model`. No cycles, no upward imports. **No `index.ts`** — imports point at concrete files, so dependencies stay explicit and no logic hides in a barrel.
@@ -92,11 +93,13 @@ Buttons, palette and future shortcuts all run `executeSpec(spec, context)`: chec
 
 **Multi-window:** one lightweight listener set per `Document`, tracked in a `Set` held strongly — a settings change has to reach every window — and dropped on `window-close`.
 
-**Ownership:** one `ViewToolbar` per view owning 0–3 surfaces that share the command table and state computation, each with its own non-persisted `activeTab`. Mounting uses only the public `contentEl` and plugin class names. Top and Fixed both sit in normal flow inside the view, so the editor shrinks by exactly the bar's height and no spacer is needed; Following is positioned absolutely against the view rect. Fixed adds a bottom margin carrying the safe-area inset, per split pane — no global bottom bar.
+**Ownership:** one `ViewToolbar` per view owning 0–3 surfaces that share the command table and state computation, each with its own non-persisted `activeTab`. On desktop the Top ribbon is a separate `ViewToolbar` per `Document`, held in a map alongside its top-bar element; the same host factory takes `view | null`, and the window host resolves conditions against the active view. `topbarMount()` finds `.app-container > .horizontal-main-container` and returns null if Obsidian's layout changes, so the bar simply stays away; this is the one internal selector in the toolbar layer. A closed pop-out keeps its document alive with `defaultView === null`, so mounting checks that too. The window bar hides on a Canvas board and follows `active-leaf-change`; its `activeTab` lives on the `ViewToolbar` so a rerender keeps it.
+
+Fixed still sits in normal flow inside the view, so the editor shrinks by exactly the bar's height and no spacer is needed; Following is positioned absolutely against the view rect. Fixed adds a bottom margin carrying the safe-area inset, per split pane — no global bottom bar. On mobile Top remains a per-view ribbon.
 
 **DOM:** `setIcon()`, `setText()`, `addIcon()`; never `innerHTML`.
 
-**Overflow:** a `ResizeObserver` re-measures on width change; the rest go into sections by the `BUILT_IN_COMMAND_TABS` groups and by each Pinned group. Pinned editing uses one small Modal shared by the Ribbon edit button and the Settings fallback.
+**Overflow:** a `ResizeObserver` re-measures on width change; the rest go into sections by the `BUILT_IN_COMMAND_TABS` groups and by each Pinned group. The window ribbon uses `fit.ts` for the same purpose: groups fold from the right into one drop-down each, then hide into **More**, with no horizontal scroll bar. A probe re-measures once the stylesheet arrives, since widths read before that would fold everything. Pinned editing uses one small Modal shared by the Ribbon edit button and the Settings fallback.
 
 **Following placement:** prefer above the selection, fall back below, clamp horizontally to the view, and **hide rather than cover the selection** when neither fits — a bar that would spill outside the view is hidden rather than clamped, so the vertical direction is never traded away. `pointerdown` calls `preventDefault()` to keep focus and selection.
 
@@ -137,7 +140,7 @@ Only `getSettingDefinitions()` is overridden; the framework owns rendering, sear
 
 Lucide via `setIcon()`, nothing bundled; a placeholder icon on lookup failure so no button is blank. The 3 custom SVGs (placeholder, delete row, delete column) are code constants in `main.ts`; Heading 1–6 come from Lucide, and `toolbar/icons.ts` carries a fallback chain for names a release may rename.
 
-All selectors start with `.awesome-format-bar` and use Obsidian variables, except the whitespace marks, which have to target CodeMirror's own `.cm-highlight*` classes; the palette's document colors are the only literal hex. Stable `min-width` / `min-height` keep measurement from jittering. ≥32px hit areas under `pointer: coarse`. `prefers-reduced-motion` honoured, and no state change waits on an animation.
+All selectors start with `.awesome-format-bar` and use Obsidian variables, except the whitespace marks, which have to target CodeMirror's own `.cm-highlight*` classes, and the window-bar clearance rules, which must reach Obsidian's `.titlebar-button-container` / `.workspace-ribbon` / `is-hidden-frameless` body classes; the palette's document colors are the only literal hex. Stable `min-width` / `min-height` keep measurement from jittering. ≥32px hit areas under `pointer: coarse`. `prefers-reduced-motion` honoured, and no state change waits on an animation.
 
 Unavailable commands set both `disabled` and `aria-disabled`. The toolbar handles keys only while one of its buttons has focus.
 

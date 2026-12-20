@@ -258,7 +258,8 @@ export default {
     "La barra compacta se ancla en la parte inferior del editor.",
   "Compact bar above the selection.":
     "La barra compacta se muestra encima de la selección.",
-  "Ribbon pinned above the editor.": "La cinta se ancla encima del editor.",
+  "Window ribbon across the top of Obsidian.":
+    "Cinta en la parte superior de la ventana de Obsidian.",
   "Editor menu": "Menú del editor",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Añade al menú contextual del editor un submenú con todos los comandos.",

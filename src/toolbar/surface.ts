@@ -18,6 +18,8 @@ import {
   createTabButton,
   runCommand,
 } from "./button";
+import { fitRibbon } from "./fit";
+import { createSearchBox } from "./search-box";
 import type { ToolbarHost } from "./host";
 import { resolveIcon } from "./icons";
 import {
@@ -31,6 +33,11 @@ const FOLLOWING_GAP = 8;
 /** Mirrors the `--size-4-4` inline margin both Compact bars get in styles.css. */
 const SIDE_MARGIN = 16;
 const PINNED_EMPTY = "No pinned commands yet.";
+
+interface TabState {
+  readonly get: () => TabId;
+  readonly set: (id: TabId) => void;
+}
 /** Collapse lives on `<body>` so every Ribbon shares it, and dies with the app. */
 const RIBBON_COLLAPSED = "awesome-format-bar-ribbon-collapsed";
 
@@ -39,9 +46,11 @@ export class ToolbarSurface {
   private readonly buttons = new Map<HTMLButtonElement, CommandSpec>();
   private readonly host: ToolbarHost;
   private readonly position: ToolbarPosition;
+  private readonly windowRibbon: boolean;
   private readonly observer: ResizeObserver | null = null;
   private readonly boardObserver: MutationObserver | null = null;
-  private activeTab: TabId = "home";
+  private readonly tabState: TabState | null;
+  private ownTab: TabId = "home";
   private wasInTable = false;
   private autoSwitched = false;
   private tabBeforeTable: TabId = "home";
@@ -49,19 +58,34 @@ export class ToolbarSurface {
   private overflowEl: HTMLButtonElement | null = null;
   private overflowed: CommandSpec[] = [];
   private measuredWidth = -1;
+  private ribbonGroups: { el: HTMLElement; specs: readonly CommandSpec[] }[] =
+    [];
+  private ribbonPanel: HTMLElement | null = null;
+  private ribbonMoreEl: HTMLButtonElement | null = null;
+  private ribbonObserver: ResizeObserver | null = null;
+  private ribbonFrame = 0;
+  private ribbonWidth = -1;
+  private styleTimer = 0;
 
-  constructor(host: ToolbarHost, position: ToolbarPosition) {
+  constructor(
+    host: ToolbarHost,
+    position: ToolbarPosition,
+    parent?: HTMLElement,
+    tabState?: TabState,
+  ) {
     this.host = host;
     this.position = position;
+    this.windowRibbon = position === "top" && parent !== undefined;
+    this.tabState = tabState ?? null;
     const ribbon = position === "top";
-    this.el = host.containerEl.createDiv({
+    this.el = (parent ?? host.containerEl).createDiv({
       attr: { role: "toolbar" },
       cls: [
         "awesome-format-bar",
         `awesome-format-bar--${position}`,
         ribbon ? "awesome-format-bar--ribbon" : "awesome-format-bar--compact",
       ].join(" "),
-      prepend: ribbon,
+      prepend: ribbon && !parent,
     });
     if (ribbon) this.renderRibbon();
     else this.renderCompact();
@@ -82,15 +106,34 @@ export class ToolbarSurface {
     }
   }
 
+  /** The window bar's tab survives a rerender; a view bar owns its own. */
+  private get activeTab(): TabId {
+    return this.tabState ? this.tabState.get() : this.ownTab;
+  }
+
+  private set activeTab(id: TabId) {
+    if (this.tabState) this.tabState.set(id);
+    else this.ownTab = id;
+  }
+
   destroy(): void {
     this.observer?.disconnect();
     this.boardObserver?.disconnect();
+    this.ribbonObserver?.disconnect();
+    const win = this.el.ownerDocument.defaultView ?? window;
+    win.clearInterval(this.styleTimer);
+    if (this.ribbonFrame) win.cancelAnimationFrame(this.ribbonFrame);
     this.el.remove();
   }
 
   rerender(): void {
     this.buttons.clear();
     this.measuredWidth = -1;
+    this.ribbonObserver?.disconnect();
+    this.ribbonObserver = null;
+    this.ribbonMoreEl = null;
+    this.ribbonGroups = [];
+    this.ribbonWidth = -1;
     this.el.empty();
     if (this.position === "top") this.renderRibbon();
     else this.renderCompact();
@@ -98,10 +141,18 @@ export class ToolbarSurface {
   }
 
   private renderRibbon(): void {
-    const tabs = this.el.createDiv({
-      attr: { role: "tablist" },
-      cls: "tab-row",
-    });
+    const tabs = this.el.createDiv({ cls: "tab-row" });
+    let tabList = tabs;
+    let end = tabs;
+    if (this.windowRibbon) {
+      this.renderQuickAccess(tabs);
+      tabList = tabs.createDiv({
+        attr: { role: "tablist" },
+        cls: "ribbon-tabs",
+      });
+      tabs.createDiv({ cls: "ribbon-tab-spacer" });
+      end = tabs.createDiv({ cls: "ribbon-tab-end" });
+    } else tabs.setAttr("role", "tablist");
     const panel = this.el.createDiv({
       attr: { role: "tabpanel" },
       cls: "tab-panel",
@@ -109,7 +160,7 @@ export class ToolbarSurface {
 
     for (const tab of RIBBON_TABS) {
       const active = tab.id === this.activeTab;
-      createTabButton(tabs, {
+      createTabButton(tabList, {
         active,
         cls: "tab",
         onClick: () => this.pickTab(tab.id),
@@ -117,13 +168,21 @@ export class ToolbarSurface {
         text: tab.name,
       });
     }
-    this.renderSearchToggle(tabs);
-    this.renderCollapseToggle(tabs);
+    this.renderSearchToggle(end);
+    this.renderCollapseToggle(end);
     this.renderGroups(panel);
   }
 
-  private renderCollapseToggle(tabs: HTMLElement): void {
-    const caret = createIconButton(tabs, {
+  private renderQuickAccess(tabs: HTMLElement): void {
+    const qat = tabs.createDiv({ cls: "ribbon-qat" });
+    for (const id of ["undo", "redo"] as const) {
+      const spec = commandById(id);
+      this.buttons.set(createButton(qat, spec, this.host), spec);
+    }
+  }
+
+  private renderCollapseToggle(end: HTMLElement): void {
+    const caret = createIconButton(end, {
       cls: "ribbon-collapse",
       icon: "chevron-up",
       label: this.collapsed ? t("Show commands") : t("Hide commands"),
@@ -133,8 +192,25 @@ export class ToolbarSurface {
     this.syncCaret();
   }
 
-  private renderSearchToggle(tabs: HTMLElement): void {
-    const button = createIconButton(tabs, {
+  private renderSearchToggle(end: HTMLElement): void {
+    if (this.windowRibbon) {
+      const box = createSearchBox(end, {
+        label: t("Search…"),
+        onChange: () => {},
+        placeholder: t("Search…"),
+      });
+      box.el.readOnly = true;
+      box.el.addEventListener("pointerdown", (event) => event.preventDefault());
+      box.el.addEventListener("click", () =>
+        openSearchPopover(
+          box.el,
+          (query) => this.commandSections(box.el, query),
+          () => this.host.focusEditor(),
+        ),
+      );
+      return;
+    }
+    const button = createIconButton(end, {
       cls: "ribbon-search",
       icon: "search",
       label: t("Search…"),
@@ -175,22 +251,133 @@ export class ToolbarSurface {
     const row = groupEl.createDiv({ cls: "group-buttons" });
     for (const spec of specs)
       this.buttons.set(createButton(row, spec, this.host), spec);
+    if (this.windowRibbon) {
+      const more = groupEl.createEl("button", {
+        attr: { "aria-label": label, type: "button" },
+        cls: "format-button group-more",
+      });
+      resolveIcon(more, "chevron-down");
+      setTooltip(more, label);
+      more.addEventListener("pointerdown", (event) => event.preventDefault());
+      more.addEventListener("click", () =>
+        openPopover(
+          more,
+          [
+            {
+              items: specs
+                .filter((spec) => this.host.state().isEnabled(spec))
+                .map((spec) => ({
+                  icon: spec.icon,
+                  label: spec.name,
+                  onChoose: () => runCommand(more, spec, this.host),
+                })),
+              title: label,
+            },
+          ],
+          () => this.host.focusEditor(),
+        ),
+      );
+    }
     groupEl.createDiv({ cls: "group-name", text: label });
+    if (this.windowRibbon) this.ribbonGroups.push({ el: groupEl, specs });
   }
 
   private renderGroups(panel: HTMLElement): void {
     panel.empty();
-    if (this.activeTab === PINNED_TAB.id) {
-      this.renderPinned(panel);
-      return;
+    this.ribbonGroups = [];
+    this.ribbonMoreEl = null;
+    this.ribbonPanel = panel;
+    if (this.activeTab === PINNED_TAB.id) this.renderPinned(panel);
+    else {
+      const tab =
+        BUILT_IN_COMMAND_TABS.find(
+          (candidate) => candidate.id === this.activeTab,
+        ) ?? BUILT_IN_COMMAND_TABS[0];
+      for (const group of tab.groups as readonly RibbonGroup[])
+        this.renderGroup(panel, group.name, group.commands.map(commandById));
     }
-    const tab =
-      BUILT_IN_COMMAND_TABS.find(
-        (candidate) => candidate.id === this.activeTab,
-      ) ?? BUILT_IN_COMMAND_TABS[0];
-    for (const group of tab.groups as readonly RibbonGroup[])
-      this.renderGroup(panel, group.name, group.commands.map(commandById));
     this.refresh();
+    if (this.windowRibbon) this.initRibbonLayout(panel);
+  }
+
+  private initRibbonLayout(panel: HTMLElement): void {
+    this.ribbonObserver?.disconnect();
+    const more = panel.createEl("button", {
+      attr: { "aria-label": t("More commands"), type: "button" },
+      cls: "format-button ribbon-more",
+    });
+    resolveIcon(more, "more-horizontal");
+    setTooltip(more, t("More commands"));
+    more.addEventListener("pointerdown", (event) => event.preventDefault());
+    more.addEventListener("click", () =>
+      openPopover(more, this.commandSections(more, ""), () =>
+        this.host.focusEditor(),
+      ),
+    );
+    this.ribbonMoreEl = more;
+    this.ribbonObserver = new ResizeObserver(() => {
+      const win = this.el.ownerDocument.defaultView ?? window;
+      if (this.ribbonFrame) return;
+      this.ribbonFrame = win.requestAnimationFrame(() => {
+        this.ribbonFrame = 0;
+        this.layoutRibbon(true);
+      });
+    });
+    this.ribbonObserver.observe(this.el);
+    this.layoutRibbon(true);
+    this.awaitRibbonStyles();
+  }
+
+  private layoutRibbon(force = false): void {
+    const more = this.ribbonMoreEl;
+    const panel = this.ribbonPanel;
+    const groups = this.ribbonGroups;
+    if (!more || !panel || groups.length === 0) return;
+    const width = panel.clientWidth;
+    if (!force && width === this.ribbonWidth) return;
+    this.ribbonWidth = width;
+    for (const { el } of groups) {
+      el.removeClass("is-collapsed");
+      el.removeClass("is-hidden");
+    }
+    more.removeClass("is-visible");
+    const hit = more.offsetWidth || 26;
+    const full = groups.map(({ el }) => el.offsetWidth);
+    const folded = groups.map(
+      ({ el }) =>
+        Math.max(
+          el.querySelector<HTMLElement>(".group-name")?.offsetWidth ?? 0,
+          hit,
+        ) + 8,
+    );
+    const fit = fitRibbon(full, folded, width, hit + 8);
+    for (const index of fit.collapsed)
+      groups[index]?.el.addClass("is-collapsed");
+    for (const index of fit.hidden) groups[index]?.el.addClass("is-hidden");
+    if (fit.hidden.length) more.addClass("is-visible");
+  }
+
+  /** The stylesheet can arrive after the bar; widths measured too early are wrong. */
+  private awaitRibbonStyles(): void {
+    const win = this.el.ownerDocument.defaultView ?? window;
+    win.clearInterval(this.styleTimer);
+    const styled = (): boolean => {
+      const probe = this.el.createDiv({ cls: "ribbon-tabs" });
+      const display = win.getComputedStyle(probe).display;
+      probe.remove();
+      return display === "flex";
+    };
+    if (styled()) return;
+    let tries = 0;
+    this.styleTimer = win.setInterval(() => {
+      if (!this.el.isConnected || ++tries > 200) {
+        win.clearInterval(this.styleTimer);
+        return;
+      }
+      if (!styled()) return;
+      win.clearInterval(this.styleTimer);
+      this.layoutRibbon(true);
+    }, 50);
   }
 
   /** Rebuilt on every open: a pinned command may have gone since. */
@@ -224,7 +411,6 @@ export class ToolbarSurface {
     }
     for (const { label, specs } of groups)
       this.renderGroup(panel, label, specs);
-    this.refresh();
   }
 
   /** Word activates its Table tab on entering a table; a manual pick wins. */

@@ -41,7 +41,7 @@ const TOGGLE_LABELS: Record<ToolbarToggle, string> = {
 const TOGGLE_HINTS: Record<ToolbarToggle, string> = {
   fixed: "Compact bar pinned to the bottom of the editor.",
   following: "Compact bar above the selection.",
-  top: "Ribbon pinned above the editor.",
+  top: "Window ribbon across the top of Obsidian.",
   editorMenu:
     "Adds a submenu with every command to the editor's right-click menu.",
 };

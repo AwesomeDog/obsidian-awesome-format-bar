@@ -81,7 +81,7 @@ import { CodeLanguageSuggest } from "./suggest";
 import type { ToolbarHost, ToolbarState } from "./toolbar/host";
 import { missingIcons } from "./toolbar/icons";
 import { closeFloating } from "./toolbar/floating";
-import { ViewToolbar } from "./toolbar/view";
+import { topbarMount, ViewToolbar } from "./toolbar/view";
 import {
   isTypewriterModeEnabled,
   toggleTypewriterMode,
@@ -153,6 +153,12 @@ export default class AwesomeFormatBarPlugin extends Plugin {
   settings: Settings = structuredClone(DEFAULT_SETTINGS);
 
   private readonly toolbars = new Map<ItemView, ViewToolbar>();
+
+  /** One ribbon per Electron window on desktop; pop-outs have their own document. */
+  private readonly windowRibbons = new Map<
+    Document,
+    { el: HTMLElement; toolbar: ViewToolbar }
+  >();
 
   /** Pop-out windows bind their own; `window-close` unbinds theirs. */
   private readonly boundDocuments = new Map<Document, () => void>();
@@ -235,6 +241,10 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     this.boundDocuments.clear();
     for (const toolbar of this.toolbars.values()) toolbar.destroy();
     this.toolbars.clear();
+    for (const { toolbar } of this.windowRibbons.values()) toolbar.destroy();
+    for (const doc of this.windowRibbons.keys())
+      doc.body.removeClass("awesome-format-bar-has-topbar");
+    this.windowRibbons.clear();
   }
 
   async saveSettings(): Promise<void> {
@@ -300,12 +310,56 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     for (const view of views) {
       const existing = this.toolbars.get(view);
       if (existing) existing.sync();
-      else this.toolbars.set(view, new ViewToolbar(this.createHost(view)));
+      else
+        this.toolbars.set(
+          view,
+          new ViewToolbar(this.createHost(view, view.contentEl)),
+        );
+    }
+    this.syncWindowRibbon();
+    for (const { toolbar } of this.windowRibbons.values())
+      toolbar.queueRefresh();
+  }
+
+  private syncWindowRibbon(): void {
+    const wants =
+      Platform.isDesktopApp &&
+      enabledToolbarPositions(this.settings, Platform.isMobile).includes("top");
+    const mounts = new Map<Document, ReturnType<typeof topbarMount>>();
+    // A closed pop-out keeps its document alive with defaultView === null.
+    if (wants)
+      for (const doc of this.boundDocuments.keys())
+        mounts.set(doc, doc.defaultView ? topbarMount(doc) : null);
+    for (const [doc, bar] of this.windowRibbons) {
+      if (mounts.get(doc) && bar.el.isConnected) continue;
+      bar.toolbar.destroy();
+      doc.body.removeClass("awesome-format-bar-has-topbar");
+      this.windowRibbons.delete(doc);
+    }
+    for (const [doc, mount] of mounts) {
+      if (!mount || this.windowRibbons.has(doc)) continue;
+      const el = mount.parent.createDiv({ cls: "awesome-format-bar-topbar" });
+      mount.parent.insertBefore(el, mount.before);
+      doc.body.addClass("awesome-format-bar-has-topbar");
+      this.windowRibbons.set(doc, {
+        el,
+        toolbar: new ViewToolbar(this.createHost(null, el), el),
+      });
+    }
+    // The window bar would frame the whole board, not the card being edited.
+    const canvas =
+      this.app.workspace.getActiveViewOfType(ItemView)?.getViewType() ===
+      "canvas";
+    for (const { el } of this.windowRibbons.values()) {
+      if (canvas) el.hide();
+      else el.show();
     }
   }
 
   private queueRefresh(): void {
     for (const toolbar of this.toolbars.values()) toolbar.queueRefresh();
+    for (const { toolbar } of this.windowRibbons.values())
+      toolbar.queueRefresh();
   }
 
   private bindDocument(doc: Document): void {
@@ -392,19 +446,30 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     return { padWidth: this.settings.padCellWidthWithSpaces };
   }
 
-  private createHost(view: ItemView): ToolbarHost {
+  private createHost(
+    view: ItemView | null,
+    containerEl: HTMLElement,
+  ): ToolbarHost {
     const settings = (): Settings => this.settings;
-    const note = view instanceof MarkdownView ? view : undefined;
+    const windowRibbon = view === null;
+    const activeNote = (): MarkdownView | undefined =>
+      windowRibbon
+        ? (this.app.workspace.getActiveViewOfType(MarkdownView) ?? undefined)
+        : view instanceof MarkdownView
+          ? view
+          : undefined;
     // A Canvas card has no view: its editor is the active one while this is.
     const target = (): MarkdownFileInfo | null => {
+      const note = activeNote();
       if (note) return note.getMode() === "source" ? note : null;
+      if (windowRibbon) return null;
       const active = this.app.workspace.getActiveViewOfType(ItemView) === view;
       return active ? this.app.workspace.activeEditor : null;
     };
     return {
-      containerEl: view.contentEl,
+      containerEl,
       execute: (spec: CommandSpec, optionValue?: string): void => {
-        void this.execute(spec, note, optionValue);
+        void this.execute(spec, activeNote(), optionValue);
       },
       focusEditor: (): void => {
         target()?.editor?.focus();
@@ -433,19 +498,25 @@ export default class AwesomeFormatBarPlugin extends Plugin {
           ? t("Stop Recording · {time}", { time: recordingClock() })
           : spec.name,
       get positions(): readonly ToolbarPosition[] {
-        const all = enabledToolbarPositions(settings(), Platform.isMobile);
+        if (windowRibbon) return ["top"];
+        let all = enabledToolbarPositions(settings(), Platform.isMobile);
+        // Desktop Top belongs to the window, so every view skips it there.
+        if (Platform.isDesktopApp)
+          all = all.filter((position) => position !== "top");
         // Top and Fixed would frame the whole board, not the card being edited.
-        return note ? all : all.filter((position) => position === "following");
+        return view instanceof MarkdownView
+          ? all
+          : all.filter((position) => position === "following");
       },
       pinnedSpecs: (): CommandSpec[] => this.pinnedSpecs(),
       pinnedCommands: (): readonly PinnedCommand[] => this.settings.pinned,
       editPinned: (): void => this.openPinnedManager(),
       state: (): ToolbarState => {
-        // Conditions come from the owning view, not the active one.
+        // Conditions come from the owning view, or the active one for the window bar.
         const info = target();
         const editor = info?.editor ?? null;
         const conditions = runConditions(this.app, editor);
-        const focusedEl = view.contentEl.ownerDocument.activeElement;
+        const focusedEl = containerEl.ownerDocument.activeElement;
         // Mirrors Obsidian's title/properties gate; CSS survives pop-out realms.
         const inTitleOrProperties =
           focusedEl !== null &&
@@ -456,6 +527,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
           info && editor && !inTitleOrProperties
             ? activeFormatCommands(this.app, editor, info)
             : new Set<string>();
+        const note = activeNote();
         return {
           inTable: conditions.inTable,
           isEnabled: (spec: CommandSpec): boolean => canRun(spec, conditions),
@@ -602,6 +674,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     this.settings.pinned = flattenPinnedGroups(pinnedGroups(next));
     await this.saveData(this.settings);
     for (const toolbar of this.toolbars.values()) toolbar.rerender();
+    for (const { toolbar } of this.windowRibbons.values()) toolbar.rerender();
   }
 
   private async execute(

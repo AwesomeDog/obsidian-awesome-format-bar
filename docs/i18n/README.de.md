@@ -84,7 +84,7 @@ Obsidian ist schnell — **wenn** Sie bereits Markdown beherrschen. Für alle an
 
 ### 🧭 Vier Leistenpositionen, frei kombinierbar
 
-- **Menüband (Oben)** — die vollständige, in Registerkarten unterteilte Symbolleiste, fest über dem Editor. *Standard.*
+- **Menüband (Oben)** — auf dem Desktop die vollständige Symbolleiste über das ganze Fenster, von allen geteilten Bereichen gemeinsam genutzt; auf Mobilgeräten fest über dem Editor. *Standard.*
 - **Mitlaufend** — eine kompakte Leiste, die über der aktuellen Auswahl schwebt, wie die Auswahl-Symbolleiste in Word oder Google Docs. **Die mitlaufende Leiste verdeckt nie, was Sie gerade bearbeiten.**
 - **Unten** — eine kompakte Leiste, die am unteren Rand des Editors fixiert ist.
 - **Editor-Menü** — die gesamte Befehlstabelle als ein Untermenü des Rechtsklick-Menüs der Notiz.

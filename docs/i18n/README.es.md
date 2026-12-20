@@ -84,7 +84,7 @@ Obsidian es rápido **si** ya hablas Markdown. Para todos los demás ——estud
 
 ### 🧭 Cuatro posiciones de barra, combinables libremente
 
-- **Cinta（Superior）** —— la barra completa con pestañas, fijada encima del editor. *Activa por defecto.*
+- **Cinta（Superior）** —— en escritorio, la barra completa con pestañas ocupa la parte superior de la ventana y la comparten todos los paneles divididos; en móvil, fijada encima del editor. *Activa por defecto.*
 - **Flotante** —— una barra compacta que aparece sobre la selección actual, como la barra de selección de Word o Google Docs. **La barra Flotante nunca tapa lo que estás editando.**
 - **Inferior** —— una barra compacta fijada en la parte inferior del editor.
 - **Menú del editor** —— toda la tabla de comandos en un submenú del menú contextual de la nota.

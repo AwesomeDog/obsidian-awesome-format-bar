@@ -256,7 +256,8 @@ export default {
   "Compact bar pinned to the bottom of the editor.":
     "紧凑工具栏固定在编辑器底部。",
   "Compact bar above the selection.": "紧凑工具栏显示在所选内容上方。",
-  "Ribbon pinned above the editor.": "功能区固定在编辑器上方。",
+  "Window ribbon across the top of Obsidian.":
+    "功能区固定在 Obsidian 窗口顶部。",
   "Editor menu": "编辑器菜单",
   "Adds a submenu with every command to the editor's right-click menu.":
     "在编辑器的右键菜单中加入一个包含全部命令的子菜单。",

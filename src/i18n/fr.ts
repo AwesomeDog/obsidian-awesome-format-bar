@@ -258,8 +258,8 @@ export default {
     "La barre compacte est épinglée en bas de l'éditeur.",
   "Compact bar above the selection.":
     "La barre compacte s'affiche au-dessus de la sélection.",
-  "Ribbon pinned above the editor.":
-    "Le ruban est épinglé au-dessus de l'éditeur.",
+  "Window ribbon across the top of Obsidian.":
+    "Ruban en haut de la fenêtre d'Obsidian.",
   "Editor menu": "Menu de l'éditeur",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Ajoute au menu contextuel de l'éditeur un sous-menu avec toutes les commandes.",

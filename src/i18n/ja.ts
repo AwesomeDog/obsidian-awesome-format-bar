@@ -257,7 +257,8 @@ export default {
     "コンパクト バーがエディターの下部に固定されます。",
   "Compact bar above the selection.":
     "コンパクト バーが選択範囲の上に表示されます。",
-  "Ribbon pinned above the editor.": "リボンがエディターの上部に固定されます。",
+  "Window ribbon across the top of Obsidian.":
+    "リボンが Obsidian ウィンドウの上部に固定されます。",
   "Editor menu": "エディターメニュー",
   "Adds a submenu with every command to the editor's right-click menu.":
     "エディターの右クリックメニューに、すべてのコマンドを含むサブメニューを追加します。",

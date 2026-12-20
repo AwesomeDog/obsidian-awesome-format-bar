@@ -62,7 +62,7 @@ Obsidian is fast **if** you already speak Markdown. For everyone else — studen
 
 | | |
 | --- | --- |
-| **Toolbar positions** | Top ribbon, floating bar above the selection, fixed bottom bar, editor menu (right-click) — four independent switches, combine freely |
+| **Toolbar positions** | Window-wide top ribbon (desktop), floating bar above the selection, fixed bottom bar, editor menu (right-click) — four independent switches, combine freely |
 | **Commands** | **208** built-in, **190** available in the command palette for custom hotkeys |
 | **Tabs** | Home · Insert · View · Table · Links · Utilities · **Pinned** |
 | **Callouts** | All 12 Obsidian callout types in one drop-down |
@@ -82,7 +82,7 @@ Obsidian is fast **if** you already speak Markdown. For everyone else — studen
 
 ### 🧭 Four positions, freely combined
 
-- **Ribbon (Top)** — the full, tabbed toolbar pinned above the editor. *Default.*
+- **Ribbon (Top)** — the full, tabbed toolbar across the top of the window on desktop, shared by every split pane; above the editor on mobile. *Default.*
 - **Following** — a compact bar that floats above your current selection, like the selection toolbar in Word or Google Docs. **The Following bar never covers what you are editing.**
 - **Fixed** — a compact bar pinned to the bottom of the editor.
 - **Editor menu** — the whole command table as one submenu of the note's right-click menu.
@@ -215,7 +215,7 @@ Settings → **Community plugins** → **Browse** → search for **"Awesome Form
 ## Getting started
 
 1. Open **Settings → Awesome Format Bar** and toggle the four positions you want: **Top**, **Following**, **Fixed** and **Editor menu**. Desktop and Mobile have their own set of switches.
-2. The **Ribbon (Top)** has seven tabs; the last one, **Pinned**, holds the commands you pin yourself. While it is empty it shows an add hint; use the edit button to manage commands and groups.
+2. The **Ribbon (Top)** sits in the title bar area on desktop and has seven tabs; the last one, **Pinned**, holds the commands you pin yourself. While it is empty it shows an add hint; use the edit button to manage commands and groups. Narrow the window and groups fold into drop-downs, then into **More**.
 3. The **compact bars** (Following / Fixed) carry a fixed subset of commands; buttons that don't fit the available width collapse into the `⋯` overflow menu, which also lists every other command grouped by tab, and your pinned ones.
 4. Open the **Pinned** edit button to add commands, choose icons, create or rename groups, drag to reorder, move commands, or delete them. Settings keeps a fallback entry for the same manager. Pinned commands behave exactly like their command-palette counterparts.
 5. Prefer the keyboard? Turn **all four toggles off** and the plugin adds nothing to your screen at all, while all **190 palette-registered commands** keep working and can be bound to your own hotkeys in **Settings → Hotkeys**. In other words: you can use it as a pure command/hotkey pack and never click a button.

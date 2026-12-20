@@ -258,8 +258,8 @@ export default {
     "Die kompakte Leiste wird am unteren Rand des Editors fixiert.",
   "Compact bar above the selection.":
     "Die kompakte Leiste wird über der Auswahl angezeigt.",
-  "Ribbon pinned above the editor.":
-    "Das Menüband wird über dem Editor fixiert.",
+  "Window ribbon across the top of Obsidian.":
+    "Menüband oben im Obsidian-Fenster.",
   "Editor menu": "Editor-Menü",
   "Adds a submenu with every command to the editor's right-click menu.":
     "Fügt dem Rechtsklick-Menü des Editors ein Untermenü mit allen Befehlen hinzu.",

@@ -567,6 +567,148 @@
   }
 }
 
+/* ---------------------------- Window Top Bar ------------------------------ */
+.awesome-format-bar-topbar {
+  .awesome-format-bar--ribbon {
+    & .tab-row {
+      align-items: center;
+      background: var(--titlebar-background, var(--background-secondary));
+      block-size: 32px;
+      color: var(--titlebar-text-color, var(--text-muted));
+      gap: var(--size-2-1);
+      padding: 0 var(--size-4-2);
+    }
+    & .tab-row button {
+      color: inherit;
+    }
+    & .ribbon-qat {
+      display: flex;
+      gap: 2px;
+    }
+    & .ribbon-tabs {
+      align-items: stretch;
+      align-self: stretch;
+      display: flex;
+      gap: 2px;
+      overflow: hidden;
+      padding-block-start: 4px;
+    }
+    & .tab {
+      border-radius: var(--radius-s) var(--radius-s) 0 0;
+      padding: 0 var(--size-4-2);
+      position: relative;
+      white-space: nowrap;
+    }
+    & .tab.is-active {
+      background: var(--background-primary);
+      color: var(--text-normal);
+    }
+    & .tab.is-active::after {
+      background: var(--interactive-accent);
+      block-size: 2px;
+      content: "";
+      inset: auto var(--size-4-2) 3px;
+      position: absolute;
+    }
+    & .ribbon-tab-spacer {
+      align-self: stretch;
+      flex: 1 1 16px;
+      min-inline-size: 16px;
+    }
+    & .ribbon-tab-end {
+      align-items: center;
+      display: flex;
+      flex: 0 0 auto;
+      gap: var(--size-2-2);
+    }
+    & .ribbon-tab-end .menu-search-wrapper {
+      background: var(--background-modifier-form-field);
+      border: var(--formatbar-border);
+      border-radius: var(--radius-s);
+      block-size: 24px;
+      display: flex;
+      flex: 0 1 220px;
+      inline-size: 220px;
+      min-inline-size: 130px;
+      padding: 0 var(--size-2-2);
+    }
+    & .ribbon-tab-end .menu-search-icon {
+      color: inherit;
+      display: inline-flex;
+      margin-inline-end: var(--size-2-1);
+    }
+    & .ribbon-tab-end .menu-search-input {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: inherit;
+      flex: 1 1 auto;
+      font-size: var(--font-ui-smaller);
+      inline-size: 100%;
+      padding: 0;
+    }
+    & .ribbon-tab-end .menu-search-input::placeholder {
+      color: inherit;
+      opacity: 0.7;
+    }
+    & .tab-panel {
+      block-size: 98px;
+      overflow: hidden;
+    }
+    & .group.is-hidden,
+    & .group.is-collapsed .group-buttons,
+    & .group-more,
+    & .ribbon-more {
+      display: none;
+    }
+    & .group.is-collapsed .group-more,
+    & .ribbon-more.is-visible {
+      align-self: center;
+      display: inline-flex;
+    }
+  }
+}
+
+/* Chromium eats clicks on a drag region; only the empty strip is draggable. */
+body.is-hidden-frameless:not(.is-fullscreen)
+  .awesome-format-bar-topbar
+  .ribbon-tab-spacer {
+  -webkit-app-region: drag;
+}
+body.is-hidden-frameless
+  .awesome-format-bar-topbar
+  .tab-row
+  > *:not(.ribbon-tab-spacer) {
+  -webkit-app-region: no-drag;
+}
+body.is-hidden-frameless.mod-windows:not(.is-fullscreen)
+  .awesome-format-bar-topbar
+  .tab-row,
+body.is-hidden-frameless.mod-linux:not(.is-fullscreen)
+  .awesome-format-bar-topbar
+  .tab-row {
+  padding-inline-end: max(var(--frame-right-space, 0px), 145px);
+}
+body.is-hidden-frameless.mod-macos:not(.is-fullscreen)
+  .awesome-format-bar-topbar
+  .tab-row {
+  padding-inline-start: max(var(--frame-left-space, 0px), 80px);
+}
+body.awesome-format-bar-has-topbar:has(.awesome-format-bar-topbar)
+  .titlebar-button-container {
+  z-index: 1000;
+}
+body.is-hidden-frameless.awesome-format-bar-has-topbar:has(
+    .awesome-format-bar-topbar
+  )
+  .titlebar-button-container.mod-right {
+  background-color: var(--titlebar-background, var(--background-secondary));
+}
+body.is-hidden-frameless.awesome-format-bar-has-topbar
+  .workspace-ribbon:is(.mod-primary, .mod-left) {
+  padding-block-start: calc(var(--header-height) + var(--size-4-2));
+}
+
 /* ----------------------------- Collapsed Ribbon --------------------------- */
 /* The state is memory-only, so it rides on <body> instead of a setting. */
 body.awesome-format-bar-ribbon-collapsed {
