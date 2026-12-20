@@ -56,7 +56,7 @@ Obsidian est rapide **à condition** de déjà parler Markdown. Pour tous les au
 - **Du texte brut pour toujours.** Pas de format propriétaire, pas de base de données, pas d'enfermement —— vos notes restent de simples fichiers `.md`.
 - **Hors ligne et privé.** Aucun appel réseau, aucun compte, aucune télémétrie. La bibliothèque d'environ 2 140 emoji est livrée dans le plugin.
 - **Votre propre lanceur, si vous en voulez un.** L'onglet **Épinglé** accueille n'importe quelle commande de votre choix —— du cœur d'Obsidian, de ce plugin ou d'un autre —— pour que la barre se plie à vous au lieu de devenir un projet de configuration.
-- **Aussi pensé pour le clavier.** Désactivez les quatre positions de la barre et l'interface disparaît complètement —— les 185 commandes enregistrées dans la palette restent disponibles et peuvent être associées à vos propres raccourcis. Et quand la barre **est affichée**, passer la souris sur un bouton affiche dans son infobulle le raccourci actuellement associé à cette commande —— le vôtre ou celui d'Obsidian. Modifiez-le dans **Paramètres → Raccourcis** et l'infobulle suit immédiatement, sans redémarrage.
+- **Aussi pensé pour le clavier.** Désactivez les quatre positions de la barre et l'interface disparaît complètement —— les 190 commandes enregistrées dans la palette restent disponibles et peuvent être associées à vos propres raccourcis. Et quand la barre **est affichée**, passer la souris sur un bouton affiche dans son infobulle le raccourci actuellement associé à cette commande —— le vôtre ou celui d'Obsidian. Modifiez-le dans **Paramètres → Raccourcis** et l'infobulle suit immédiatement, sans redémarrage.
 
 ---
 
@@ -65,8 +65,8 @@ Obsidian est rapide **à condition** de déjà parler Markdown. Pour tous les au
 |                        |                                                                          |
 | ---------------------- | ------------------------------------------------------------------------ |
 | **Positions**          | Ruban en haut, barre flottante au-dessus de la sélection, barre en bas, menu de l'éditeur (clic droit) —— quatre interrupteurs indépendants, à combiner librement |
-| **Commandes**          | **203** intégrées, dont **185** dans la palette de commandes pour des raccourcis personnalisés |
-| **Onglets**            | Accueil · Insertion · Affichage · Tableau · Utilitaires · **Épinglé**      |
+| **Commandes**          | **208** intégrées, dont **190** dans la palette de commandes pour des raccourcis personnalisés |
+| **Onglets**            | Accueil · Insertion · Affichage · Tableau · Liens · Utilitaires · **Épinglé**      |
 | **Encadrés**           | Les 12 types d'encadrés Obsidian dans une seule liste déroulante            |
 | **Graphiques**         | 32 types de diagrammes Mermaid — diagramme de flux, diagramme de séquence, diagramme de classes, diagramme d'états, diagramme entité-relation, diagramme de Gantt, graphique circulaire, carte mentale, chronologie, graphique Git, tableau Kanban, diagramme d'architecture, diagramme C4, diagramme de Sankey et plus — insérés comme un bloc de code directement modifiable |
 | **Emoji et symboles**  | Environ 2 140 emoji, kaomoji et symboles, entièrement hors ligne            |
@@ -91,7 +91,7 @@ Obsidian est rapide **à condition** de déjà parler Markdown. Pour tous les au
 
 Chacune des quatre s'active indépendamment ; Bureau et Mobile ont chacun leur jeu d'interrupteurs.
 
-### 🅰️ 203 commandes de mise en forme dans une disposition familière
+### 🅰️ 208 commandes de mise en forme dans une disposition familière
 
 Gras, Italique, Souligné, Barré, Code en ligne, Formule en ligne, Surligner（avec couleur）, Couleur de police, **Police**, **Taille de police**, Effacer la mise en forme, Modifier la casse, Titre 1 à 6, listes à puces / numérotées / de tâches, Citation, retraits, Ligne horizontale, Annuler / Rétablir, Rechercher et remplacer, alignement des paragraphes —— regroupés exactement là où un utilisateur de Word les attend.
 
@@ -115,7 +115,7 @@ Placez le curseur dans un tableau et le ruban bascule de lui-même sur l'onglet 
 
 **Épinglé est la seule partie de la barre que vous organisez vous-même.** Il transforme la barre en votre propre lanceur : choisissez n'importe quelle commande de la palette（cœur d'Obsidian, autre plugin communautaire, ou ce plugin）, choisissez une icône, attribuez-lui un groupe, puis glissez pour réorganiser. Si le plugin d'origine est désactivé, le bouton se contente de griser —— votre épingle est conservée.
 
-Les cinq onglets intégrés couvrent ce dont la plupart des gens se servent souvent. Il y a toujours une ou deux commandes dont *vous* ne pouvez pas vous passer, et elles se trouvent généralement en dehors de cet ensemble —— alors, plutôt que de vous faire reconstruire cinq onglets pour les atteindre, la barre vous en offre un sixième, entièrement vôtre, qu'aucune mise à jour n'écrase jamais.
+Les six onglets intégrés couvrent ce dont la plupart des gens se servent souvent. Il y a toujours une ou deux commandes dont *vous* ne pouvez pas vous passer, et elles se trouvent généralement en dehors de cet ensemble —— alors, plutôt que de vous faire reconstruire six onglets pour les atteindre, la barre vous en offre un septième, entièrement vôtre, qu'aucune mise à jour n'écrase jamais.
 
 ### 👁️ Outils de lecture, de concentration et de plan
 
@@ -141,7 +141,7 @@ C'est un compromis délibéré, pas une fonction manquante. Une barre qui vous l
 
 ## Liste complète des commandes
 
-185 des 203 commandes sont enregistrées dans la **palette de commandes**, vous pouvez donc leur attribuer vos propres raccourcis clavier.（Les conteneurs déroulants et le panneau Emoji et symboles n'existent que dans la barre d'outils.）
+190 des 208 commandes sont enregistrées dans la **palette de commandes**, vous pouvez donc leur attribuer vos propres raccourcis clavier.（Les conteneurs déroulants et le panneau Emoji et symboles n'existent que dans la barre d'outils.）
 
 ### Accueil
 
@@ -180,6 +180,11 @@ Disponible dès que le curseur se trouve dans un tableau :
 - **Alignement** —— Aligner la colonne à gauche / Centrer la colonne / Aligner la colonne à droite
 - **Données** —— Trier les lignes ▼（Trier de A à Z, Trier de Z à A）, Supprimer les lignes en double, Transposer le tableau, Convertir le tableau en texte, Copier comme ▼ (TSV, CSV, JSON, Markdown)
 
+### Liens
+
+- **Liens Wiki** —— Lien interne, Incorporer, Référence de bloc
+- **Vues liées** —— Rétroliens, Liens sortants, Vue graphique, Graphe local, Note aléatoire
+
 ### Utilitaires
 
 - **Lignes** —— Fusionner les lignes, Diviser les lignes, Inverser les lignes, Dupliquer. Fusionner les lignes rassemble une série de lignes en une seule ; Diviser les lignes les coupe au signe de ponctuation le plus fréquent dans la sélection ; Inverser les lignes inverse l'ordre de chaque série ; Dupliquer copie la ligne du curseur en dessous, ou la sélection juste après. Aucun des quatre ne franchit une ligne vide ou un bloc de code.
@@ -212,10 +217,10 @@ Paramètres → **Plugins communautaires** → **Parcourir** → recherchez **«
 ## Premiers pas
 
 1. Ouvrez **Paramètres → Awesome Format Bar** et activez les quatre positions souhaitées : **Haut**、**Flottante**、**Bas** et **Menu de l'éditeur**. Bureau et Mobile ont chacun leur jeu d'interrupteurs.
-2. Le **ruban（Haut）** comporte six onglets ; le dernier, **Épinglé**, contient les commandes que vous épinglez vous-même. Tant qu'il est vide, il affiche une invite à ajouter une commande ; utilisez le bouton d'édition pour gérer les commandes et les groupes.
+2. Le **ruban（Haut）** comporte sept onglets ; le dernier, **Épinglé**, contient les commandes que vous épinglez vous-même. Tant qu'il est vide, il affiche une invite à ajouter une commande ; utilisez le bouton d'édition pour gérer les commandes et les groupes.
 3. Les **barres compactes**（Flottante / Bas）n'emportent qu'un sous-ensemble fixe de commandes ; les boutons qui ne tiennent pas dans la largeur disponible se replient dans le menu de débordement `⋯`, qui liste aussi toutes les autres commandes regroupées par onglet, ainsi que vos commandes épinglées.
 4. Ouvrez le bouton d'édition de l'onglet **Épinglé** pour ajouter des commandes, choisir des icônes, créer un nouveau groupe ou renommer un groupe, glisser pour réorganiser, déplacer une commande vers un autre groupe, ou les supprimer. Les paramètres conservent une entrée de repli —— « Gérer les commandes et groupes épinglés. » —— qui ouvre le même gestionnaire. Les commandes épinglées se comportent exactement comme leurs équivalents de la palette de commandes.
-5. Vous préférez le clavier ? Désactivez **les quatre interrupteurs** et le plugin n'ajoute alors plus rien à votre écran, tandis que les **185 commandes enregistrées dans la palette** continuent de fonctionner et peuvent être associées à vos propres raccourcis dans **Paramètres → Raccourcis**. Autrement dit : vous pouvez l'utiliser comme un simple lot de commandes et de raccourcis, sans jamais cliquer sur un bouton.
+5. Vous préférez le clavier ? Désactivez **les quatre interrupteurs** et le plugin n'ajoute alors plus rien à votre écran, tandis que les **190 commandes enregistrées dans la palette** continuent de fonctionner et peuvent être associées à vos propres raccourcis dans **Paramètres → Raccourcis**. Autrement dit : vous pouvez l'utiliser comme un simple lot de commandes et de raccourcis, sans jamais cliquer sur un bouton.
 
 ---
 
@@ -253,10 +258,10 @@ Du Markdown standard et du Markdown saveur Obsidian. Six des 16 couleurs de surl
 Les cinq familles génériques oui : elles sont résolues sur toutes les machines. Une police nommée ne s'affiche que là où elle est installée ; chacune est donc écrite avec une police de repli : sur une machine qui ne l'a pas, la note reste lue en serif, sans-serif ou monospace. Sur ordinateur, le menu liste aussi les polices installées sur la machine et grise celles qu'elle n'a pas.  
 
 **Puis-je continuer à utiliser mes raccourcis clavier ?**  
-Oui. 185 des 203 commandes apparaissent dans la palette de commandes et peuvent être associées à n'importe quel raccourci.
+Oui. 190 des 208 commandes apparaissent dans la palette de commandes et peuvent être associées à n'importe quel raccourci.
 
 **Je suis un adepte du clavier —— puis-je masquer complètement la barre d'outils ?**  
-Oui, et vous ne perdez rien à le faire. Désactivez les quatre positions（**Haut / Flottante / Bas / Menu de l'éditeur**）dans **Paramètres → Awesome Format Bar** et le plugin ne laisse aucune trace à l'écran : ni ruban, ni barre flottante, ni barre en bas, ni entrée dans le menu contextuel. Les **185 commandes enregistrées dans la palette** fonctionnent toutes encore, depuis la palette de commandes ou depuis un raccourci que vous attribuez dans **Paramètres → Raccourcis** —— y compris des commandes pour lesquelles Obsidian n'a aucun raccourci intégré, comme la Couleur de police, la Couleur de surlignage, Modifier la casse, les Encadrés, Trier les lignes et les utilitaires de lignes. Voyez-y une couche clavier facultative, à activer dès que la souris commence à sembler lente.
+Oui, et vous ne perdez rien à le faire. Désactivez les quatre positions（**Haut / Flottante / Bas / Menu de l'éditeur**）dans **Paramètres → Awesome Format Bar** et le plugin ne laisse aucune trace à l'écran : ni ruban, ni barre flottante, ni barre en bas, ni entrée dans le menu contextuel. Les **190 commandes enregistrées dans la palette** fonctionnent toutes encore, depuis la palette de commandes ou depuis un raccourci que vous attribuez dans **Paramètres → Raccourcis** —— y compris des commandes pour lesquelles Obsidian n'a aucun raccourci intégré, comme la Couleur de police, la Couleur de surlignage, Modifier la casse, les Encadrés, Trier les lignes et les utilitaires de lignes. Voyez-y une couche clavier facultative, à activer dès que la souris commence à sembler lente.
 
 **Puis-je ajouter des boutons pour les commandes d'autres plugins ?**  
 Oui —— c'est l'onglet **Épinglé**. Épinglez n'importe quelle commande de la palette et choisissez une icône. Si le plugin propriétaire est désactivé, le bouton se grise et l'épingle est conservée.

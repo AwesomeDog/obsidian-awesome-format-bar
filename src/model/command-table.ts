@@ -1226,6 +1226,43 @@ export const COMMANDS = [
     requiresTable: true,
   },
 
+  // Links - Linked Views
+  {
+    id: "backlinks",
+    name: "Backlinks",
+    icon: "links-coming-in",
+    kind: "registered",
+    registeredCommandId: "backlink:open",
+  },
+  {
+    id: "outgoing-links",
+    name: "Outgoing Links",
+    icon: "links-going-out",
+    kind: "registered",
+    registeredCommandId: "outgoing-links:open",
+  },
+  {
+    id: "graph-view",
+    name: "Graph View",
+    icon: "git-fork",
+    kind: "registered",
+    registeredCommandId: "graph:open",
+  },
+  {
+    id: "local-graph",
+    name: "Local Graph",
+    icon: "share-2",
+    kind: "registered",
+    registeredCommandId: "graph:open-local",
+  },
+  {
+    id: "random-note",
+    name: "Random Note",
+    icon: "dice",
+    kind: "registered",
+    registeredCommandId: "random-note",
+  },
+
   // Utilities - Lines
   { id: "merge-lines", name: "Merge Lines", icon: "merge", kind: "editor" },
   { id: "split-lines", name: "Split Lines", icon: "split", kind: "editor" },

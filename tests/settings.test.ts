@@ -292,15 +292,14 @@ describe("command table contract", () => {
     ]);
   });
 
-  it("places every ribbon command in exactly one group", () => {
+  // A command may appear in more than one tab; Pinned already does.
+  it("places every ribbon command in at least one group", () => {
     const inDropdown = new Set(Object.values(DROPDOWN_ITEMS).flat());
     const expected = COMMANDS.map((spec) => spec.id).filter(
       (id) => !inDropdown.has(id),
     );
     const placed = allGroups().flatMap((group) => [...group.commands]);
-    expect(placed).toHaveLength(expected.length);
-    expect(new Set(placed).size).toBe(expected.length);
-    expect([...placed].sort()).toEqual([...expected].sort());
+    expect(new Set(placed)).toEqual(new Set(expected));
   });
 
   // Both the popover and the editor menu read items out of DROPDOWN_ITEMS.

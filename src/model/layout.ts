@@ -202,6 +202,26 @@ export const BUILT_IN_COMMAND_TABS = [
     ],
   },
   {
+    id: "links",
+    name: "Links",
+    groups: [
+      {
+        name: "Wiki Links",
+        commands: ["internal-link", "embed", "block-reference"],
+      },
+      {
+        name: "Linked Views",
+        commands: [
+          "backlinks",
+          "outgoing-links",
+          "graph-view",
+          "local-graph",
+          "random-note",
+        ],
+      },
+    ],
+  },
+  {
     id: "utilities",
     name: "Utilities",
     groups: [

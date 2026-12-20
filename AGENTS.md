@@ -2,7 +2,7 @@
 
 Read these first:
 
-1. `docs/specs/prd.md` is the product contract. This is the canonical reference for the Soma specifications. Any inconsistencies found in other documents are superseded by this file.
+1. `docs/specs/prd.md` is the product contract. This is the canonical reference for the specifications. Any inconsistencies found in other documents are superseded by this file.
 1. `docs/tech/impl.md` is the implementation plan.
 1. This is a greenfield project, don't carry any backward-compatibility overhead.
 

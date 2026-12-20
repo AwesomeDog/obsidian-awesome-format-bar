@@ -56,7 +56,7 @@ Obsidian ist schnell — **wenn** Sie bereits Markdown beherrschen. Für alle an
 - **Für immer reiner Text.** Kein proprietäres Format, keine Datenbank, keine Bindung — Ihre Notizen bleiben schlicht `.md`-Dateien.
 - **Offline und privat.** Keine Netzwerkaufrufe, keine Konten, keine Telemetrie. Die rund 2.140 Einträge der Emoji-Bibliothek werden mit dem Plugin ausgeliefert.
 - **Ihr eigener Starter, wenn Sie einen wollen.** Die Registerkarte **Angeheftet** nimmt jeden Befehl auf, den Sie auswählen — einen aus dem Kern, aus diesem Plugin oder aus einem anderen —, damit sich die Leiste nach Ihnen richtet, ohne zu einem Konfigurationsprojekt zu werden.
-- **Auch tastaturfreundlich.** Schalten Sie alle vier Leistenpositionen aus und die Oberfläche verschwindet vollständig — alle 185 in der Befehlspalette registrierten Befehle bleiben verfügbar und lassen sich an eigene Tastenkürzel binden. Und wenn die Leiste **eingeschaltet** ist, zeigt der Tooltip beim Überfahren eines Buttons das aktuell gebundene Tastenkürzel —— Ihr eigenes oder das von Obsidian. Ändern Sie die Belegung unter **Einstellungen → Tastenkürzel**, folgt der Tooltip sofort, ohne Neustart.
+- **Auch tastaturfreundlich.** Schalten Sie alle vier Leistenpositionen aus und die Oberfläche verschwindet vollständig — alle 190 in der Befehlspalette registrierten Befehle bleiben verfügbar und lassen sich an eigene Tastenkürzel binden. Und wenn die Leiste **eingeschaltet** ist, zeigt der Tooltip beim Überfahren eines Buttons das aktuell gebundene Tastenkürzel —— Ihr eigenes oder das von Obsidian. Ändern Sie die Belegung unter **Einstellungen → Tastenkürzel**, folgt der Tooltip sofort, ohne Neustart.
 
 ---
 
@@ -65,8 +65,8 @@ Obsidian ist schnell — **wenn** Sie bereits Markdown beherrschen. Für alle an
 |                     |                                                                                                    |
 | ------------------- | -------------------------------------------------------------------------------------------------- |
 | **Leistenpositionen** | Menüband oben, mitlaufende Leiste über der Auswahl, feste Leiste unten, Editor-Menü (Rechtsklick) — vier unabhängige Schalter, frei kombinierbar        |
-| **Befehle**         | **203** integrierte, davon **185** in der Befehlspalette für eigene Tastenkürzel                   |
-| **Registerkarten**  | Start · Einfügen · Ansicht · Tabelle · Hilfsprogramme · **Angeheftet**                              |
+| **Befehle**         | **208** integrierte, davon **190** in der Befehlspalette für eigene Tastenkürzel                   |
+| **Registerkarten**  | Start · Einfügen · Ansicht · Tabelle · Links · Hilfsprogramme · **Angeheftet**                              |
 | **Callouts**        | Alle 12 Obsidian-Callout-Typen in einem Aufklappmenü                                               |
 | **Diagramme**   | 32 Mermaid-Diagrammtypen — Flussdiagramm, Sequenzdiagramm, Klassendiagramm, Zustandsdiagramm, Entity-Relationship-Diagramm, Gantt-Diagramm, Kreisdiagramm, Mindmap, Zeitstrahl, Git-Graph, Kanban-Board, Architekturdiagramm, C4-Diagramm, Sankey-Diagramm und mehr — als direkt bearbeitbarer Codeblock eingefügt |
 | **Emoji und Symbole** | Rund 2.140 Emoji, Kaomoji und Symbole, vollständig offline                                       |
@@ -91,7 +91,7 @@ Obsidian ist schnell — **wenn** Sie bereits Markdown beherrschen. Für alle an
 
 Jede der vier Positionen wird unabhängig ein- und ausgeschaltet; Desktop und Mobilgerät haben jeweils eigene Schalter.
 
-### 🅰️ 203 Formatierungsbefehle in vertrauter Anordnung
+### 🅰️ 208 Formatierungsbefehle in vertrauter Anordnung
 
 Fett, Kursiv, Unterstreichen, Durchstreichen, Inline-Code, Inline-Formel, Text hervorheben (mit Farbe), Schriftfarbe, **Schriftart**, **Schriftgröße**, Formatierung löschen, Groß-/Kleinschreibung ändern, Überschriften 1–6, Aufzählung / Nummerierung / Aufgabenliste, Zitat, Einzüge, horizontale Linien, Rückgängig / Wiederholen, Suchen und Ersetzen, Absatzausrichtung — gruppiert genau dort, wo ein Word-Nutzer sie erwartet.
 
@@ -115,7 +115,7 @@ Setzen Sie den Cursor in eine Tabelle, wechselt das Menüband von selbst zur Reg
 
 **Angeheftet ist der einzige Teil der Leiste, den Sie selbst anordnen.** Sie macht die Leiste zu Ihrem eigenen Starter: Wählen Sie einen beliebigen Befehl aus der Befehlspalette (Obsidian-Kern, ein anderes Community-Plugin oder dieses Plugin), bestimmen Sie ein Symbol, weisen Sie ihm eine Gruppe zu und ordnen Sie per Ziehen um. Ist das Quell-Plugin deaktiviert, wird die Schaltfläche lediglich ausgegraut — Ihre Anheftung bleibt erhalten.
 
-Die fünf integrierten Registerkarten decken ab, was die meisten häufig brauchen. Die ein oder zwei Befehle, auf die *Sie* nicht verzichten können, fallen meist aus dieser Menge heraus — statt Sie fünf Registerkarten neu aufbauen zu lassen, nur um sie zu erreichen, gibt Ihnen die Leiste eine sechste, die ganz Ihnen gehört und die bei einem Update niemals überschrieben wird.
+Die sechs integrierten Registerkarten decken ab, was die meisten häufig brauchen. Die ein oder zwei Befehle, auf die *Sie* nicht verzichten können, fallen meist aus dieser Menge heraus — statt Sie sechs Registerkarten neu aufbauen zu lassen, nur um sie zu erreichen, gibt Ihnen die Leiste eine siebte, die ganz Ihnen gehört und die bei einem Update niemals überschrieben wird.
 
 ### 👁️ Lese-, Fokus- und Gliederungswerkzeuge
 
@@ -141,7 +141,7 @@ Das ist eine bewusste Entscheidung, kein fehlendes Feature. Eine Leiste, die Ihn
 
 ## Vollständige Befehlsübersicht
 
-185 der 203 Befehle sind in der **Befehlspalette** registriert, sodass Sie ihnen eigene Tastenkürzel zuweisen können. (Aufklapp-Container und das Emoji- und Symbolpanel gibt es nur in der Leiste.)
+190 der 208 Befehle sind in der **Befehlspalette** registriert, sodass Sie ihnen eigene Tastenkürzel zuweisen können. (Aufklapp-Container und das Emoji- und Symbolpanel gibt es nur in der Leiste.)
 
 ### Start
 
@@ -180,6 +180,11 @@ Verfügbar, sobald sich der Cursor in einer Tabelle befindet:
 - **Ausrichtung** — Spalte linksbündig / zentriert / rechtsbündig ausrichten
 - **Daten** — Zeilen sortieren ▼ (Aufsteigend sortieren, Absteigend sortieren), Doppelte Zeilen entfernen, Tabelle transponieren, Tabelle in Text umwandeln, Kopieren als ▼ (TSV, CSV, JSON, Markdown)
 
+### Links
+
+- **Wiki-Links** — Interner Link, Einbetten, Blockverweis
+- **Verlinkte Ansichten** — Rückverweise, Ausgehende Links, Graph-Ansicht, Lokales Diagramm, Zufällige Notiz
+
 ### Hilfsprogramme
 
 - **Zeilen** — Zeilen zusammenführen, Zeilen teilen, Zeilen umkehren, Duplizieren. Zeilen zusammenführen fasst eine Folge von Zeilen zu einer zusammen; Zeilen teilen bricht sie am Satzzeichen um, das in der Auswahl am häufigsten vorkommt; Zeilen umkehren dreht die Reihenfolge jeder Folge um; Duplizieren kopiert die Zeile des Cursors darunter bzw. die Auswahl direkt dahinter. Keiner der vier überschreitet eine Leerzeile oder einen Codeblock.
@@ -212,10 +217,10 @@ Einstellungen → **Community-Plugins** → **Durchsuchen** → nach **„Awesom
 ## Erste Schritte
 
 1. Öffnen Sie **Einstellungen → Awesome Format Bar** und schalten Sie die vier gewünschten Positionen ein: **Oben**, **Mitlaufend**, **Unten** und **Editor-Menü**. Desktop und Mobilgerät haben jeweils eigene Schalter.
-2. Das **Menüband (Oben)** hat sechs Registerkarten; die letzte, **Angeheftet**, enthält die Befehle, die Sie selbst anheften. Solange sie leer ist, zeigt sie einen Hinweis zum Hinzufügen; nutzen Sie die Bearbeiten-Schaltfläche, um Befehle und Gruppen zu verwalten.
+2. Das **Menüband (Oben)** hat sieben Registerkarten; die letzte, **Angeheftet**, enthält die Befehle, die Sie selbst anheften. Solange sie leer ist, zeigt sie einen Hinweis zum Hinzufügen; nutzen Sie die Bearbeiten-Schaltfläche, um Befehle und Gruppen zu verwalten.
 3. Die **kompakten Leisten** (Mitlaufend / Unten) tragen eine feste Auswahl an Befehlen; Schaltflächen, die nicht in die verfügbare Breite passen, wandern in das Überlaufmenü `⋯`, das außerdem jeden weiteren nach Registerkarte gruppierten Befehl sowie Ihre angehefteten auflistet.
 4. Öffnen Sie die Bearbeiten-Schaltfläche von **Angeheftet**, um Befehle hinzuzufügen, Symbole zu wählen, neue Gruppen zu erstellen oder Gruppen umzubenennen, per Ziehen umzuordnen, Befehle in andere Gruppen zu verschieben oder sie zu löschen. Die Einstellungen halten zusätzlich einen Eintrag bereit, der denselben Manager öffnet. Angeheftete Befehle verhalten sich genau wie ihre Gegenstücke in der Befehlspalette.
-5. Lieber Tastatur? Schalten Sie **alle vier Schalter aus** und das Plugin fügt Ihrem Bildschirm nichts hinzu, während alle **185 in der Palette registrierten Befehle** weiter funktionieren und unter **Einstellungen → Tastenkürzel** an eigene Hotkeys gebunden werden können. Anders gesagt: Sie können es als reines Befehls- und Hotkey-Paket nutzen und nie eine Schaltfläche anklicken.
+5. Lieber Tastatur? Schalten Sie **alle vier Schalter aus** und das Plugin fügt Ihrem Bildschirm nichts hinzu, während alle **190 in der Palette registrierten Befehle** weiter funktionieren und unter **Einstellungen → Tastenkürzel** an eigene Hotkeys gebunden werden können. Anders gesagt: Sie können es als reines Befehls- und Hotkey-Paket nutzen und nie eine Schaltfläche anklicken.
 
 ---
 
@@ -253,10 +258,10 @@ Standard-Markdown und Obsidian-Markdown. Sechs der 16 Hervorhebungsfarben nutzen
 Die fünf generischen Familien schon — sie werden auf jeder Maschine aufgelöst. Eine benannte Schrift erscheint nur dort, wo sie installiert ist; deshalb wird jede mit einer Rückfallsvariante geschrieben: Auf einer Maschine ohne sie bleibt die Notiz eine Serifen-, eine serifenlose oder eine nichtproportionale Schrift. Auf dem Desktop listet das Drop-down außerdem die Schriften des eigenen Rechners und graut die aus, die er nicht hat.  
 
 **Kann ich meine Tastenkürzel weiter verwenden?**  
-Ja. 185 der 203 Befehle erscheinen in der Befehlspalette und lassen sich an ein beliebiges Tastenkürzel binden.
+Ja. 190 der 208 Befehle erscheinen in der Befehlspalette und lassen sich an ein beliebiges Tastenkürzel binden.
 
 **Ich arbeite lieber mit der Tastatur — kann ich die Leiste komplett ausblenden?**  
-Ja, und Sie verlieren dabei nichts. Schalten Sie in **Einstellungen → Awesome Format Bar** alle vier Positionen (**Oben / Mitlaufend / Unten / Editor-Menü**) aus und das Plugin hinterlässt auf dem Bildschirm keine Spur: kein Menüband, keine schwebende Leiste, keine Leiste unten, kein Eintrag im Rechtsklick-Menü. Alle **185 in der Palette registrierten Befehle** funktionieren weiterhin — über die Befehlspalette oder über ein Tastenkürzel, das Sie unter **Einstellungen → Tastenkürzel** festlegen — darunter auch Befehle, für die Obsidian kein eingebautes Kürzel hat, etwa Schriftfarbe, Hervorhebungsfarbe, Groß-/Kleinschreibung ändern, Callouts, Tabellensortierung und die Zeilenwerkzeuge. Betrachten Sie es als eine optionale Nur-Tastatur-Ebene, die Sie zuschalten können, wann immer die Maus sich zu langsam anfühlt.
+Ja, und Sie verlieren dabei nichts. Schalten Sie in **Einstellungen → Awesome Format Bar** alle vier Positionen (**Oben / Mitlaufend / Unten / Editor-Menü**) aus und das Plugin hinterlässt auf dem Bildschirm keine Spur: kein Menüband, keine schwebende Leiste, keine Leiste unten, kein Eintrag im Rechtsklick-Menü. Alle **190 in der Palette registrierten Befehle** funktionieren weiterhin — über die Befehlspalette oder über ein Tastenkürzel, das Sie unter **Einstellungen → Tastenkürzel** festlegen — darunter auch Befehle, für die Obsidian kein eingebautes Kürzel hat, etwa Schriftfarbe, Hervorhebungsfarbe, Groß-/Kleinschreibung ändern, Callouts, Tabellensortierung und die Zeilenwerkzeuge. Betrachten Sie es als eine optionale Nur-Tastatur-Ebene, die Sie zuschalten können, wann immer die Maus sich zu langsam anfühlt.
 
 **Kann ich Schaltflächen für Befehle anderer Plugins hinzufügen?**  
 Ja — dafür ist die Registerkarte **Angeheftet** da. Heften Sie einen beliebigen Befehl aus der Palette an und wählen Sie ein Symbol. Ist das bereitstellende Plugin deaktiviert, wird die Schaltfläche ausgegraut und die Anheftung bleibt erhalten.

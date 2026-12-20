@@ -54,7 +54,7 @@ In a Canvas text card only Following renders: Top and Fixed would frame the whol
 
 ### Layouts
 
-**Ribbon** — six tabs (Home, Insert, View, Table, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.
+**Ribbon** — seven tabs (Home, Insert, View, Table, Links, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.
 
 **Compact**
 
@@ -74,7 +74,7 @@ Picking a suggestion writes only the first token of the info string, so `title=d
 
 ## 5. Commands
 
-**203 built-in commands** across 5 tabs and 26 groups, plus the Pinned tab. Drop-down items stay under their parent buttons, while the other commands are registered in the command palette, so users can assign their own shortcuts. That leaves **185** palette entries: the 18 left out are the 17 drop-down parents and the emoji panel, which only open a menu instead of acting.
+**208 built-in commands** across 6 tabs and 28 groups, plus the Pinned tab. Drop-down items stay under their parent buttons, while the other commands are registered in the command palette, so users can assign their own shortcuts. That leaves **190** palette entries: the 18 left out are the 17 drop-down parents and the emoji panel, which only open a menu instead of acting.
 
 ### Tab 1 · Home
 
@@ -149,15 +149,20 @@ Button placement follows the parts of Word's **Table Layout** tab that apply to 
 
 Column-level names (*Align Column…*, *Sort Rows…*) distinguish these from the paragraph-level Align and Sort Lines on Home. Every command here greys out when the caret is not inside a table.
 
-### Tab 5 · Utilities
+### Tab 5 · Links
+
+- **Wiki Links** — **Internal Link** and **Embed** forward to `editor:insert-wikilink` and `editor:insert-embed`; **Block Reference** writes a block id. These three also stay on Insert · Links, so a command may appear in more than one built-in tab.
+- **Linked Views** — **Backlinks**, **Outgoing Links**, **Graph View**, **Local Graph** and **Random Note** forward to `backlink:open`, `outgoing-links:open`, `graph:open`, `graph:open-local` and `random-note`. The side-pane `open` commands are used in place of their `open-for-current` split-view counterparts, so the buttons stay live on mobile and do not depend on `checkCallback`. Local Graph still needs an active file.
+
+### Tab 6 · Utilities
 
 - **Lines** — **Merge Lines** joins a run of lines into one; **Split Lines** breaks them at the punctuation the selection uses most, out of `、 ， , ; ； | ·`; **Reverse Lines** flips the order of each run. None of the three crosses a blank line or a code fence, and a line with nothing to do is left alone. **Duplicate** copies the line at the caret, or the selection.
 - **Sort** — two sorts that read structure rather than lines. **Sort List** sorts a list level by level: an item keeps its own body and its own children, and ordered items come out renumbered. **Sort Headings** reorders each level of the note's outline and carries every section's body along with it; its scope is the whole note, and a heading quoted in a callout, written inside a code fence or standing in front matter counts as body text, not as a heading.
 - **Normalize** — **Smart Punctuation** converts straight quotes, double hyphens and three periods in the selected text to typographic punctuation. **CJK Spacing** normalizes spaces between CJK and Latin letters or numbers. Both are explicit commands and skip inline code and fenced code. **Clean Up** contains six explicit whole-note or selected-range actions: Remove Trailing Spaces, Collapse Blank Lines, Convert Bare URLs, Normalize Emphasis & Strong, Normalize Bullet Style and Remove Invisible Characters. The last drops ZWSP, word joiner, BOM and soft hyphen, and turns NBSP into a plain space; it leaves ZWJ, ZWNJ and the direction marks alone, because ZWJ is what holds an emoji family together and ZWNJ with the marks carry meaning in Persian, Arabic and Hebrew. Every other odd space — EN, EM, ideographic — is someone's layout and is left as it is.
 
-### Tab 6 · Pinned
+### Tab 7 · Pinned
 
-Pin **any command from the command palette** — core commands, other plugins' commands, or this plugin's own 185 — to the toolbar with an icon of your choice. The built-in set is the intersection of what most people use often; the one or two commands a given user can't live without usually fall outside it.
+Pin **any command from the command palette** — core commands, other plugins' commands, or this plugin's own 190 — to the toolbar with an icon of your choice. The built-in set is the intersection of what most people use often; the one or two commands a given user can't live without usually fall outside it.
 
 | Item | Convention |
 |---|---|
@@ -249,7 +254,7 @@ The Table options govern editing behavior and text output, not toolbar layout, s
 - User-created commands — Pinned surfaces existing commands, it doesn't create new ones.
 - Emoji shortcodes: no `:smile:` expansion, no autocomplete while typing; the panel inserts raw characters.
 - Custom emoji sets, user-editable character lists.
-- Reordering, hiding or showing the 203 built-in commands.
+- Reordering, hiding or showing the 208 built-in commands.
 - Toolbar appearance customization: background or icon color pickers, theme variants.
 
 ---
@@ -261,7 +266,7 @@ The Table options govern editing behavior and text output, not toolbar layout, s
 | **Position** | Where a toolbar renders: **Top**, **Following**, **Fixed**. Three independent toggles. |
 | **Layout** | How a position renders: **Ribbon** (Top) or **Compact** (Following / Fixed). |
 | **Tab · Group · Button** | Ribbon structure. A **drop-down** button holds several commands; a Compact **overflow menu** (`⋯`) holds the buttons that don't fit. |
-| **Command** | An action the toolbar runs. **203 built-in commands** plus any **pinned command**. |
+| **Command** | An action the toolbar runs. **208 built-in commands** plus any **pinned command**. |
 | **Section** | A heading, the text under it and every section nested in it, up to the next heading of the same or a higher level. Word's *section* is a section break, which Markdown has no equivalent of. |
 | **Source · Group · Entry** | Emoji & Symbols panel structure: three sources (Emoji, Kaomoji, Symbols) → groups → entries. Picking an entry inserts a character. |
 | **Word terminology** | Display names follow Microsoft Word (*Bold*, *Clear Formatting*), initial capitals, no `Toggle` prefix. |
