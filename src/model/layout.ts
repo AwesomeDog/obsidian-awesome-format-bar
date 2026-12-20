@@ -1,8 +1,25 @@
 import type { CommandId } from "./command-table";
 
+/** Icon tints come from the theme palette; the large buttons of a group keep accent. */
+export type RibbonIconColor =
+  | "accent"
+  | "red"
+  | "orange"
+  | "yellow"
+  | "green"
+  | "cyan"
+  | "blue"
+  | "purple"
+  | "pink";
+
+/** A "first" group gives way before the others when the window narrows. */
+export type RibbonPriority = "first" | "normal";
+
 export interface RibbonGroup {
   readonly name: string;
   readonly commands: readonly CommandId[];
+  readonly color?: RibbonIconColor;
+  readonly priority?: "first";
 }
 
 interface RibbonTab {
@@ -17,6 +34,7 @@ export const BUILT_IN_COMMAND_TABS = [
     groups: [
       {
         name: "Clipboard",
+        color: "purple",
         commands: [
           "paste",
           "cut",
@@ -28,6 +46,8 @@ export const BUILT_IN_COMMAND_TABS = [
       },
       {
         name: "Font",
+        color: "blue",
+        priority: "first",
         commands: [
           "font-family",
           "font-size",
@@ -48,6 +68,8 @@ export const BUILT_IN_COMMAND_TABS = [
       },
       {
         name: "Paragraph",
+        color: "green",
+        priority: "first",
         commands: [
           "bullet-list",
           "numbered-list",
@@ -73,6 +95,7 @@ export const BUILT_IN_COMMAND_TABS = [
       },
       {
         name: "Styles",
+        color: "cyan",
         commands: [
           "heading-1",
           "heading-2",
@@ -85,6 +108,7 @@ export const BUILT_IN_COMMAND_TABS = [
       },
       {
         name: "Editing",
+        color: "orange",
         commands: ["undo", "redo", "find-replace", "select"],
       },
     ],
@@ -95,10 +119,13 @@ export const BUILT_IN_COMMAND_TABS = [
     groups: [
       {
         name: "Tables",
+        color: "blue",
         commands: ["table", "convert-text-to-table", "paste-as-table"],
       },
       {
         name: "Illustrations",
+        color: "purple",
+        priority: "first",
         commands: [
           "attach-file",
           "image-size",
@@ -110,9 +137,10 @@ export const BUILT_IN_COMMAND_TABS = [
           "chart",
         ],
       },
-      { name: "Media", commands: ["record-audio"] },
+      { name: "Media", color: "red", commands: ["record-audio"] },
       {
         name: "Links",
+        color: "blue",
         commands: [
           "internal-link",
           "external-link",
@@ -121,9 +149,10 @@ export const BUILT_IN_COMMAND_TABS = [
           "block-reference",
         ],
       },
-      { name: "Comments", commands: ["comment"] },
+      { name: "Comments", color: "yellow", commands: ["comment"] },
       {
         name: "Text",
+        color: "orange",
         commands: [
           "callout",
           "fold-callout",
@@ -132,21 +161,31 @@ export const BUILT_IN_COMMAND_TABS = [
           "drop-cap",
         ],
       },
-      { name: "Symbols", commands: ["math-block", "emoji"] },
-      { name: "Reference", commands: ["toc", "footnote"] },
+      {
+        name: "Symbols",
+        color: "pink",
+        commands: ["math-block", "emoji"],
+      },
+      { name: "Reference", color: "cyan", commands: ["toc", "footnote"] },
     ],
   },
   {
     id: "view",
     name: "View",
     groups: [
-      { name: "Views", commands: ["toggle-live-preview-source"] },
+      {
+        name: "Views",
+        color: "accent",
+        commands: ["toggle-live-preview-source"],
+      },
       {
         name: "Immersive",
+        color: "purple",
         commands: ["focus-mode", "zen-mode", "typewriter-mode"],
       },
       {
         name: "Show",
+        color: "blue",
         commands: [
           "show-whitespace",
           "show-line-numbers",
@@ -154,10 +193,19 @@ export const BUILT_IN_COMMAND_TABS = [
           "navigation-pane",
         ],
       },
-      { name: "Zoom", commands: ["zoom-in", "zoom-out", "zoom-reset"] },
-      { name: "Window", commands: ["split-right", "split-down"] },
+      {
+        name: "Zoom",
+        color: "green",
+        commands: ["zoom-in", "zoom-out", "zoom-reset"],
+      },
+      {
+        name: "Window",
+        color: "cyan",
+        commands: ["split-right", "split-down"],
+      },
       {
         name: "Outlining",
+        color: "orange",
         commands: ["collapse", "expand", "collapse-all", "expand-all"],
       },
     ],
@@ -168,6 +216,8 @@ export const BUILT_IN_COMMAND_TABS = [
     groups: [
       {
         name: "Rows & Columns",
+        color: "blue",
+        priority: "first",
         commands: [
           "table-delete",
           "table-insert-rows-above",
@@ -180,9 +230,10 @@ export const BUILT_IN_COMMAND_TABS = [
           "table-move-column-right",
         ],
       },
-      { name: "Format", commands: ["table-format"] },
+      { name: "Format", color: "purple", commands: ["table-format"] },
       {
         name: "Alignment",
+        color: "cyan",
         commands: [
           "table-align-column-left",
           "table-align-column-center",
@@ -191,6 +242,7 @@ export const BUILT_IN_COMMAND_TABS = [
       },
       {
         name: "Data",
+        color: "green",
         commands: [
           "table-sort",
           "table-remove-duplicate-rows",
@@ -207,10 +259,12 @@ export const BUILT_IN_COMMAND_TABS = [
     groups: [
       {
         name: "Wiki Links",
+        color: "blue",
         commands: ["internal-link", "embed", "block-reference"],
       },
       {
         name: "Linked Views",
+        color: "cyan",
         commands: [
           "backlinks",
           "outgoing-links",
@@ -227,11 +281,17 @@ export const BUILT_IN_COMMAND_TABS = [
     groups: [
       {
         name: "Lines",
+        color: "orange",
         commands: ["merge-lines", "split-lines", "reverse-lines", "duplicate"],
       },
-      { name: "Sort", commands: ["sort-list", "sort-headings"] },
+      {
+        name: "Sort",
+        color: "green",
+        commands: ["sort-list", "sort-headings"],
+      },
       {
         name: "Normalize",
+        color: "purple",
         commands: ["smart-punctuation", "cjk-spacing", "clean-up"],
       },
     ],

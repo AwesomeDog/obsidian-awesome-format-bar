@@ -1,4 +1,5 @@
 import { setTooltip } from "obsidian";
+import type { RibbonIconColor } from "../model/layout";
 import type { CommandSpec } from "../model/types";
 import type { ToolbarHost } from "./host";
 import { resolveIcon } from "./icons";
@@ -34,6 +35,7 @@ export function runCommand(
 export interface ButtonOptions {
   readonly label?: boolean;
   readonly large?: boolean;
+  readonly color?: RibbonIconColor;
 }
 
 export function createButton(
@@ -54,10 +56,9 @@ export function createButton(
     cls,
   });
   const labelled = options.label || options.large;
-  resolveIcon(
-    labelled ? button.createSpan({ cls: "button-icon" }) : button,
-    spec.icon,
-  );
+  const icon = labelled ? button.createSpan({ cls: "button-icon" }) : button;
+  if (options.color) icon.setAttr("data-color", options.color);
+  resolveIcon(icon, spec.icon);
   if (labelled) button.createSpan({ cls: "button-label", text: spec.name });
   if (spec.popup) button.addClass("has-menu");
   setTooltip(button, spec.name, { placement: "top" });

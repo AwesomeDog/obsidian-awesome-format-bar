@@ -1,3 +1,5 @@
+import type { RibbonPriority } from "../model/layout";
+
 export const RIBBON_LEVELS = 4;
 
 export interface RibbonFit {
@@ -10,12 +12,39 @@ export interface TabFit {
   readonly overflow: readonly number[];
 }
 
-/** Shrinks one level at a time across all groups, then hides from the right into More. */
+/** Half a level ahead of the next step lets a priority move a group without reordering levels. */
+const BIAS: Record<RibbonPriority, number> = { first: -1.5, normal: 0 };
+
+interface ShrinkStep {
+  readonly index: number;
+  readonly level: number;
+  readonly key: number;
+}
+
+/** Among equals the rightmost group gives way first, like Office. */
+function shrinkSteps(
+  count: number,
+  priorities: readonly RibbonPriority[],
+): ShrinkStep[] {
+  const steps: ShrinkStep[] = [];
+  for (let index = 0; index < count; index++)
+    for (let level = 1; level < RIBBON_LEVELS; level++)
+      steps.push({
+        index,
+        level,
+        key: level + BIAS[priorities[index] ?? "normal"],
+      });
+  return steps.sort(
+    (a, b) => a.key - b.key || b.index - a.index || a.level - b.level,
+  );
+}
+
 export function fitRibbon(
   widths: readonly (readonly number[])[],
   available: number,
   moreWidth = 0,
   gap = 0,
+  priorities: readonly RibbonPriority[] = [],
 ): RibbonFit {
   const levels = widths.map(() => 0);
   const hidden = new Set<number>();
@@ -29,16 +58,20 @@ export function fitRibbon(
     (hidden.size ? moreWidth : 0);
   const fits = (): boolean => used() <= available;
 
-  for (let level = 1; level < RIBBON_LEVELS && !fits(); level++) {
-    for (let index = widths.length - 1; index >= 0 && !fits(); index--) {
-      const next = widths[index]?.[level] ?? Infinity;
-      const current = widths[index]?.[levels[index] ?? 0] ?? Infinity;
-      if (next >= current) continue;
-      levels[index] = level;
-    }
+  for (const { index, level } of shrinkSteps(widths.length, priorities)) {
+    if (fits()) break;
+    const next = widths[index]?.[level] ?? Infinity;
+    const current = widths[index]?.[levels[index] ?? 0] ?? Infinity;
+    if (level <= (levels[index] ?? 0) || next >= current) continue;
+    levels[index] = level;
   }
-  for (let index = widths.length - 1; index >= 0 && !fits(); index--)
+  const order = widths
+    .map((_, index) => ({ index, key: BIAS[priorities[index] ?? "normal"] }))
+    .sort((a, b) => a.key - b.key || b.index - a.index);
+  for (const { index } of order) {
+    if (fits()) break;
     hidden.add(index);
+  }
   return {
     levels,
     hidden: widths

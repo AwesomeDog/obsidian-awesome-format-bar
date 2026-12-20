@@ -73,6 +73,33 @@ describe("fitRibbon", () => {
     });
     expect(fitRibbon([], 0)).toEqual({ levels: [], hidden: [] });
   });
+
+  it("shrinks a first group before the others", () => {
+    expect(fitRibbon(WIDTHS, 260, 0, 0, ["first", "normal", "normal"])).toEqual(
+      { levels: [1, 0, 0], hidden: [] },
+    );
+  });
+
+  it("skips a priority step that saves no width", () => {
+    expect(
+      fitRibbon(
+        [
+          [100, 100, 100, 30],
+          [100, 60, 40, 30],
+        ],
+        170,
+        0,
+        0,
+        ["first", "normal"],
+      ),
+    ).toEqual({ levels: [0, 1], hidden: [] });
+  });
+
+  it("hides a first group before the rightmost one", () => {
+    expect(fitRibbon(WIDTHS, 70, 34, 0, ["first", "normal", "normal"])).toEqual(
+      { levels: [3, 3, 3], hidden: [0, 2] },
+    );
+  });
 });
 
 describe("fitTabs", () => {

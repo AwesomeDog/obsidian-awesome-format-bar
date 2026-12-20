@@ -8,6 +8,8 @@ import {
   RIBBON_LARGE_COMMANDS,
   RIBBON_TABS,
   type RibbonGroup,
+  type RibbonIconColor,
+  type RibbonPriority,
   type TabId,
 } from "../model/layout";
 import { pinnedGroupLabel, pinnedGroups } from "../model/pinned";
@@ -60,8 +62,11 @@ export class ToolbarSurface {
   private overflowEl: HTMLButtonElement | null = null;
   private overflowed: CommandSpec[] = [];
   private measuredWidth = -1;
-  private ribbonGroups: { el: HTMLElement; specs: readonly CommandSpec[] }[] =
-    [];
+  private ribbonGroups: {
+    el: HTMLElement;
+    specs: readonly CommandSpec[];
+    priority: RibbonPriority;
+  }[] = [];
   private ribbonPanel: HTMLElement | null = null;
   private ribbonMoreEl: HTMLButtonElement | null = null;
   private tabMoreEl: HTMLButtonElement | null = null;
@@ -311,13 +316,15 @@ export class ToolbarSurface {
     panel: HTMLElement,
     label: string,
     specs: readonly CommandSpec[],
+    color?: RibbonIconColor,
+    priority: RibbonPriority = "normal",
   ): void {
     const groupEl = panel.createDiv({
       attr: { "data-level": "0" },
       cls: "group",
     });
     const row = groupEl.createDiv({ cls: "group-buttons" });
-    if (this.windowRibbon) this.renderColumns(row, specs);
+    if (this.windowRibbon) this.renderColumns(row, specs, color);
     else
       for (const spec of specs)
         this.buttons.set(createButton(row, spec, this.host), spec);
@@ -326,7 +333,9 @@ export class ToolbarSurface {
         attr: { "aria-label": label, type: "button" },
         cls: "format-button group-more is-large",
       });
-      resolveIcon(more.createSpan({ cls: "button-icon" }), "chevron-down");
+      const icon = more.createSpan({ cls: "button-icon" });
+      icon.setAttr("data-color", color ?? "accent");
+      resolveIcon(icon, "chevron-down");
       more.createSpan({ cls: "button-label", text: label });
       setTooltip(more, label);
       more.addEventListener("pointerdown", (event) => event.preventDefault());
@@ -350,11 +359,16 @@ export class ToolbarSurface {
       );
     }
     groupEl.createDiv({ cls: "group-name", text: label });
-    if (this.windowRibbon) this.ribbonGroups.push({ el: groupEl, specs });
+    if (this.windowRibbon)
+      this.ribbonGroups.push({ el: groupEl, specs, priority });
   }
 
   /** Word stacks three small buttons per column; a large button owns its column. */
-  private renderColumns(row: HTMLElement, specs: readonly CommandSpec[]): void {
+  private renderColumns(
+    row: HTMLElement,
+    specs: readonly CommandSpec[],
+    color?: RibbonIconColor,
+  ): void {
     let column: HTMLElement | null = null;
     let stacked = 0;
     for (const spec of specs) {
@@ -363,7 +377,7 @@ export class ToolbarSurface {
       );
       if (!large && column && stacked < 3) {
         this.buttons.set(
-          createButton(column, spec, this.host, { label: true }),
+          createButton(column, spec, this.host, { color, label: true }),
           spec,
         );
         stacked += 1;
@@ -372,12 +386,11 @@ export class ToolbarSurface {
       column = row.createDiv({ cls: "group-column" });
       stacked = 0;
       this.buttons.set(
-        createButton(
-          column,
-          spec,
-          this.host,
-          large ? { large: true } : { label: true },
-        ),
+        createButton(column, spec, this.host, {
+          color: large ? "accent" : color,
+          label: !large,
+          large,
+        }),
         spec,
       );
       if (large) column = null;
@@ -415,7 +428,13 @@ export class ToolbarSurface {
           (candidate) => candidate.id === this.activeTab,
         ) ?? BUILT_IN_COMMAND_TABS[0];
       for (const group of tab.groups as readonly RibbonGroup[])
-        this.renderGroup(panel, group.name, group.commands.map(commandById));
+        this.renderGroup(
+          panel,
+          group.name,
+          group.commands.map(commandById),
+          group.color,
+          group.priority,
+        );
     }
     this.refresh();
     if (this.windowRibbon) this.initRibbonLayout(panel);
@@ -469,7 +488,13 @@ export class ToolbarSurface {
       el.setAttr("data-level", "0");
       return at;
     });
-    const fit = fitRibbon(widths, width, hit + 8);
+    const fit = fitRibbon(
+      widths,
+      width,
+      hit + 8,
+      0,
+      groups.map(({ priority }) => priority),
+    );
     groups.forEach(({ el }, index) =>
       el.setAttr("data-level", String(fit.levels[index] ?? 0)),
     );

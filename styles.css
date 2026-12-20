@@ -568,6 +568,67 @@
 }
 
 /* ---------------------------- Window Top Bar ------------------------------ */
+/* Icon tints use the theme palette; ink keeps 3:1 contrast in light and dark. */
+.awesome-format-bar-topbar {
+  --formatbar-ink: 100%;
+  --formatbar-ink-mix: white;
+}
+.theme-light .awesome-format-bar-topbar {
+  --formatbar-ink: 62%;
+  --formatbar-ink-mix: black;
+}
+.theme-dark .awesome-format-bar-topbar {
+  --formatbar-ink: 82%;
+  --formatbar-ink-mix: white;
+}
+.awesome-format-bar-topbar .button-icon[data-color] {
+  color: color-mix(
+    in srgb,
+    var(--formatbar-tint, var(--interactive-accent)) var(--formatbar-ink),
+    var(--formatbar-ink-mix)
+  );
+}
+.awesome-format-bar-topbar .button-icon[data-color="accent"] {
+  --formatbar-tint: var(--interactive-accent);
+}
+.awesome-format-bar-topbar .button-icon[data-color="red"] {
+  --formatbar-tint: var(--color-red);
+}
+.awesome-format-bar-topbar .button-icon[data-color="orange"] {
+  --formatbar-tint: var(--color-orange);
+}
+.awesome-format-bar-topbar .button-icon[data-color="yellow"] {
+  --formatbar-tint: var(--color-yellow);
+}
+.awesome-format-bar-topbar .button-icon[data-color="green"] {
+  --formatbar-tint: var(--color-green);
+}
+.awesome-format-bar-topbar .button-icon[data-color="cyan"] {
+  --formatbar-tint: var(--color-cyan);
+}
+.awesome-format-bar-topbar .button-icon[data-color="blue"] {
+  --formatbar-tint: var(--color-blue);
+}
+.awesome-format-bar-topbar .button-icon[data-color="purple"] {
+  --formatbar-tint: var(--color-purple);
+}
+.awesome-format-bar-topbar .button-icon[data-color="pink"] {
+  --formatbar-tint: var(--color-pink);
+}
+.theme-light
+  .awesome-format-bar-topbar
+  .button-icon:is([data-color="orange"], [data-color="cyan"]) {
+  --formatbar-ink: 56%;
+}
+.theme-light .awesome-format-bar-topbar .button-icon[data-color="yellow"] {
+  --formatbar-ink: 48%;
+}
+.theme-light .awesome-format-bar-topbar .button-icon[data-color="green"] {
+  --formatbar-ink: 52%;
+}
+.theme-dark .awesome-format-bar-topbar .button-icon[data-color="accent"] {
+  --formatbar-ink: 72%;
+}
 .awesome-format-bar-topbar {
   .awesome-format-bar--ribbon {
     & .tab-row {
