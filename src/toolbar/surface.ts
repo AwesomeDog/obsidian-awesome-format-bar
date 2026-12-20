@@ -199,8 +199,19 @@ export class ToolbarSurface {
         cls: "ribbon-tabs",
       });
       const spacer = tabs.createDiv({ cls: "ribbon-tab-spacer" });
-      spacer.addEventListener("click", () => {
-        if (this.host.autoCollapse && this.collapsed) this.setCollapsed(false);
+      let stripAt: { x: number; y: number } | null = null;
+      spacer.addEventListener("pointerdown", (event) => {
+        stripAt = { x: event.clientX, y: event.clientY };
+      });
+      // A drag on the strip must not read as the click that opens the ribbon.
+      spacer.addEventListener("click", (event) => {
+        const moved =
+          stripAt === null
+            ? Infinity
+            : Math.hypot(event.clientX - stripAt.x, event.clientY - stripAt.y);
+        stripAt = null;
+        if (moved <= 4 && this.host.autoCollapse && this.collapsed)
+          this.setCollapsed(false);
       });
       end = tabs.createDiv({ cls: "ribbon-tab-end" });
     } else tabs.setAttr("role", "tablist");

@@ -643,8 +643,11 @@
       color: inherit;
     }
     & .ribbon-qat {
+      align-items: center;
+      border-inline-end: var(--formatbar-border);
       display: flex;
       gap: 2px;
+      padding-inline-end: var(--size-2-2);
     }
     & .ribbon-tabs {
       align-items: stretch;
