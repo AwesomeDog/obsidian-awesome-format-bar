@@ -215,6 +215,7 @@ export default {
   View: "Вид",
   Utilities: "Утилиты",
   Pinned: "Закрепленные",
+  Vault: "Хранилище",
   Clipboard: "Буфер обмена",
   Font: "Шрифт",
   Paragraph: "Абзац",

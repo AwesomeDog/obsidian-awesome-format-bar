@@ -215,6 +215,7 @@ export default {
   View: "Vista",
   Utilities: "Utilidades",
   Pinned: "Anclado",
+  Vault: "Bóveda",
   Clipboard: "Portapapeles",
   Font: "Fuente",
   Paragraph: "Párrafo",

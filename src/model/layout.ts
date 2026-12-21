@@ -256,8 +256,8 @@ export const BUILT_IN_COMMAND_TABS = [
     ],
   },
   {
-    id: "links",
-    name: "Links",
+    id: "vault",
+    name: "Vault",
     groups: [
       {
         name: "Wiki Links",

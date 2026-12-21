@@ -215,6 +215,7 @@ export default {
   View: "Affichage",
   Utilities: "Utilitaires",
   Pinned: "Épinglé",
+  Vault: "Coffre",
   Clipboard: "Presse-papiers",
   Font: "Police",
   Paragraph: "Paragraphe",

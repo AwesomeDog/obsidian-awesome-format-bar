@@ -214,6 +214,7 @@ export default {
   View: "보기",
   Utilities: "유틸리티",
   Pinned: "고정됨",
+  Vault: "보관함",
   Clipboard: "클립보드",
   Font: "글꼴",
   Paragraph: "단락",

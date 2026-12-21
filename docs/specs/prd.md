@@ -56,7 +56,7 @@ In a Canvas text card only Following renders: Top and Fixed would frame the whol
 
 ### Layouts
 
-**Ribbon** — seven tabs (Home, Insert, View, Table, Links, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. A group's main action is a large button with its icon above the label; the rest are small buttons with an icon and label, stacked three high in columns. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.
+**Ribbon** — seven tabs (Home, Insert, View, Table, Vault, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. A group's main action is a large button with its icon above the label; the rest are small buttons with an icon and label, stacked three high in columns. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.
 
 On desktop the tab row sits in the title bar area: Undo / Redo on the left, the seven tabs, an empty drag strip, then a search field and the collapse button on the right; frameless Windows, Linux and macOS leave room for their window buttons. As the window narrows, groups shrink one level at a time, the widest groups first: large buttons become small, then all buttons lose their labels, then a group folds into one drop-down, and finally groups move into **More** at the right end. Tab labels that no longer fit go into a drop-down at the end of the tab row, which keeps the active tab visible. The ribbon never shows a horizontal scroll bar.
 
@@ -155,7 +155,7 @@ Button placement follows the parts of Word's **Table Layout** tab that apply to 
 
 Column-level names (*Align Column…*, *Sort Rows…*) distinguish these from the paragraph-level Align and Sort Lines on Home. Every command here greys out when the caret is not inside a table.
 
-### Tab 5 · Links
+### Tab 5 · Vault
 
 - **Wiki Links** — **Internal Link** and **Embed** forward to `editor:insert-wikilink` and `editor:insert-embed`; **Block Reference** writes a block id. These three also stay on Insert · Links, so a command may appear in more than one built-in tab.
 - **Linked Views** — **Backlinks**, **Outgoing Links**, **Graph View**, **Local Graph** and **Random Note** forward to `backlink:open`, `outgoing-links:open`, `graph:open`, `graph:open-local` and `random-note`. The side-pane `open` commands are used in place of their `open-for-current` split-view counterparts, so the buttons stay live on mobile and do not depend on `checkCallback`. Local Graph still needs an active file.

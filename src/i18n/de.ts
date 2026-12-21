@@ -215,6 +215,7 @@ export default {
   View: "Ansicht",
   Utilities: "Hilfsprogramme",
   Pinned: "Angeheftet",
+  Vault: "Vault",
   Clipboard: "Zwischenablage",
   Font: "Schriftart",
   Paragraph: "Absatz",

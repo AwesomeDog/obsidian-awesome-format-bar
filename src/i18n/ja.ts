@@ -214,6 +214,7 @@ export default {
   View: "表示",
   Utilities: "ユーティリティ",
   Pinned: "ピン留め",
+  Vault: "保管庫",
   Clipboard: "クリップボード",
   Font: "フォント",
   Paragraph: "段落",

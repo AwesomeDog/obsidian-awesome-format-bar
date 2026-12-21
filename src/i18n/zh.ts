@@ -214,6 +214,7 @@ export default {
   View: "视图",
   Utilities: "实用工具",
   Pinned: "已固定",
+  Vault: "仓库",
   Clipboard: "剪贴板",
   Font: "字体",
   Paragraph: "段落",

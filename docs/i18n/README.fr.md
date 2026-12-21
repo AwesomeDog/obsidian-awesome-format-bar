@@ -66,7 +66,7 @@ Obsidian est rapide **à condition** de déjà parler Markdown. Pour tous les au
 | ---------------------- | ------------------------------------------------------------------------ |
 | **Positions**          | Ruban en haut, barre flottante au-dessus de la sélection, barre en bas, menu de l'éditeur (clic droit) —— quatre interrupteurs indépendants, à combiner librement |
 | **Commandes**          | **208** intégrées, dont **190** dans la palette de commandes pour des raccourcis personnalisés |
-| **Onglets**            | Accueil · Insertion · Affichage · Tableau · Liens · Utilitaires · **Épinglé**      |
+| **Onglets**            | Accueil · Insertion · Affichage · Tableau · Coffre · Utilitaires · **Épinglé**      |
 | **Encadrés**           | Les 12 types d'encadrés Obsidian dans une seule liste déroulante            |
 | **Graphiques**         | 32 types de diagrammes Mermaid — diagramme de flux, diagramme de séquence, diagramme de classes, diagramme d'états, diagramme entité-relation, diagramme de Gantt, graphique circulaire, carte mentale, chronologie, graphique Git, tableau Kanban, diagramme d'architecture, diagramme C4, diagramme de Sankey et plus — insérés comme un bloc de code directement modifiable |
 | **Emoji et symboles**  | Environ 2 140 emoji, kaomoji et symboles, entièrement hors ligne            |
@@ -180,7 +180,7 @@ Disponible dès que le curseur se trouve dans un tableau :
 - **Alignement** —— Aligner la colonne à gauche / Centrer la colonne / Aligner la colonne à droite
 - **Données** —— Trier les lignes ▼（Trier de A à Z, Trier de Z à A）, Supprimer les lignes en double, Transposer le tableau, Convertir le tableau en texte, Copier comme ▼ (TSV, CSV, JSON, Markdown)
 
-### Liens
+### Coffre
 
 - **Liens Wiki** —— Lien interne, Incorporer, Référence de bloc
 - **Vues liées** —— Rétroliens, Liens sortants, Vue graphique, Graphe local, Note aléatoire

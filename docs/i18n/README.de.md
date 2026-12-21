@@ -66,7 +66,7 @@ Obsidian ist schnell — **wenn** Sie bereits Markdown beherrschen. Für alle an
 | ------------------- | -------------------------------------------------------------------------------------------------- |
 | **Leistenpositionen** | Menüband oben, mitlaufende Leiste über der Auswahl, feste Leiste unten, Editor-Menü (Rechtsklick) — vier unabhängige Schalter, frei kombinierbar        |
 | **Befehle**         | **208** integrierte, davon **190** in der Befehlspalette für eigene Tastenkürzel                   |
-| **Registerkarten**  | Start · Einfügen · Ansicht · Tabelle · Links · Hilfsprogramme · **Angeheftet**                              |
+| **Registerkarten**  | Start · Einfügen · Ansicht · Tabelle · Vault · Hilfsprogramme · **Angeheftet**                              |
 | **Callouts**        | Alle 12 Obsidian-Callout-Typen in einem Aufklappmenü                                               |
 | **Diagramme**   | 32 Mermaid-Diagrammtypen — Flussdiagramm, Sequenzdiagramm, Klassendiagramm, Zustandsdiagramm, Entity-Relationship-Diagramm, Gantt-Diagramm, Kreisdiagramm, Mindmap, Zeitstrahl, Git-Graph, Kanban-Board, Architekturdiagramm, C4-Diagramm, Sankey-Diagramm und mehr — als direkt bearbeitbarer Codeblock eingefügt |
 | **Emoji und Symbole** | Rund 2.140 Emoji, Kaomoji und Symbole, vollständig offline                                       |
@@ -180,7 +180,7 @@ Verfügbar, sobald sich der Cursor in einer Tabelle befindet:
 - **Ausrichtung** — Spalte linksbündig / zentriert / rechtsbündig ausrichten
 - **Daten** — Zeilen sortieren ▼ (Aufsteigend sortieren, Absteigend sortieren), Doppelte Zeilen entfernen, Tabelle transponieren, Tabelle in Text umwandeln, Kopieren als ▼ (TSV, CSV, JSON, Markdown)
 
-### Links
+### Vault
 
 - **Wiki-Links** — Interner Link, Einbetten, Blockverweis
 - **Verlinkte Ansichten** — Rückverweise, Ausgehende Links, Graph-Ansicht, Lokales Diagramm, Zufällige Notiz

@@ -66,7 +66,7 @@ Obsidian es rápido **si** ya hablas Markdown. Para todos los demás ——estud
 | ------------------- | ------------------------------------------------------------------------ |
 | **Posiciones**      | Cinta superior, barra flotante sobre la selección, barra inferior fija, menú del editor (clic derecho) —— cuatro interruptores independientes, combinables libremente |
 | **Comandos**        | **208** integrados, **190** disponibles en la paleta de comandos para atajos propios |
-| **Pestañas**        | Inicio · Insertar · Vista · Tabla · Vínculos · Utilidades · **Anclado**               |
+| **Pestañas**        | Inicio · Insertar · Vista · Tabla · Bóveda · Utilidades · **Anclado**               |
 | **Recuadros**       | Los 12 tipos de recuadro de Obsidian en un solo desplegable               |
 | **Gráficos**        | 32 tipos de diagramas Mermaid — diagrama de flujo, diagrama de secuencia, diagrama de clases, diagrama de estados, diagrama entidad-relación, diagrama de Gantt, gráfico circular, mapa mental, línea de tiempo, gráfico de Git, tablero Kanban, diagrama de arquitectura, diagrama C4, diagrama de Sankey y más — insertados como un bloque de código editable al instante |
 | **Emoji y símbolos** | Unos 2.140 emoji, kaomoji y símbolos, totalmente sin conexión            |
@@ -180,7 +180,7 @@ Disponible siempre que el cursor esté dentro de una tabla:
 - **Alineación** —— Alinear columna a la izquierda / Centrar columna / Alinear columna a la derecha
 - **Datos** —— Ordenar filas ▼（Ordenar de A a Z, Ordenar de Z a A）, Quitar filas duplicadas, Transponer tabla, Convertir tabla en texto, Copiar como ▼ (TSV, CSV, JSON, Markdown)
 
-### Vínculos
+### Bóveda
 
 - **Wikilinks** —— Vínculo interno, Incrustar, Referencia de bloque
 - **Vistas enlazadas** —— Enlaces entrantes, Enlaces salientes, Vista gráfica, Gráfico local, Nota aleatoria

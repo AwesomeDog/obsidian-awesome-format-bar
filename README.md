@@ -64,7 +64,7 @@ Obsidian is fast **if** you already speak Markdown. For everyone else — studen
 | --- | --- |
 | **Toolbar positions** | Window-wide top ribbon (desktop), floating bar above the selection, fixed bottom bar, editor menu (right-click) — four independent switches, combine freely |
 | **Commands** | **208** built-in, **190** available in the command palette for custom hotkeys |
-| **Tabs** | Home · Insert · View · Table · Links · Utilities · **Pinned** |
+| **Tabs** | Home · Insert · View · Table · Vault · Utilities · **Pinned** |
 | **Callouts** | All 12 Obsidian callout types in one drop-down |
 | **Charts** | 32 Mermaid diagram types — flowchart, sequence, class, state, ER, Gantt, pie, mindmap, timeline, Git graph, Kanban, architecture, C4, Sankey and more — inserted as a ready-to-edit code block |
 | **Emoji & symbols** | ~2,140 emoji, kaomoji and symbols, fully offline |
@@ -178,7 +178,7 @@ Available whenever the cursor is inside a table:
 - **Alignment** — Align Column Left / Center / Right
 - **Data** — Sort Rows ▼ (Sort Rows A to Z, Sort Rows Z to A), Remove Duplicate Rows, Transpose Table, Convert Table to Text, Copy as ▼ (TSV, CSV, JSON, Markdown)
 
-### Links
+### Vault
 
 - **Wiki Links** — Internal Link, Embed, Block Reference
 - **Linked Views** — Backlinks, Outgoing Links, Graph View, Local Graph, Random Note
