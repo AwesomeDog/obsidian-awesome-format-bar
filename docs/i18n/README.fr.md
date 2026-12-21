@@ -64,7 +64,7 @@ Obsidian est rapide **à condition** de déjà parler Markdown. Pour tous les au
 
 |                        |                                                                          |
 | ---------------------- | ------------------------------------------------------------------------ |
-| **Positions**          | Ruban en haut, barre flottante au-dessus de la sélection, barre en bas, menu de l'éditeur (clic droit) —— quatre interrupteurs indépendants, à combiner librement |
+| **Positions**          | Ruban en haut de toute la fenêtre sur ordinateur, barre flottante au-dessus de la sélection, barre en bas, menu de l'éditeur (clic droit) —— quatre interrupteurs indépendants, à combiner librement |
 | **Commandes**          | **208** intégrées, dont **190** dans la palette de commandes pour des raccourcis personnalisés |
 | **Onglets**            | Accueil · Insertion · Affichage · Tableau · Coffre · Utilitaires · **Épinglé**      |
 | **Encadrés**           | Les 12 types d'encadrés Obsidian dans une seule liste déroulante            |
@@ -146,8 +146,8 @@ C'est un compromis délibéré, pas une fonction manquante. Une barre qui vous l
 ### Accueil
 
 - **Presse-papiers** —— Coller, Couper, Copier, Reproduire la mise en forme, Coller en texte brut, Coller l’URI comme lien
-- **Police** —— Police, Taille de police, Gras, Italique, Souligné, Barré, Indice, Exposant, Code en ligne, Formule en ligne, Surligner, Couleur de surlignage, Couleur de police, Effacer la mise en forme, Modifier la casse
-- **Paragraphe** —— Liste à puces / Liste numérotée / Liste de tâches, **Numéroter les titres ▼** (1. 1.1. 1.1.1., 1) a) i), I. A. 1., Sans numérotation), Citation, Diminuer / Augmenter le retrait, Renuméroter la liste, Trier les paragraphes, Monter / Descendre l’élément de liste, Monter / Descendre la section, Monter / Descendre d'une ligne, Aligner à gauche / Centrer / Aligner à droite / Justifier, Ligne horizontale
+- **Police** —— Police, Taille de police, Modifier la casse, Effacer la mise en forme, Formule en ligne, Gras, Italique, Souligné, Barré, Indice, Exposant, Code en ligne, Surligner, Couleur de surlignage, Couleur de police
+- **Paragraphe** —— Liste à puces, Liste numérotée, **Numéroter les titres ▼** (1. 1.1. 1.1.1., 1) a) i), I. A. 1., Sans numérotation), Diminuer / Augmenter le retrait, Renuméroter la liste, Trier les paragraphes, Aligner à gauche / Centrer / Aligner à droite / Justifier, Citation, Liste de tâches, Ligne horizontale, Monter / Descendre l’élément de liste, Monter / Descendre la section, Monter / Descendre d'une ligne
 - **Styles** —— Titre 1 à 6, Supprimer le titre
 - **Édition** —— Annuler, Rétablir, Rechercher et remplacer, **Sélectionner ▼** (Tout sélectionner, Sélectionner le texte avec une mise en forme similaire, Sélectionner la section)
 
@@ -217,7 +217,7 @@ Paramètres → **Plugins communautaires** → **Parcourir** → recherchez **«
 ## Premiers pas
 
 1. Ouvrez **Paramètres → Awesome Format Bar** et activez les quatre positions souhaitées : **Haut**、**Flottante**、**Bas** et **Menu de l'éditeur**. Bureau et Mobile ont chacun leur jeu d'interrupteurs.
-2. Le **ruban（Haut）** comporte sept onglets ; le dernier, **Épinglé**, contient les commandes que vous épinglez vous-même. Tant qu'il est vide, il affiche une invite à ajouter une commande ; utilisez le bouton d'édition pour gérer les commandes et les groupes.
+2. Le **ruban（Haut）** prend place dans la barre de titre sur ordinateur et comporte sept onglets ; le dernier, **Épinglé**, contient les commandes que vous épinglez vous-même. Tant qu'il est vide, il affiche une invite à ajouter une commande ; utilisez le bouton d'édition pour gérer les commandes et les groupes. Les groupes mêlent de grands boutons et des piles de trois petits boutons ; quand la fenêtre se rétrécit, ils se réduisent par étapes, les groupes les plus larges d'abord : de grand à petit, puis icône seule, puis un menu déroulant par groupe, puis **Plus de commandes**. Les icônes prennent leur teinte dans la palette du thème.
 3. Les **barres compactes**（Flottante / Bas）n'emportent qu'un sous-ensemble fixe de commandes ; les boutons qui ne tiennent pas dans la largeur disponible se replient dans le menu de débordement `⋯`, qui liste aussi toutes les autres commandes regroupées par onglet, ainsi que vos commandes épinglées.
 4. Ouvrez le bouton d'édition de l'onglet **Épinglé** pour ajouter des commandes, choisir des icônes, créer un nouveau groupe ou renommer un groupe, glisser pour réorganiser, déplacer une commande vers un autre groupe, ou les supprimer. Les paramètres conservent une entrée de repli —— « Gérer les commandes et groupes épinglés. » —— qui ouvre le même gestionnaire. Les commandes épinglées se comportent exactement comme leurs équivalents de la palette de commandes.
 5. Vous préférez le clavier ? Désactivez **les quatre interrupteurs** et le plugin n'ajoute alors plus rien à votre écran, tandis que les **190 commandes enregistrées dans la palette** continuent de fonctionner et peuvent être associées à vos propres raccourcis dans **Paramètres → Raccourcis**. Autrement dit : vous pouvez l'utiliser comme un simple lot de commandes et de raccourcis, sans jamais cliquer sur un bouton.
@@ -228,7 +228,7 @@ Paramètres → **Plugins communautaires** → **Parcourir** → recherchez **«
 
 | Section          | Contenu                                                                                                    |
 | ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Barre d'outils** | Interrupteurs indépendants pour Haut / Flottante / Bas / Menu de l'éditeur — un jeu pour Bureau, un pour Mobile                                                    |
+| **Barre d'outils** | Interrupteurs indépendants pour Haut / Flottante / Bas / Menu de l'éditeur — un jeu pour Bureau, un pour Mobile; Réduire le ruban automatiquement                                                    |
 | **Épinglé**      | Vos commandes épinglées —— ajouter, changer l'icône, réorganiser, supprimer                                |
 | **Tableau**      | Entrée passe à la ligne suivante ; Tab / Shift+Tab passent d'une cellule à l'autre et Tab au bord droit ajoute une colonne ; Remplir les cellules avec des espaces ; Trier au clic sur l'en-tête en mode lecture（ne modifie jamais le fichier） |
 

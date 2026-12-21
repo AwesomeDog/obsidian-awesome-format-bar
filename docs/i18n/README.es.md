@@ -64,7 +64,7 @@ Obsidian es rápido **si** ya hablas Markdown. Para todos los demás ——estud
 
 |                     |                                                                          |
 | ------------------- | ------------------------------------------------------------------------ |
-| **Posiciones**      | Cinta superior, barra flotante sobre la selección, barra inferior fija, menú del editor (clic derecho) —— cuatro interruptores independientes, combinables libremente |
+| **Posiciones**      | Cinta superior para toda la ventana en escritorio, barra flotante sobre la selección, barra inferior fija, menú del editor (clic derecho) —— cuatro interruptores independientes, combinables libremente |
 | **Comandos**        | **208** integrados, **190** disponibles en la paleta de comandos para atajos propios |
 | **Pestañas**        | Inicio · Insertar · Vista · Tabla · Bóveda · Utilidades · **Anclado**               |
 | **Recuadros**       | Los 12 tipos de recuadro de Obsidian en un solo desplegable               |
@@ -146,8 +146,8 @@ Es una compensación deliberada, no una función que falta. Una barra que te dej
 ### Inicio
 
 - **Portapapeles** —— Pegar, Cortar, Copiar, Copiar formato, Pegar como texto sin formato, Pegar URI como vínculo
-- **Fuente** —— Fuente, Tamaño de fuente, Negrita, Cursiva, Subrayado, Tachado, Subíndice, Superíndice, Código en línea, Fórmula en línea, Resaltar, Color de resaltado, Color de fuente, Borrar formato, Cambiar mayúsculas y minúsculas
-- **Párrafo** —— Viñetas / Numeración / Lista de tareas, **Numerar títulos ▼** (1. 1.1. 1.1.1., 1) a) i), I. A. 1., Sin numeración), Cita, Reducir / Aumentar sangría, Volver a numerar la lista, Ordenar párrafos, Subir elemento de lista / Bajar elemento de lista, Subir sección / Bajar sección, Subir una línea / Bajar una línea, Alinear a la izquierda / Centrar / Alinear a la derecha / Justificar, Línea horizontal
+- **Fuente** —— Fuente, Tamaño de fuente, Cambiar mayúsculas y minúsculas, Borrar formato, Fórmula en línea, Negrita, Cursiva, Subrayado, Tachado, Subíndice, Superíndice, Código en línea, Resaltar, Color de resaltado, Color de fuente
+- **Párrafo** —— Viñetas, Numeración, **Numerar títulos ▼** (1. 1.1. 1.1.1., 1) a) i), I. A. 1., Sin numeración), Reducir / Aumentar sangría, Volver a numerar la lista, Ordenar párrafos, Alinear a la izquierda / Centrar / Alinear a la derecha / Justificar, Cita, Lista de tareas, Línea horizontal, Subir elemento de lista / Bajar elemento de lista, Subir sección / Bajar sección, Subir una línea / Bajar una línea
 - **Estilos** —— Título 1–6, Quitar título
 - **Edición** —— Deshacer, Rehacer, Buscar y reemplazar, **Seleccionar ▼** (Seleccionar todo, Seleccionar texto con formato similar, Seleccionar sección)
 
@@ -217,7 +217,7 @@ Configuración → **Plugins de la comunidad** → **Explorar** → busca **“A
 ## Primeros pasos
 
 1. Abre **Configuración → Awesome Format Bar** y activa las cuatro posiciones que quieras: **Superior**, **Flotante**, **Inferior** y **Menú del editor**. Escritorio y Móvil tienen su propio conjunto de interruptores.
-2. La **cinta（Superior）** tiene siete pestañas; la última, **Anclado**, guarda los comandos que ancles tú. Mientras está vacía muestra un aviso para añadir; usa el botón de edición para gestionar los comandos y los grupos.
+2. La **cinta（Superior）** se sitúa en el área de la barra de título en escritorio y tiene siete pestañas; la última, **Anclado**, guarda los comandos que ancles tú. Mientras está vacía muestra un aviso para añadir; usa el botón de edición para gestionar los comandos y los grupos. Los grupos combinan botones grandes y pilas de tres botones pequeños; al estrecharse la ventana se reducen paso a paso, empezando por los grupos más anchos: de grande a pequeño, luego solo el icono, luego un desplegable por grupo y, por último, **Más comandos**. Los iconos toman su color de la paleta del tema.
 3. Las **barras compactas**（Flotante / Inferior）llevan un subconjunto fijo de comandos; los botones que no caben en el ancho disponible se recogen en el menú de desbordamiento `⋯`, que también enumera todos los demás comandos agrupados por pestaña, y los que tengas anclados.
 4. Abre el botón de edición de **Anclado** para añadir comandos, elegir iconos, crear un grupo nuevo o cambiar el nombre del grupo, arrastrar para reordenar, mover comandos o eliminarlos. Configuración conserva una entrada alternativa que abre ese mismo gestor. Los comandos anclados se comportan exactamente igual que sus equivalentes en la paleta de comandos.
 5. ¿Prefieres el teclado? Desactiva **los cuatro interruptores** y el plugin no añade nada a tu pantalla, mientras los **190 comandos registrados en la paleta** siguen funcionando y puedes asignarles tus propios atajos en **Configuración → Atajos de teclado**. Dicho de otro modo: puedes usarlo como un paquete puro de comandos y atajos sin pulsar un solo botón.
@@ -228,7 +228,7 @@ Configuración → **Plugins de la comunidad** → **Explorar** → busca **“A
 
 | Sección              | Contenido                                                                                          |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| **Barra de herramientas** | Interruptores independientes para Superior / Flotante / Inferior / Menú del editor — un conjunto para Escritorio y otro para Móvil                               |
+| **Barra de herramientas** | Interruptores independientes para Superior / Flotante / Inferior / Menú del editor — un conjunto para Escritorio y otro para Móvil; Contraer la cinta automáticamente                               |
 | **Anclado**          | Tus comandos anclados —— agregar, cambiar icono, reordenar, eliminar                                |
 | **Tabla**            | Entrar pasa a la fila siguiente; Tab / Shift+Tab cambian entre celdas y Tab en el borde derecho añade una columna; rellenar celdas con espacios; ordenar al hacer clic en el encabezado en el modo de lectura（nunca modifica el archivo） |
 

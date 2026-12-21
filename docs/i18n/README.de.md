@@ -64,7 +64,7 @@ Obsidian ist schnell — **wenn** Sie bereits Markdown beherrschen. Für alle an
 
 |                     |                                                                                                    |
 | ------------------- | -------------------------------------------------------------------------------------------------- |
-| **Leistenpositionen** | Menüband oben, mitlaufende Leiste über der Auswahl, feste Leiste unten, Editor-Menü (Rechtsklick) — vier unabhängige Schalter, frei kombinierbar        |
+| **Leistenpositionen** | Auf dem Desktop das Menüband über das ganze Fenster, mitlaufende Leiste über der Auswahl, feste Leiste unten, Editor-Menü (Rechtsklick) — vier unabhängige Schalter, frei kombinierbar        |
 | **Befehle**         | **208** integrierte, davon **190** in der Befehlspalette für eigene Tastenkürzel                   |
 | **Registerkarten**  | Start · Einfügen · Ansicht · Tabelle · Vault · Hilfsprogramme · **Angeheftet**                              |
 | **Callouts**        | Alle 12 Obsidian-Callout-Typen in einem Aufklappmenü                                               |
@@ -146,8 +146,8 @@ Das ist eine bewusste Entscheidung, kein fehlendes Feature. Eine Leiste, die Ihn
 ### Start
 
 - **Zwischenablage** — Einfügen, Ausschneiden, Kopieren, Format übertragen, Als Nur-Text einfügen, URI als Link einfügen
-- **Schriftart** — Schriftart, Schriftgröße, Fett, Kursiv, Unterstreichen, Durchstreichen, Tiefstellen, Hochstellen, Inline-Code, Inline-Formel, Text hervorheben, Hervorhebungsfarbe, Schriftfarbe, Formatierung löschen, Groß-/Kleinschreibung ändern
-- **Absatz** — Aufzählung / Nummerierung / Aufgabenliste, **Überschriften nummerieren ▼** (1. 1.1. 1.1.1., 1) a) i), I. A. 1., Keine Nummerierung), Zitat, Einzug verkleinern / Einzug vergrößern, Liste neu nummerieren, Absätze sortieren, Listenelement nach oben / nach unten verschieben, Abschnitt nach oben / nach unten verschieben, Eine Zeile nach oben / Eine Zeile nach unten, Linksbündig / Zentriert / Rechtsbündig / Blocksatz, Horizontale Linie
+- **Schriftart** — Schriftart, Schriftgröße, Groß-/Kleinschreibung ändern, Formatierung löschen, Inline-Formel, Fett, Kursiv, Unterstreichen, Durchstreichen, Tiefstellen, Hochstellen, Inline-Code, Text hervorheben, Hervorhebungsfarbe, Schriftfarbe
+- **Absatz** — Aufzählung, Nummerierung, **Überschriften nummerieren ▼** (1. 1.1. 1.1.1., 1) a) i), I. A. 1., Keine Nummerierung), Einzug verkleinern / Einzug vergrößern, Liste neu nummerieren, Absätze sortieren, Linksbündig / Zentriert / Rechtsbündig / Blocksatz, Zitat, Aufgabenliste, Horizontale Linie, Listenelement nach oben / nach unten verschieben, Abschnitt nach oben / nach unten verschieben, Eine Zeile nach oben / Eine Zeile nach unten
 - **Formatvorlagen** — Überschrift 1–6, Überschrift entfernen
 - **Bearbeiten** — Rückgängig, Wiederholen, Suchen und Ersetzen, **Auswählen ▼** (Alles auswählen, Text mit ähnlicher Formatierung auswählen, Abschnitt auswählen)
 
@@ -217,7 +217,7 @@ Einstellungen → **Community-Plugins** → **Durchsuchen** → nach **„Awesom
 ## Erste Schritte
 
 1. Öffnen Sie **Einstellungen → Awesome Format Bar** und schalten Sie die vier gewünschten Positionen ein: **Oben**, **Mitlaufend**, **Unten** und **Editor-Menü**. Desktop und Mobilgerät haben jeweils eigene Schalter.
-2. Das **Menüband (Oben)** hat sieben Registerkarten; die letzte, **Angeheftet**, enthält die Befehle, die Sie selbst anheften. Solange sie leer ist, zeigt sie einen Hinweis zum Hinzufügen; nutzen Sie die Bearbeiten-Schaltfläche, um Befehle und Gruppen zu verwalten.
+2. Das **Menüband (Oben)** sitzt auf dem Desktop im Bereich der Titelleiste und hat sieben Registerkarten; die letzte, **Angeheftet**, enthält die Befehle, die Sie selbst anheften. Solange sie leer ist, zeigt sie einen Hinweis zum Hinzufügen; nutzen Sie die Bearbeiten-Schaltfläche, um Befehle und Gruppen zu verwalten. Gruppen tragen große Schaltflächen und Stapel aus drei kleinen Schaltflächen übereinander; wird das Fenster schmaler, schrumpfen sie Schritt für Schritt, die breitesten Gruppen zuerst: von groß zu klein, dann nur noch Symbole, dann ein Aufklappmenü pro Gruppe, dann **Weitere Befehle**. Die Symbole übernehmen ihre Farbe aus der Palette des Themes.
 3. Die **kompakten Leisten** (Mitlaufend / Unten) tragen eine feste Auswahl an Befehlen; Schaltflächen, die nicht in die verfügbare Breite passen, wandern in das Überlaufmenü `⋯`, das außerdem jeden weiteren nach Registerkarte gruppierten Befehl sowie Ihre angehefteten auflistet.
 4. Öffnen Sie die Bearbeiten-Schaltfläche von **Angeheftet**, um Befehle hinzuzufügen, Symbole zu wählen, neue Gruppen zu erstellen oder Gruppen umzubenennen, per Ziehen umzuordnen, Befehle in andere Gruppen zu verschieben oder sie zu löschen. Die Einstellungen halten zusätzlich einen Eintrag bereit, der denselben Manager öffnet. Angeheftete Befehle verhalten sich genau wie ihre Gegenstücke in der Befehlspalette.
 5. Lieber Tastatur? Schalten Sie **alle vier Schalter aus** und das Plugin fügt Ihrem Bildschirm nichts hinzu, während alle **190 in der Palette registrierten Befehle** weiter funktionieren und unter **Einstellungen → Tastenkürzel** an eigene Hotkeys gebunden werden können. Anders gesagt: Sie können es als reines Befehls- und Hotkey-Paket nutzen und nie eine Schaltfläche anklicken.
@@ -228,7 +228,7 @@ Einstellungen → **Community-Plugins** → **Durchsuchen** → nach **„Awesom
 
 | Bereich         | Inhalt                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Symbolleiste** | Unabhängige Schalter für Oben / Mitlaufend / Unten / Editor-Menü — ein Satz für Desktop, einer für Mobilgeräte                                                          |
+| **Symbolleiste** | Unabhängige Schalter für Oben / Mitlaufend / Unten / Editor-Menü — ein Satz für Desktop, einer für Mobilgeräte; Menüband automatisch einklappen                                                          |
 | **Angeheftet**  | Ihre angehefteten Befehle — hinzufügen, Symbol ändern, umordnen, löschen                                    |
 | **Tabelle**     | Eingabetaste wechselt zur nächsten Zeile; Tab / Shift+Tab wechseln zwischen Zellen, und Tab am rechten Rand fügt eine Spalte hinzu; Zellen mit Leerzeichen auffüllen; in der Leseansicht beim Klicken auf die Kopfzeile sortieren (ändert die Datei niemals) |
 
