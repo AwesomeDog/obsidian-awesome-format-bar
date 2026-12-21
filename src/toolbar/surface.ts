@@ -24,6 +24,7 @@ import {
 import { fitRibbon, fitTabs, RIBBON_LEVELS } from "./fit";
 import { isFloatingOpen } from "./floating";
 import { createSearchBox } from "./search-box";
+import { StripDrag } from "./snap";
 import type { ToolbarHost } from "./host";
 import { resolveIcon } from "./icons";
 import {
@@ -77,6 +78,7 @@ export class ToolbarSurface {
   private styleTimer = 0;
   private collapseTimer = 0;
   private outsideDown = false;
+  private stripDrag: StripDrag | null = null;
 
   /** Menus, dialogs, notices and our own layers belong to what the ribbon is doing. */
   private readonly onOutsideDown = (event: PointerEvent): void => {
@@ -157,6 +159,8 @@ export class ToolbarSurface {
   }
 
   destroy(): void {
+    this.stripDrag?.destroy();
+    this.stripDrag = null;
     this.observer?.disconnect();
     this.boardObserver?.disconnect();
     this.ribbonObserver?.disconnect();
@@ -173,6 +177,8 @@ export class ToolbarSurface {
   }
 
   rerender(): void {
+    this.stripDrag?.destroy();
+    this.stripDrag = null;
     this.buttons.clear();
     this.measuredWidth = -1;
     this.ribbonObserver?.disconnect();
@@ -198,21 +204,11 @@ export class ToolbarSurface {
         attr: { role: "tablist" },
         cls: "ribbon-tabs",
       });
-      const spacer = tabs.createDiv({ cls: "ribbon-tab-spacer" });
-      let stripAt: { x: number; y: number } | null = null;
-      spacer.addEventListener("pointerdown", (event) => {
-        stripAt = { x: event.clientX, y: event.clientY };
-      });
-      // A drag on the strip must not read as the click that opens the ribbon.
-      spacer.addEventListener("click", (event) => {
-        const moved =
-          stripAt === null
-            ? Infinity
-            : Math.hypot(event.clientX - stripAt.x, event.clientY - stripAt.y);
-        stripAt = null;
-        if (moved <= 4 && this.host.autoCollapse && this.collapsed)
-          this.setCollapsed(false);
-      });
+      this.stripDrag = new StripDrag(
+        tabs.createDiv({ cls: "ribbon-tab-spacer" }),
+        () => this.host.autoCollapse && this.collapsed,
+        () => this.setCollapsed(false),
+      );
       end = tabs.createDiv({ cls: "ribbon-tab-end" });
     } else tabs.setAttr("role", "tablist");
     const panel = this.el.createDiv({
