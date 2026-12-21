@@ -325,13 +325,14 @@ export class ToolbarSurface {
     specs: readonly CommandSpec[],
     color?: RibbonIconColor,
     priority: RibbonPriority = "normal",
+    iconOnly = false,
   ): void {
     const groupEl = panel.createDiv({
       attr: { "data-level": "0" },
       cls: "group",
     });
     const row = groupEl.createDiv({ cls: "group-buttons" });
-    if (this.windowRibbon) this.renderColumns(row, specs, color);
+    if (this.windowRibbon) this.renderColumns(row, specs, color, iconOnly);
     else
       for (const spec of specs)
         this.buttons.set(createButton(row, spec, this.host), spec);
@@ -375,6 +376,7 @@ export class ToolbarSurface {
     row: HTMLElement,
     specs: readonly CommandSpec[],
     color?: RibbonIconColor,
+    iconOnly = false,
   ): void {
     let column: HTMLElement | null = null;
     let stacked = 0;
@@ -383,23 +385,24 @@ export class ToolbarSurface {
         spec.id,
       );
       if (!large && column && stacked < 3) {
-        this.buttons.set(
-          createButton(column, spec, this.host, { color, label: true }),
-          spec,
-        );
+        const button = createButton(column, spec, this.host, {
+          color,
+          label: true,
+        });
+        if (iconOnly) button.addClass("is-icon-only");
+        this.buttons.set(button, spec);
         stacked += 1;
         continue;
       }
       column = row.createDiv({ cls: "group-column" });
       stacked = 0;
-      this.buttons.set(
-        createButton(column, spec, this.host, {
-          color: large ? "accent" : color,
-          label: !large,
-          large,
-        }),
-        spec,
-      );
+      const button = createButton(column, spec, this.host, {
+        color: large ? "accent" : color,
+        label: !large,
+        large,
+      });
+      if (iconOnly && !large) button.addClass("is-icon-only");
+      this.buttons.set(button, spec);
       if (large) column = null;
       else stacked = 1;
     }
@@ -441,6 +444,7 @@ export class ToolbarSurface {
           group.commands.map(commandById),
           group.color,
           group.priority,
+          group.iconOnly,
         );
     }
     this.refresh();

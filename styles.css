@@ -760,6 +760,16 @@
       min-inline-size: 0;
       padding: 0 7px 0 5px;
     }
+    & .group .format-button.is-icon-only {
+      inline-size: 28px;
+      justify-content: center;
+      max-inline-size: 28px;
+      min-inline-size: 28px;
+      padding: 0;
+    }
+    & .group .format-button.is-icon-only .button-label {
+      display: none;
+    }
     & .group .format-button.is-large {
       block-size: 72px;
       flex-direction: column;

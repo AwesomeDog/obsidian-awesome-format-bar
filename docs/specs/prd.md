@@ -83,8 +83,8 @@ Picking a suggestion writes only the first token of the info string, so `title=d
 ### Tab 1 · Home
 
 - **Clipboard** — Paste, Cut, Copy, Format Painter, Paste as Plain Text, Paste URI as Link
-- **Font** — Font Family, Font Size, Bold, Italic, Underline, Strikethrough, Subscript, Superscript, Inline Code, Inline Math, Highlight, Highlight Color, Font Color, Clear Formatting, Change Case
-- **Paragraph** — Bullet List, Numbered List, Number Headings ▼ (Number Headings 1. 1.1. 1.1.1., Number Headings 1) a) i), Number Headings I. A. 1., No Numbering), Task List, Quote, Decrease Indent, Increase Indent, Renumber List, Sort Lines, Move List Item Up / Down, Move Section Up / Down, Swap Line Up / Down, Align Left / Center / Right / Justify, Horizontal Rule
+- **Font** — Font Family, Font Size, Change Case, Clear Formatting, Inline Math, Bold, Italic, Underline, Strikethrough, Subscript, Superscript, Inline Code, Highlight, Highlight Color, Font Color
+- **Paragraph** — Bullet List, Numbered List, Number Headings ▼ (Number Headings 1. 1.1. 1.1.1., Number Headings 1) a) i), Number Headings I. A. 1., No Numbering), Decrease Indent, Increase Indent, Renumber List, Sort Lines, Align Left, Align Center, Align Right, Align Justify, Quote, Task List, Horizontal Rule, Move List Item Up, Move List Item Down, Move Section Up, Move Section Down, Swap Line Up, Swap Line Down
 - **Styles** — Heading 1–6, Remove Heading
 - **Editing** — Undo, Redo, Find and Replace, Select ▼ (Select All, Select Text with Similar Formatting, Select Section)
 
