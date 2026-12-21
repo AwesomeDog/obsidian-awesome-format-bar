@@ -702,6 +702,7 @@
       gap: var(--size-2-2);
     }
     & .ribbon-tab-end .menu-search-wrapper {
+      align-items: center;
       background: var(--background-modifier-form-field);
       border: var(--formatbar-border);
       border-radius: var(--radius-s);
