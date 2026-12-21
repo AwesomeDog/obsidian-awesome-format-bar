@@ -5,6 +5,8 @@ import {
   deleteColumn,
   deleteRow,
   deleteTable,
+  duplicateColumn,
+  duplicateRow,
   emptyTable,
   formatAllTables,
   formatTable,
@@ -23,6 +25,7 @@ import {
   removeDuplicateRows,
   renderTable,
   sortRows,
+  tableAt,
   transposeTable,
   type ColumnAlignment,
   type TableFormat,
@@ -299,6 +302,103 @@ describe("insertColumnRight", () => {
         "| c   | d   |     |",
       ].join("\n"),
     );
+  });
+});
+
+describe("tableAt", () => {
+  it("starts at the real header when a stray pipe line precedes it", () => {
+    const { doc, offset } = caret("|x|\n|a|b|\n|-|-|\n|c^|d|");
+    expect(tableAt(doc, offset)?.start).toBe(1);
+    expect(tableAt(doc, offset)?.rows[0]).toEqual(["a", "b"]);
+  });
+
+  it("finds no table without a delimiter under a header", () => {
+    const { doc, offset } = caret("|a|b|\n|c^|d|");
+    expect(tableAt(doc, offset)).toBeNull();
+  });
+});
+
+describe("duplicateRow", () => {
+  it("copies the row below itself", () => {
+    expect(
+      run("|a|b|\n|-|-|\n|c^|d|\n|e|f|", (doc, at) =>
+        duplicateRow(doc, at, PADDED),
+      ),
+    ).toBe(
+      [
+        "| a   | b   |",
+        "| --- | --- |",
+        "| c   | d   |",
+        "| c   | d   |",
+        "| e   | f   |",
+      ].join("\n"),
+    );
+  });
+
+  it("copies the header into the first body row", () => {
+    expect(
+      run("|^a|b|\n|-|-|\n|c|d|", (doc, at) => duplicateRow(doc, at, PADDED)),
+    ).toBe(
+      ["| a   | b   |", "| --- | --- |", "| a   | b   |", "| c   | d   |"].join(
+        "\n",
+      ),
+    );
+  });
+
+  it("leaves the caret in the same column of the new row", () => {
+    const { doc, offset } = caret("|a|b|\n|-|-|\n|c^|d|\n|e|f|");
+    expect(duplicateRow(doc, offset, PADDED).select).toEqual({
+      from: 44,
+      to: 44,
+    });
+  });
+
+  it("edits the table below a stray pipe line", () => {
+    expect(
+      run("|x|\n|a|b|\n|-|-|\n|c^|d|", (doc, at) =>
+        duplicateRow(doc, at, TIGHT),
+      ),
+    ).toBe(
+      ["|x|", "| a | b |", "| --- | --- |", "| c | d |", "| c | d |"].join(
+        "\n",
+      ),
+    );
+  });
+
+  it("does nothing outside a table", () => {
+    expect(
+      run("before\nafter^", (doc, at) => duplicateRow(doc, at, TIGHT)),
+    ).toBe("before\nafter");
+  });
+});
+
+describe("duplicateColumn", () => {
+  it("copies the column to its right with its alignment", () => {
+    expect(
+      run("|a|b|\n|:---|---:|\n|c^|d|", (doc, at) =>
+        duplicateColumn(doc, at, PADDED),
+      ),
+    ).toBe(
+      [
+        "| a   | a   | b   |",
+        "| :-- | :-- | --: |",
+        "| c   | c   | d   |",
+      ].join("\n"),
+    );
+  });
+
+  it("leaves the caret in the same row of the new column", () => {
+    const { doc, offset } = caret("|a|b|\n|:---|---:|\n|c^|d|");
+    expect(duplicateColumn(doc, offset, PADDED).select).toEqual({
+      from: 48,
+      to: 48,
+    });
+  });
+
+  it("does nothing outside a table", () => {
+    expect(
+      run("before\nafter^", (doc, at) => duplicateColumn(doc, at, TIGHT)),
+    ).toBe("before\nafter");
   });
 });
 

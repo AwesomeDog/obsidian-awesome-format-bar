@@ -57,6 +57,8 @@ import {
   deleteColumn,
   deleteRow,
   deleteTable,
+  duplicateColumn,
+  duplicateRow,
   emptyTable,
   formatAllTables,
   formatTable,
@@ -501,6 +503,10 @@ export function planFor(context: CommandContext, id: string): Plan | null {
       return deleteColumn(doc, caret, format);
     case "table-delete-table":
       return deleteTable(doc, caret);
+    case "table-duplicate-rows":
+      return duplicateRow(doc, caret, format);
+    case "table-duplicate-columns":
+      return duplicateColumn(doc, caret, format);
     case "table-move-row-up":
       return moveRow(doc, caret, format, -1);
     case "table-move-row-down":

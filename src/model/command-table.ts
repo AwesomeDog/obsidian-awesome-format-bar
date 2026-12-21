@@ -1005,16 +1005,7 @@ export const COMMANDS = [
     registeredCommandId: "editor:unfold-all",
   },
 
-  // Table - Rows & Columns
-  {
-    id: "table-delete",
-    name: "Delete",
-    icon: "trash-2",
-    kind: "editor",
-    requiresTable: true,
-    popup: "table-delete",
-    commandPalette: false,
-  },
+  // Table - Table, Rows, Columns
   {
     id: "table-delete-rows",
     name: "Delete Rows",
@@ -1089,6 +1080,20 @@ export const COMMANDS = [
     id: "table-move-column-right",
     name: "Move Column Right",
     icon: "arrow-right",
+    kind: "editor",
+    requiresTable: true,
+  },
+  {
+    id: "table-duplicate-rows",
+    name: "Duplicate Rows",
+    icon: "copy",
+    kind: "editor",
+    requiresTable: true,
+  },
+  {
+    id: "table-duplicate-columns",
+    name: "Duplicate Columns",
+    icon: "copy",
     kind: "editor",
     requiresTable: true,
   },
@@ -1388,11 +1393,6 @@ export const DROPDOWN_ITEMS: Readonly<
     "number-headings-multilevel",
     "number-headings-roman",
     "no-heading-numbering",
-  ],
-  "table-delete": [
-    "table-delete-rows",
-    "table-delete-columns",
-    "table-delete-table",
   ],
   "table-format": ["table-format-table", "table-format-all-tables"],
   "table-sort": ["table-sort-az", "table-sort-za"],

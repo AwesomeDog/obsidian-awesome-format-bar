@@ -217,19 +217,33 @@ export const BUILT_IN_COMMAND_TABS = [
     name: "Table",
     groups: [
       {
-        name: "Rows & Columns",
-        color: "blue",
+        name: "Table",
+        color: "red",
         priority: "first",
+        commands: ["table", "table-delete-table"],
+      },
+      {
+        name: "Rows",
+        color: "blue",
         commands: [
-          "table-delete",
           "table-insert-rows-above",
           "table-insert-rows-below",
-          "table-insert-columns-left",
-          "table-insert-columns-right",
+          "table-delete-rows",
           "table-move-row-up",
           "table-move-row-down",
+          "table-duplicate-rows",
+        ],
+      },
+      {
+        name: "Columns",
+        color: "blue",
+        commands: [
+          "table-insert-columns-left",
+          "table-insert-columns-right",
+          "table-delete-columns",
           "table-move-column-left",
           "table-move-column-right",
+          "table-duplicate-columns",
         ],
       },
       { name: "Format", color: "purple", commands: ["table-format"] },

@@ -81,20 +81,23 @@ function columnAlignmentOf(cell: string): ColumnAlignment {
   return "none";
 }
 
+/** GFM puts the delimiter under the header; a stray pipe line may precede it. */
 function parseBlock(
   lines: Lines,
   lo: number,
   hi: number,
 ): MarkdownTable | null {
-  if (hi < lo + 1 || !isDelimiter(lines.at(lo + 1))) return null;
-  const rows = [splitRow(lines.at(lo))];
-  for (let line = lo + 2; line <= hi; line++)
+  let start = lo;
+  while (start + 1 <= hi && !isDelimiter(lines.at(start + 1))) start++;
+  if (start + 1 > hi) return null;
+  const rows = [splitRow(lines.at(start))];
+  for (let line = start + 2; line <= hi; line++)
     rows.push(splitRow(lines.at(line)));
   return {
-    align: splitRow(lines.at(lo + 1)).map(columnAlignmentOf),
+    align: splitRow(lines.at(start + 1)).map(columnAlignmentOf),
     lines,
     rows,
-    start: lo,
+    start,
   };
 }
 
@@ -358,6 +361,18 @@ export function insertRowBelow(
   return insertRowAt(doc, offset, format, (row) => row + 1);
 }
 
+export function duplicateRow(
+  doc: string,
+  offset: number,
+  format: TableFormat,
+): Plan {
+  return withTable(doc, offset, NO_CHANGE, ({ cell, table }) => {
+    const at = cell.row + 1;
+    const rows = insertAt(table.rows, at, [...(table.rows[cell.row] ?? [])]);
+    return withCaretAt(edit(table, format, rows), at + 1, cell.column);
+  });
+}
+
 function insertColumnAt(
   doc: string,
   offset: number,
@@ -389,6 +404,22 @@ export function insertColumnRight(
   format: TableFormat,
 ): Plan {
   return insertColumnAt(doc, offset, format, 1);
+}
+
+export function duplicateColumn(
+  doc: string,
+  offset: number,
+  format: TableFormat,
+): Plan {
+  return withTable(doc, offset, NO_CHANGE, ({ cell, table }) => {
+    const at = cell.column + 1;
+    const rows = table.rows.map((row) =>
+      insertAt(row, at, row[cell.column] ?? ""),
+    );
+    const align = insertAt(table.align, at, table.align[cell.column] ?? "none");
+    const plan = edit(table, format, rows, align);
+    return withCaretAt(plan, cell.row === 0 ? 0 : cell.row + 1, at);
+  });
 }
 
 export function deleteRow(

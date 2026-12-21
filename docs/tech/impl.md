@@ -62,7 +62,7 @@ Local by decision, everything else forwards: **Inline Math** (joins `toggleInlin
 
 **Mode switches** are read once per refresh: `readToggleSnapshot()` takes the view state, sidebars and pin state from the public API, and editor flags from `vault.getConfig` (app.json, outside the public API), falling back to Obsidian's own defaults when a read is missing or throws. `latchedCommands()` maps the snapshot to command ids, so pinned buttons light up as well as built-in ones. A `css-change` event refreshes the bars, since a theme change carries no workspace layout event.
 
-Not forwarded on purpose (checked against 1.14): `editor:table-*` needs Live Preview's table cell and returns false in Source mode; `editor:indent-list` is `exec("indentMore")`; `editor:copy/cut/paste` are `getSelection()`/`readText()` — no multi-cursor, no HTML; `editor:undo/redo` are `mobileOnly` and never register on desktop.
+Not forwarded on purpose (checked against 1.14): `editor:table-*` needs Live Preview's table cell and returns false in Source mode, so even **Duplicate Rows** and **Duplicate Columns** are ours; `editor:indent-list` is `exec("indentMore")`; `editor:copy/cut/paste` are `getSelection()`/`readText()` — no multi-cursor, no HTML; `editor:undo/redo` are `mobileOnly` and never register on desktop.
 
 ### 3.3 One transaction per click
 

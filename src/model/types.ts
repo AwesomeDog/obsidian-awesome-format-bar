@@ -47,7 +47,6 @@ export type CommandPopup =
   | "number-headings"
   | "image-size"
   | "image-size-all"
-  | "table-delete"
   | "table-format"
   | "table-sort"
   | "table-copy-as"

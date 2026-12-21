@@ -148,7 +148,7 @@
     <div class="wrap">
         <p class="eyebrow">Obsidian Plugin</p>
         <h1>The toolbar Obsidian<br>was missing.</h1>
-        <p class="tag">208 commands across seven tabs. A table tab that actually edits tables. And 2,140 characters Markdown has no syntax for.</p>
+        <p class="tag">209 commands across seven tabs. A table tab that actually edits tables. And 2,140 characters Markdown has no syntax for.</p>
         <div class="cta"><a href="#install" class="pill big">Install</a><a href="#explore" class="pill big line">Explore the tabs</a></div>
     </div>
 
@@ -158,7 +158,7 @@
 <section id="explore">
     <div class="wide center">
         <p class="kick">Explore</p>
-        <h2>Seven tabs. 28 groups.<br>Nothing to configure.</h2>
+        <h2>Seven tabs. 30 groups.<br>Nothing to configure.</h2>
         <p class="lead">Pick a tab and see exactly what's on it. Word terminology, initial capitals, no <em>Toggle</em> prefix — because you already know these names.</p>
         <div class="seg" id="seg"></div>
     </div>
@@ -171,7 +171,7 @@
     <div class="wide">
         <p class="kick">Tab 4 · Table</p>
         <h2>Markdown tables, edited<br>the way Word does it.</h2>
-        <p class="lead">Button placement follows the parts of Word's Table Layout tab that apply to Markdown tables. Column-level names — <em>Align Column…</em>, <em>Sort Rows…</em> — keep them distinct from the paragraph-level Align and Sort Lines on Home.</p>
+        <p class="lead">Button placement follows the parts of Word's Table Layout tab that apply to Markdown tables, with Rows &amp; Columns split into Table, Rows and Columns. Column-level names — <em>Align Column…</em>, <em>Sort Rows…</em> — keep them distinct from the paragraph-level Align and Sort Lines on Home.</p>
 
         <div class="chips" id="tableChips"></div>
 
@@ -207,7 +207,7 @@
 
         <div class="three">
             <div><h4>Paste as Table</h4><p>Tab- or comma-separated clipboard text becomes an aligned Markdown table at the cursor, and Copy as ▾ takes one back out — as TSV, CSV, JSON or Markdown. Both are explicit commands — regular Paste and Copy are untouched, and Paste as Table stays enabled even outside a table.</p></div>
-            <div><h4>Context aware</h4><p>The whole tab is disabled when the cursor isn't inside a table, so you never wonder which button applies to what. Put the caret in a table and the ribbon switches here on its own.</p></div>
+            <div><h4>Context aware</h4><p>Every table-editing button is disabled when the cursor isn't inside a table, so you never wonder which button applies to what. Put the caret in a table and the ribbon switches here on its own; the Table ▾ insert button stays live anywhere.</p></div>
             <div><h4>Editing behavior</h4><p>Enter moves to the row below, Tab and Shift+Tab walk the cells and add a column past the right edge, and cells pad with spaces — all on by default, all under Settings → Table.</p></div>
         </div>
     </div>
@@ -246,7 +246,7 @@
     <div class="wide">
         <p class="kick">Settings</p>
         <h2>Three sections.<br>That's the whole thing.</h2>
-        <p class="lead" style="max-width:760px">Prefer the keyboard? Turn all four toolbar toggles off and the interface disappears completely — no ribbon, no floating bar, no bottom bar, no right-click entry. All 190 palette-registered commands keep working and can be bound to your own shortcuts under Settings → Hotkeys, so the plugin works just as well as a keyboard-only layer.</p>
+        <p class="lead" style="max-width:760px">Prefer the keyboard? Turn all four toolbar toggles off and the interface disappears completely — no ribbon, no floating bar, no bottom bar, no right-click entry. All 192 palette-registered commands keep working and can be bound to your own shortcuts under Settings → Hotkeys, so the plugin works just as well as a keyboard-only layer.</p>
         <div class="three" style="margin-top:34px">
             <div><h4>Toolbar</h4><p>Independent toggles for Top, Following, Fixed and Editor menu — the last one puts every command into the note's right-click menu, under one submenu per tab. Defaults to Top and Editor menu; turn them all off and nothing appears on screen at all — the commands stay reachable from the palette and your hotkeys. An optional <em>Collapse the ribbon automatically</em> switch folds the ribbon after a command or a click elsewhere.</p></div>
             <div><h4>Pinned</h4><p>Add a command, choose a Lucide icon, drag to reorder, delete. Pinning is one-time, low-frequency setup — so the manager opens from the Pinned tab's edit button, with a fallback entry here in Settings.</p></div>
@@ -259,11 +259,11 @@
     <div class="wrap">
         <h2 style="font-size:32px">Tech Specs</h2>
         <div class="speclist">
-            <div class="srow2"><div class="k">Commands</div><div class="v">208 built-in across 6 tabs and 28 groups, plus the Pinned tab. <em>128 sit on the ribbon; the other 80 live inside drop-down buttons (12 callouts, 32 charts, 6 image sizes, 6 all-image sizes, 4 number headings, 3 delete, 2 format, 2 sort, 4 copy as, 6 clean-up, 3 select). 190 are registered in the command palette, so you can assign your own shortcut to every one of them; the remaining 18 are toolbar-only drop-down containers and popovers.</em> <em>Hide the toolbar entirely and those 190 still run from the palette or a hotkey, which makes the plugin usable as a pure keyboard layer.</em></div></div>
+            <div class="srow2"><div class="k">Commands</div><div class="v">209 built-in across 6 tabs and 30 groups, plus the Pinned tab. <em>132 sit on the ribbon; the other 77 live inside drop-down buttons (12 callouts, 32 charts, 6 image sizes, 6 all-image sizes, 4 number headings, 2 format, 2 sort, 4 copy as, 6 clean-up, 3 select). 192 are registered in the command palette, so you can assign your own shortcut to every one of them; the remaining 17 are toolbar-only drop-down containers and popovers.</em> <em>Hide the toolbar entirely and those 192 still run from the palette or a hotkey, which makes the plugin usable as a pure keyboard layer.</em></div></div>
             <div class="srow2"><div class="k">Home</div><div class="v"><div class="cmdlist"><span>Paste</span><span>Cut</span><span>Copy</span><span>Format Painter</span><span>Paste as Plain Text</span><span>Paste URI as Link</span><span>Font Family</span><span>Font Size</span><span>Change Case</span><span>Clear Formatting</span><span>Inline Math</span><span>Bold</span><span>Italic</span><span>Underline</span><span>Strikethrough</span><span>Subscript</span><span>Superscript</span><span>Inline Code</span><span>Highlight</span><span>Highlight Color</span><span>Font Color</span><span>Bullet List</span><span>Numbered List</span><span>Number Headings ▾</span><span>Decrease Indent</span><span>Increase Indent</span><span>Renumber List</span><span>Sort Lines</span><span>Align Left</span><span>Align Center</span><span>Align Right</span><span>Align Justify</span><span>Quote</span><span>Task List</span><span>Horizontal Rule</span><span>Move List Item Up</span><span>Move List Item Down</span><span>Move Section Up</span><span>Move Section Down</span><span>Swap Line Up</span><span>Swap Line Down</span><span>Heading 1–6</span><span>Remove Heading</span><span>Undo</span><span>Redo</span><span>Find and Replace</span><span>Select ▾</span></div></div></div>
             <div class="srow2"><div class="k">Insert</div><div class="v"><div class="cmdlist"><span>Table</span><span>Convert Text to Table</span><span>Paste as Table</span><span>Attach File</span><span>Image Size</span><span>All Images</span><span>Alt Text</span><span>Caption</span><span>Reset Picture</span><span>Convert Syntax</span><span>Internal Link</span><span>External Link</span><span>Embed</span><span>Tag</span><span>Block Reference</span><span>Comment</span><span>Note Callout</span><span>Abstract Callout</span><span>Info Callout</span><span>Tip Callout</span><span>Success Callout</span><span>Question Callout</span><span>Warning Callout</span><span>Failure Callout</span><span>Danger Callout</span><span>Bug Callout</span><span>Example Callout</span><span>Quote Callout</span><span>Fold Callout</span><span>Code Block</span><span>Date and Time</span><span>Drop Cap</span><span>Math Block</span><span>Emoji &amp; Symbols</span><span>Table of Contents</span><span>Footnote</span></div></div></div>
             <div class="srow2"><div class="k">View · Utilities</div><div class="v"><div class="cmdlist"><span>Live Preview/Source</span><span>Focus Mode</span><span>Zen Mode</span><span>Typewriter Mode</span><span>Show Whitespace</span><span>Show Line Numbers</span><span>Readable Line Length</span><span>Navigation Pane</span><span>Zoom In</span><span>Zoom Out</span><span>100%</span><span>Split Right</span><span>Split Down</span><span>Collapse</span><span>Expand</span><span>Collapse All</span><span>Expand All</span><span>Merge Lines</span><span>Split Lines</span><span>Reverse Lines</span><span>Duplicate</span><span>Sort List</span><span>Sort Headings</span><span>Smart Punctuation</span><span>CJK Spacing</span><span>Remove Trailing Spaces</span><span>Collapse Blank Lines</span><span>Convert Bare URLs</span><span>Normalize Emphasis &amp; Strong</span><span>Normalize Bullet Style</span></div></div></div>
-            <div class="srow2"><div class="k">Table</div><div class="v"><div class="cmdlist"><span>Delete Rows</span><span>Delete Columns</span><span>Insert Rows Above</span><span>Insert Rows Below</span><span>Insert Columns to the Left</span><span>Insert Columns to the Right</span><span>Move Row Up</span><span>Move Row Down</span><span>Move Column Left</span><span>Move Column Right</span><span>Format Table</span><span>Format All Tables</span><span>Align Column Left</span><span>Align Column Center</span><span>Align Column Right</span><span>Sort Rows A to Z</span><span>Sort Rows Z to A</span><span>Remove Duplicate Rows</span><span>Transpose Table</span><span>Convert Table to Text</span><span>Copy as ▾</span></div></div></div>
+            <div class="srow2"><div class="k">Table</div><div class="v"><div class="cmdlist"><span>Delete Table</span><span>Delete Rows</span><span>Delete Columns</span><span>Insert Rows Above</span><span>Insert Rows Below</span><span>Insert Columns to the Left</span><span>Insert Columns to the Right</span><span>Move Row Up</span><span>Move Row Down</span><span>Move Column Left</span><span>Move Column Right</span><span>Duplicate Rows</span><span>Duplicate Columns</span><span>Format Table</span><span>Format All Tables</span><span>Align Column Left</span><span>Align Column Center</span><span>Align Column Right</span><span>Sort Rows A to Z</span><span>Sort Rows Z to A</span><span>Remove Duplicate Rows</span><span>Transpose Table</span><span>Convert Table to Text</span><span>Copy as ▾</span></div></div></div>
             <div class="srow2"><div class="k">Vault</div><div class="v"><div class="cmdlist"><span>Backlinks</span><span>Outgoing Links</span><span>Graph View</span><span>Local Graph</span><span>Random Note</span></div></div></div>
             <div class="srow2"><div class="k">Layouts</div><div class="v">Ribbon (Top, window-wide on desktop) · Compact (Following, Fixed) · Editor menu (right-click, per platform)</div></div>
             <div class="srow2"><div class="k">Output</div><div class="v">Standard Markdown → Obsidian Markdown → inline HTML <em>(Underline, Superscript, Subscript, alignment, Font Color, Highlight Color, Font Family, Font Size, Drop Cap)</em></div></div>
@@ -296,8 +296,8 @@
     const draw=()=>lucide.createIcons({attrs:{'stroke-width':1.8}});
 
     /* ---- Table tab chips ---- */
-    const CHIPS=[['trash-2','Delete ▾'],['plus','Insert Rows Above'],['plus','Insert Rows Below'],['plus','Insert Columns to the Left'],['plus','Insert Columns to the Right'],
-        ['arrow-up','Move Row Up'],['arrow-down','Move Row Down'],['arrow-left','Move Column Left'],['arrow-right','Move Column Right'],
+    const CHIPS=[['table','Delete Table'],['plus','Insert Rows Above'],['plus','Insert Rows Below'],['plus','Insert Columns to the Left'],['plus','Insert Columns to the Right'],
+        ['arrow-up','Move Row Up'],['arrow-down','Move Row Down'],['arrow-left','Move Column Left'],['arrow-right','Move Column Right'],['copy','Duplicate Rows'],['copy','Duplicate Columns'],
         ['align-left','Align Column Left'],['align-center','Align Column Center'],['align-right','Align Column Right'],
         ['arrow-down-narrow-wide','Sort Rows ▾'],['copy-minus','Remove Duplicate Rows'],['sparkles','Format Tables ▾'],['repeat','Transpose Table'],['wrap-text','Convert Table to Text'],['clipboard-copy','Copy as ▾']];
     document.getElementById('tableChips').innerHTML=CHIPS.map(([i,l])=>`<span>${I(i)}${l}</span>`).join('');
@@ -327,8 +327,10 @@
             ["Zoom",[["zoom-in","Zoom In"],["zoom-out","Zoom Out"],["rotate-ccw","100%"]]],
             ["Window",[["columns-2","Split Right"],["rows-2","Split Down"]]],
             ["Outlining",[["fold-vertical","Collapse"],["unfold-vertical","Expand"],["minimize-2","Collapse All"],["maximize-2","Expand All"]]]]},
-        Table:{d:'<b>Table</b> — disabled unless the cursor is inside a table. Paste as Table, the one that is not, sits on Insert · Tables with the other two ways to get a table.',dim:1,g:[
-                ["Rows & Columns",[["trash-2","Delete ▾"],["plus","Insert Rows Above"],["plus","Insert Rows Below"],["plus","Insert Columns to the Left"],["plus","Insert Columns to the Right"],["arrow-up","Move Row Up"],["arrow-down","Move Row Down"],["arrow-left","Move Column Left"],["arrow-right","Move Column Right"]]],
+        Table:{d:'<b>Table</b> — Table, Rows, Columns, Format, Alignment and Data. The large Table ▾ insert button sits beside a small Delete Table; every other button is disabled unless the cursor is inside a table.',dim:1,g:[
+                ["Table",[["table","Table ▾"],["table","Delete Table"]]],
+                ["Rows",[["plus","Insert Rows Above"],["plus","Insert Rows Below"],["trash-2","Delete Rows"],["arrow-up","Move Row Up"],["arrow-down","Move Row Down"],["copy","Duplicate Rows"]]],
+                ["Columns",[["plus","Insert Columns to the Left"],["plus","Insert Columns to the Right"],["trash-2","Delete Columns"],["arrow-left","Move Column Left"],["arrow-right","Move Column Right"],["copy","Duplicate Columns"]]],
                 ["Format",[["sparkles","Format Tables ▾"]]],
                 ["Alignment",[["align-left","Align Column Left"],["align-center","Align Column Center"],["align-right","Align Column Right"]]],
                 ["Data",[["arrow-down-narrow-wide","Sort Rows ▾"],["copy-minus","Remove Duplicate Rows"],["repeat","Transpose Table"],["wrap-text","Convert Table to Text"],["clipboard-copy","Copy as ▾"]]]]},
@@ -343,7 +345,7 @@
         b.onclick=()=>{[...seg.children].forEach(c=>c.className='');b.className='on';render(k)};seg.appendChild(b)});
     function render(k){const t=TABS[k];desc.innerHTML=t.d;
         if(!t.g.length){body.innerHTML=`<div class="grp" style="border:0"><div class="btns"><div class="b">${I('pin')}</div></div></div><div style="padding:14px 6px;font-size:13px;color:var(--sub)">Nothing pinned yet. Use the Pinned edit button to add commands and groups.</div>`;}
-        else body.innerHTML=t.g.map(([nm,btns])=>`<div class="grp ${t.dim&&nm!=='Clipboard'?'dis':''}"><div class="btns">${btns.map(b=>B(b[0],b[1])).join('')}</div><div class="nm">${nm}</div></div>`).join('');
+        else body.innerHTML=t.g.map(([nm,btns])=>`<div class="grp ${t.dim&&nm!=='Clipboard'&&nm!=='Table'?'dis':''}"><div class="btns">${btns.map(b=>B(b[0],b[1])).join('')}</div><div class="nm">${nm}</div></div>`).join('');
         draw();}
     render('Home');
 

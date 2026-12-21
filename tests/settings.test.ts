@@ -343,7 +343,7 @@ describe("command table contract", () => {
 
   it("places every table command in the tab Word's Layout tab matches", () => {
     expect(BUILT_IN_COMMAND_TABS[3]?.groups.map((group) => group.name)).toEqual(
-      ["Rows & Columns", "Format", "Alignment", "Data"],
+      ["Table", "Rows", "Columns", "Format", "Alignment", "Data"],
     );
     expect(BUILT_IN_COMMAND_TABS[1]?.groups[0]?.commands).toContain(
       "paste-as-table",

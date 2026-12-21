@@ -78,7 +78,7 @@ Picking a suggestion writes only the first token of the info string, so `title=d
 
 ## 5. Commands
 
-**208 built-in commands** across 6 tabs and 28 groups, plus the Pinned tab. Drop-down items stay under their parent buttons, while the other commands are registered in the command palette, so users can assign their own shortcuts. That leaves **190** palette entries: the 18 left out are the 17 drop-down parents and the emoji panel, which only open a menu instead of acting.
+**209 built-in commands** across 6 tabs and 30 groups, plus the Pinned tab. Drop-down items stay under their parent buttons, while the other commands are registered in the command palette, so users can assign their own shortcuts. That leaves **192** palette entries: the 17 left out are the 16 drop-down parents and the emoji panel, which only open a menu instead of acting.
 
 ### Tab 1 · Home
 
@@ -140,9 +140,11 @@ Group order follows Word's own View tab.
 
 ### Tab 4 · Table
 
-Button placement follows the parts of Word's **Table Layout** tab that apply to Markdown tables: Rows & Columns, Alignment and Data are Word's own groups in Word's own order. **Format** has no counterpart there — Word sizes cells, Markdown pads them to line the pipes up — so it keeps the slot Word gives Cell Size, and its name is this plugin's own.
+Button placement follows the parts of Word's **Table Layout** tab that apply to Markdown tables, with Rows & Columns split into **Table**, **Rows** and **Columns** so each button sits with the object it acts on. **Alignment** and **Data** are Word's own groups in Word's own order. **Format** has no counterpart there — Word sizes cells, Markdown pads them to line the pipes up — so it keeps the slot Word gives Cell Size, and its name is this plugin's own. The first group carries the large **Table** button from Insert · Tables next to a small **Delete Table**; Rows and Columns each stack three small buttons per column, insert and delete first, then the two moves and Duplicate.
 
-- **Rows & Columns** — Delete ▼ (Delete Rows, Delete Columns, Delete Table), Insert Rows Above, Insert Rows Below, Insert Columns to the Left, Insert Columns to the Right, Move Row Up, Move Row Down, Move Column Left, Move Column Right
+- **Table** — Table, Delete Table
+- **Rows** — Insert Rows Above, Insert Rows Below, Delete Rows, Move Row Up, Move Row Down, Duplicate Rows
+- **Columns** — Insert Columns to the Left, Insert Columns to the Right, Delete Columns, Move Column Left, Move Column Right, Duplicate Columns
 - **Format** — Format Tables ▼ (Format Table, Format All Tables)
 - **Alignment** — Align Column Left, Align Column Center, Align Column Right
 - **Data** — Sort Rows ▼ (Sort Rows A to Z, Sort Rows Z to A), Remove Duplicate Rows, Transpose Table, Convert Table to Text, Copy as ▼ (TSV, CSV, JSON, Markdown): puts the table the caret is in on the clipboard in the chosen format, leaving the note alone.
@@ -151,9 +153,11 @@ Button placement follows the parts of Word's **Table Layout** tab that apply to 
 
 **Convert Table to Text** writes the table out as one tab-separated line per row, header included; **Convert Text to Table** (Insert · Tables) is its exact inverse, and **Paste as Table** is the same conversion fed from the clipboard instead of the selection. Tab is the delimiter because it is what a spreadsheet puts on the clipboard: the three commands round-trip without a setting. **Copy as ▼** is the same write in four formats: **TSV** (tab-separated, what a spreadsheet itself puts on the clipboard), **CSV** (comma-separated), **JSON** — one object per body row, keyed by the header, every value left a string, since a `007` or `1.50` turned into a number is data loss — and **Markdown** (the table re-rendered, ready to paste into another note). A blank or repeated header cell cannot be a key, so those become `column-3` and `name-2`, the way Excel's Power Query names them. Each format quotes a cell that holds the delimiter, a quote or a line break, and pads a short row out to the widest one. All four go to the clipboard rather than into the note, because a table dumped into a note as text is just noise. **Remove Duplicate Rows** is Excel's Remove Duplicates: of a set of identical rows the first stays and the rest go, and a row counts as identical only when every cell matches — one cell apart and both survive. The header is never compared and never dropped, and a table with nothing to remove is left alone rather than rewritten.
 
-**Delete ▼** is Word's three ways out: **Delete Rows** and **Delete Columns** drop the row or column the caret is in, and **Delete Table** drops the whole block, taking the newline above it when the table ends the file. Deleting the last row deletes the table too, since a header alone is not a table; deleting the last column empties the cells instead, because the header is worth keeping.
+**Delete Rows**, **Delete Columns** and **Delete Table** are Word's three ways out, now three buttons of their own: **Delete Rows** and **Delete Columns** drop the row or column the caret is in, and **Delete Table** drops the whole block, taking the newline above it when the table ends the file. Deleting the last row deletes the table too, since a header alone is not a table; deleting the last column empties the cells instead, because the header is worth keeping.
 
-Column-level names (*Align Column…*, *Sort Rows…*) distinguish these from the paragraph-level Align and Sort Lines on Home. Every command here greys out when the caret is not inside a table.
+**Duplicate Rows** copies the caret's row into the row below; **Duplicate Columns** copies the caret's column into the column to its right, carrying that column's alignment along. Both park the caret in the same row or column on the copy, so a second click duplicates the copy. They are built here rather than forwarded: Obsidian's own `editor:table-row-copy` and `editor:table-col-copy` need Live Preview's table cell and answer false in Source mode.
+
+Column-level names (*Align Column…*, *Sort Rows…*) distinguish these from the paragraph-level Align and Sort Lines on Home. Every command here greys out when the caret is not inside a table, apart from **Table**, which opens the size picker and stays live anywhere.
 
 ### Tab 5 · Vault
 
@@ -168,7 +172,7 @@ Column-level names (*Align Column…*, *Sort Rows…*) distinguish these from th
 
 ### Tab 7 · Pinned
 
-Pin **any command from the command palette** — core commands, other plugins' commands, or this plugin's own 190 — to the toolbar with an icon of your choice. The built-in set is the intersection of what most people use often; the one or two commands a given user can't live without usually fall outside it.
+Pin **any command from the command palette** — core commands, other plugins' commands, or this plugin's own 192 — to the toolbar with an icon of your choice. The built-in set is the intersection of what most people use often; the one or two commands a given user can't live without usually fall outside it.
 
 | Item | Convention |
 |---|---|
@@ -262,7 +266,7 @@ The Table options govern editing behavior and text output, not toolbar layout, s
 - User-created commands — Pinned surfaces existing commands, it doesn't create new ones.
 - Emoji shortcodes: no `:smile:` expansion, no autocomplete while typing; the panel inserts raw characters.
 - Custom emoji sets, user-editable character lists.
-- Reordering, hiding or showing the 208 built-in commands.
+- Reordering, hiding or showing the 209 built-in commands.
 - Toolbar appearance customization: background or icon color pickers, theme variants.
 
 ---
@@ -274,7 +278,7 @@ The Table options govern editing behavior and text output, not toolbar layout, s
 | **Position** | Where a toolbar renders: **Top**, **Following**, **Fixed**. Three independent toggles. |
 | **Layout** | How a position renders: **Ribbon** (Top) or **Compact** (Following / Fixed). |
 | **Tab · Group · Button** | Ribbon structure. A **drop-down** button holds several commands; a Compact **overflow menu** (`⋯`) holds the buttons that don't fit. |
-| **Command** | An action the toolbar runs. **208 built-in commands** plus any **pinned command**. |
+| **Command** | An action the toolbar runs. **209 built-in commands** plus any **pinned command**. |
 | **Section** | A heading, the text under it and every section nested in it, up to the next heading of the same or a higher level. Word's *section* is a section break, which Markdown has no equivalent of. |
 | **Source · Group · Entry** | Emoji & Symbols panel structure: three sources (Emoji, Kaomoji, Symbols) → groups → entries. Picking an entry inserts a character. |
 | **Word terminology** | Display names follow Microsoft Word (*Bold*, *Clear Formatting*), initial capitals, no `Toggle` prefix. |
