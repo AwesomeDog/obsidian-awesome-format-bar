@@ -123,7 +123,7 @@
       }
     }
     & .tab-panel {
-      background: var(--background-primary);
+      background: var(--titlebar-background, var(--background-secondary));
       display: flex;
       padding: var(--size-2-2) var(--size-4-2) var(--size-2-1);
       position: relative;
@@ -680,7 +680,7 @@
       display: inline-flex;
     }
     & .tab.is-active {
-      background: var(--background-primary);
+      background: var(--titlebar-background, var(--background-secondary));
       color: var(--text-normal);
     }
     & .tab.is-active::after {
@@ -907,11 +907,13 @@ body.awesome-format-bar-has-topbar:has(.awesome-format-bar-topbar)
   .titlebar-button-container {
   z-index: 1000;
 }
+/* Obsidian sizes this container to --header-height - 1 (39px); the tab row is 32px. */
 body.is-hidden-frameless.awesome-format-bar-has-topbar:has(
     .awesome-format-bar-topbar
   )
   .titlebar-button-container.mod-right {
   background-color: var(--titlebar-background, var(--background-secondary));
+  block-size: 32px;
 }
 /* Obsidian pins its sidebar toggle with absolute top:0; without a containing
    block here it lands on the window frame and covers Undo. */
