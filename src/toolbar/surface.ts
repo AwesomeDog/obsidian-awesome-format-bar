@@ -54,6 +54,8 @@ export class ToolbarSurface {
   private readonly windowRibbon: boolean;
   private readonly observer: ResizeObserver | null = null;
   private readonly boardObserver: MutationObserver | null = null;
+  private readonly followingEvents = new AbortController();
+  private selecting = false;
   private readonly tabState: TabState | null;
   private ownTab: TabId = "home";
   private wasInTable = false;
@@ -126,7 +128,26 @@ export class ToolbarSurface {
     });
     if (ribbon) this.renderRibbon();
     else this.renderCompact();
-    if (position === "following") this.el.hide();
+    if (position === "following") {
+      this.el.hide();
+      const doc = this.el.ownerDocument;
+      const { signal } = this.followingEvents;
+      // A selection ends on pointerup; showing mid-drag would chase the mouse.
+      const onPointer = (event: PointerEvent | FocusEvent): void => {
+        this.selecting = event.type === "pointerdown";
+        if (event.type === "pointerup") this.positionFollowing();
+      };
+      doc.addEventListener("pointerdown", onPointer, {
+        capture: true,
+        signal,
+      });
+      doc.addEventListener("pointerup", onPointer, { capture: true, signal });
+      doc.addEventListener("pointercancel", onPointer, {
+        capture: true,
+        signal,
+      });
+      doc.defaultView?.addEventListener("blur", onPointer, { signal });
+    }
 
     // Canvas pans and zooms by restyling its board, frame by frame, with no event.
     const board = host.containerEl.querySelector(".canvas");
@@ -164,6 +185,7 @@ export class ToolbarSurface {
     this.observer?.disconnect();
     this.boardObserver?.disconnect();
     this.ribbonObserver?.disconnect();
+    this.followingEvents.abort();
     const win = this.el.ownerDocument.defaultView ?? window;
     win.clearInterval(this.styleTimer);
     win.clearTimeout(this.collapseTimer);
@@ -805,6 +827,10 @@ export class ToolbarSurface {
 
   private positionFollowing(): void {
     const doc = this.el.ownerDocument;
+    if (this.selecting) {
+      this.el.hide();
+      return;
+    }
     // A Canvas card edits in an iframe, so the selection is the frame's own.
     const focused = doc.activeElement;
     const frame = focused?.instanceOf(HTMLIFrameElement) ? focused : null;
