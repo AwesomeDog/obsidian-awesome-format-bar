@@ -913,9 +913,15 @@ body.is-hidden-frameless.awesome-format-bar-has-topbar:has(
   .titlebar-button-container.mod-right {
   background-color: var(--titlebar-background, var(--background-secondary));
 }
-body.is-hidden-frameless.awesome-format-bar-has-topbar
+/* Obsidian pins its sidebar toggle with absolute top:0; without a containing
+   block here it lands on the window frame and covers Undo. */
+body.is-hidden-frameless.awesome-format-bar-has-topbar:has(
+    .awesome-format-bar-topbar
+  )
   .workspace-ribbon:is(.mod-primary, .mod-left) {
+  margin-block-start: 0;
   padding-block-start: calc(var(--header-height) + var(--size-4-2));
+  position: relative;
 }
 
 /* ----------------------------- Collapsed Ribbon --------------------------- */
