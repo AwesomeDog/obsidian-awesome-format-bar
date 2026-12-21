@@ -459,15 +459,20 @@ export class ToolbarSurface {
         BUILT_IN_COMMAND_TABS.find(
           (candidate) => candidate.id === this.activeTab,
         ) ?? BUILT_IN_COMMAND_TABS[0];
-      for (const group of tab.groups as readonly RibbonGroup[])
+      for (const group of tab.groups as readonly RibbonGroup[]) {
+        // The window QAT already carries Undo/Redo.
+        const commands = this.windowRibbon
+          ? group.commands.filter((id) => id !== "undo" && id !== "redo")
+          : group.commands;
         this.renderGroup(
           panel,
           group.name,
-          group.commands.map(commandById),
+          commands.map(commandById),
           group.color,
           group.priority,
           group.iconOnly,
         );
+      }
     }
     this.refresh();
     if (this.windowRibbon) this.initRibbonLayout(panel);

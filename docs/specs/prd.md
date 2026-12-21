@@ -88,6 +88,8 @@ Picking a suggestion writes only the first token of the info string, so `title=d
 - **Styles** — Heading 1–6, Remove Heading
 - **Editing** — Undo, Redo, Find and Replace, Select ▼ (Select All, Select Text with Similar Formatting, Select Section)
 
+The window ribbon's tab row already carries Undo / Redo in its quick-access strip, so that ribbon's Editing group renders only Find and Replace and Select ▼. Other ribbon positions keep all four.
+
 **Paste URI as Link** reads one URI with a scheme from the clipboard and wraps each selected range as a Markdown link using an angle-bracket destination. It requires a selection and leaves regular Paste unchanged. Word keeps its paste variants in this group too, which is why it sits with Paste as Plain Text rather than with the links on Insert.
 
 **Format Painter** copies the character formatting of a selection and assigns it to the next one: what the source lacks is stripped from the target, so painting from plain text clears formatting. One click paints once and puts the brush down; double-clicking the button keeps it on until Esc. It carries bold, italic, strikethrough, highlight, highlight color, underline, subscript, superscript, font color, font size and font family — and nothing else: inline code, inline math, links and block-level marks are left alone in both directions. The interaction needs a mouse, so the button is greyed out on mobile.
