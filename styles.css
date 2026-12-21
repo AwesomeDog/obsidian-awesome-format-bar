@@ -903,23 +903,18 @@ body.is-hidden-frameless.mod-macos:not(.is-fullscreen)
   .tab-row {
   padding-inline-start: max(var(--frame-left-space, 0px), 80px);
 }
-body.awesome-format-bar-has-topbar:has(.awesome-format-bar-topbar)
-  .titlebar-button-container {
+body[data-awesome-format-bar-has-topbar] .titlebar-button-container {
   z-index: 1000;
 }
 /* Obsidian sizes this container to --header-height - 1 (39px); the tab row is 32px. */
-body.is-hidden-frameless.awesome-format-bar-has-topbar:has(
-    .awesome-format-bar-topbar
-  )
+body.is-hidden-frameless[data-awesome-format-bar-has-topbar]
   .titlebar-button-container.mod-right {
   background-color: var(--titlebar-background, var(--background-secondary));
   block-size: 32px;
 }
 /* Obsidian pins its sidebar toggle with absolute top:0; without a containing
    block here it lands on the window frame and covers Undo. */
-body.is-hidden-frameless.awesome-format-bar-has-topbar:has(
-    .awesome-format-bar-topbar
-  )
+body.is-hidden-frameless[data-awesome-format-bar-has-topbar]
   .workspace-ribbon:is(.mod-primary, .mod-left) {
   margin-block-start: 0;
   padding-block-start: calc(var(--header-height) + var(--size-4-2));
@@ -1250,7 +1245,7 @@ body.awesome-format-bar-ribbon-collapsed {
   flex-shrink: 0;
 }
 
-:fullscreen > .view-header:not(:has(.view-header-title:focus)) {
+:fullscreen > .view-header:not(:focus-within) {
   border-block-width: 0;
   height: 0;
   margin-block: 0;

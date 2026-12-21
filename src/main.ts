@@ -251,7 +251,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     this.toolbars.clear();
     for (const { toolbar } of this.windowRibbons.values()) toolbar.destroy();
     for (const doc of this.windowRibbons.keys())
-      doc.body.removeClass("awesome-format-bar-has-topbar");
+      doc.body.removeAttribute("data-awesome-format-bar-has-topbar");
     this.windowRibbons.clear();
   }
 
@@ -346,14 +346,14 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     for (const [doc, bar] of this.windowRibbons) {
       if (mounts.get(doc) && bar.el.isConnected) continue;
       bar.toolbar.destroy();
-      doc.body.removeClass("awesome-format-bar-has-topbar");
+      doc.body.removeAttribute("data-awesome-format-bar-has-topbar");
       this.windowRibbons.delete(doc);
     }
     for (const [doc, mount] of mounts) {
       if (!mount || this.windowRibbons.has(doc)) continue;
       const el = mount.parent.createDiv({ cls: "awesome-format-bar-topbar" });
       mount.parent.insertBefore(el, mount.before);
-      doc.body.addClass("awesome-format-bar-has-topbar");
+      doc.body.setAttribute("data-awesome-format-bar-has-topbar", "");
       this.windowRibbons.set(doc, {
         el,
         toolbar: new ViewToolbar(this.createHost(null, el), el),
