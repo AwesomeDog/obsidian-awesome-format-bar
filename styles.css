@@ -619,6 +619,14 @@
 .awesome-format-bar-topbar .button-icon[data-color="pink"] {
   --formatbar-tint: var(--color-pink);
 }
+.awesome-format-bar-topbar
+  .format-button:is(
+    [data-command="table-delete-rows"],
+    [data-command="table-delete-columns"]
+  )
+  .button-icon {
+  --formatbar-tint: var(--color-red);
+}
 .theme-light
   .awesome-format-bar-topbar
   .button-icon:is([data-color="orange"], [data-color="cyan"]) {
