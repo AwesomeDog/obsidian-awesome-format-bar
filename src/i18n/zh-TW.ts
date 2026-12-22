@@ -268,9 +268,9 @@ export default {
   "Collapse the ribbon automatically": "自動摺疊功能區",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "執行命令或點擊其他位置後折疊功能區。按兩下索引標籤可手動折疊，點擊索引標籤列空白處可重新展開。",
-  "Show command labels": "顯示指令標籤",
-  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
-    "在功能區每個圖示旁顯示指令名稱。關閉後只顯示圖示，將滑鼠移到按鈕上可查看名稱與快捷鍵。",
+  "Single Line Ribbon": "單線功能區",
+  "Show ribbon commands as icons in one row, wrapped onto more rows when space is tight. Group names are hidden; hover a button to see its name and shortcut.":
+    "指令以圖示排成一行，寬度不足時自動換成多行。群組名稱隱藏，將滑鼠移到按鈕上可查看名稱與快捷鍵。",
   "Enable on Mobile": "在行動裝置上啟用",
   "Hides every bar on mobile without clearing its positions.":
     "在行動裝置上隱藏所有工具列，但不會清除各位置的開關狀態。",

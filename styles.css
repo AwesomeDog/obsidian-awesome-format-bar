@@ -943,15 +943,52 @@ body.awesome-format-bar-ribbon-collapsed {
   }
 }
 
-/* --------------------------- Hidden Command Labels ------------------------ */
-/* Word hides command labels per custom group; this switch covers all groups. */
-body.awesome-format-bar-no-labels
+/* --------------------------- Single Line Ribbon --------------------------- */
+/* Word's single line ribbon has no group names; wrapping replaces More. */
+body.awesome-format-bar-single-line-ribbon
   .awesome-format-bar-topbar
-  .awesome-format-bar--ribbon
-  .group[data-level]
-  .format-button
-  .button-label {
-  display: none;
+  .awesome-format-bar--ribbon {
+  & .tab-panel {
+    align-content: flex-start;
+    block-size: auto;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  & :is(.group, .group-buttons, .group-column) {
+    display: contents;
+  }
+  & .group::before {
+    align-self: center;
+    background: var(--background-modifier-border);
+    block-size: var(--formatbar-separator-size);
+    content: "";
+    flex: 0 0 1px;
+    margin-inline: var(--size-2-1);
+  }
+  & .group:first-child::before,
+  & .pinned-actions + .group::before {
+    display: none;
+  }
+  & .group-name,
+  & .group-more,
+  & .ribbon-more,
+  & .group[data-level] .format-button .button-label {
+    display: none;
+  }
+  & .group .format-button.is-large {
+    block-size: 24px;
+    flex-direction: row;
+    inline-size: 28px;
+    justify-content: center;
+    max-inline-size: 28px;
+    min-block-size: 24px;
+    min-inline-size: 28px;
+    padding: 0;
+  }
+  & .group .format-button.is-large .button-icon .svg-icon {
+    block-size: 16px;
+    inline-size: 16px;
+  }
 }
 
 /* -------------------------- Pinned manager ------------------------------- */

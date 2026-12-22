@@ -230,7 +230,7 @@ Configuración → **Plugins de la comunidad** → **Explorar** → busca **“A
 
 | Sección              | Contenido                                                                                          |
 | -------------------- | -------------------------------------------------------------------------------------------------- |
-| **Barra de herramientas** | Interruptores independientes para Superior / Flotante / Inferior / Menú del editor — un conjunto para Escritorio y otro para Móvil; Contraer la cinta automáticamente; Mostrar etiquetas de comandos                               |
+| **Barra de herramientas** | Interruptores independientes para Superior / Flotante / Inferior / Menú del editor — un conjunto para Escritorio y otro para Móvil; Contraer la cinta automáticamente; Cinta de una sola línea                               |
 | **Anclado**          | Tus comandos anclados —— agregar, cambiar icono, reordenar, eliminar                                |
 | **Tabla**            | Entrar pasa a la fila siguiente; Tab / Shift+Tab cambian entre celdas y Tab en el borde derecho añade una columna; rellenar celdas con espacios; ordenar al hacer clic en el encabezado en el modo de lectura（nunca modifica el archivo） |
 

@@ -270,9 +270,9 @@ export default {
   "Collapse the ribbon automatically": "Menüband automatisch einklappen",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "Klapp das Menüband nach einem Befehl oder einem Klick außerhalb ein. Ein Doppelklick auf eine Registerkarte klappt es ein, ein Klick auf den leeren Bereich der Registerleiste klappt es wieder aus.",
-  "Show command labels": "Befehlsbeschriftungen anzeigen",
-  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
-    "Zeigt den Befehlsnamen neben jedem Menüband-Symbol. Ausgeschaltet bleiben nur die Symbole; beim Darüberfahren erscheinen Name und Tastenkürzel.",
+  "Single Line Ribbon": "Einzeiliges Menüband",
+  "Show ribbon commands as icons in one row, wrapped onto more rows when space is tight. Group names are hidden; hover a button to see its name and shortcut.":
+    "Zeigt die Befehle als Symbole in einer Zeile, bei wenig Platz in mehreren Zeilen. Gruppennamen sind ausgeblendet; beim Darüberfahren erscheinen Name und Tastenkürzel.",
   "Enable on Mobile": "Auf Mobilgeräten aktivieren",
   "Hides every bar on mobile without clearing its positions.":
     "Blendet auf Mobilgeräten alle Leisten aus, ohne die Positionen zurückzusetzen.",

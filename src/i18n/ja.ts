@@ -269,9 +269,9 @@ export default {
   "Collapse the ribbon automatically": "リボンを自動的に折りたたむ",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "コマンドの実行後、または別の場所をクリックするとリボンを折りたたみます。タブをダブルクリックで折りたたみ、タブバーの空白をクリックで再展開します。",
-  "Show command labels": "コマンドラベルを表示",
-  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
-    "リボンの各アイコンの横にコマンド名を表示します。オフにするとアイコンのみになり、ホバーで名前とショートカットが表示されます。",
+  "Single Line Ribbon": "単線リボン",
+  "Show ribbon commands as icons in one row, wrapped onto more rows when space is tight. Group names are hidden; hover a button to see its name and shortcut.":
+    "コマンドをアイコンで 1 行に表示し、幅が足りないときは折り返して複数行にします。グループ名は表示されません。ホバーで名前とショートカットが表示されます。",
   "Enable on Mobile": "モバイルで有効にする",
   "Hides every bar on mobile without clearing its positions.":
     "モバイルではすべてのバーを非表示にします。各位置のオン/オフの設定は保持されます。",

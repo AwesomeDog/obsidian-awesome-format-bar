@@ -269,9 +269,9 @@ export default {
   "Collapse the ribbon automatically": "리본 자동 접기",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "명령을 실행하거나 다른 곳을 클릭하면 리본이 접힙니다. 탭을 더블 클릭하여 접고, 탭 행의 빈 곳을 클릭하여 다시 펼칩니다.",
-  "Show command labels": "명령 레이블 표시",
-  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
-    "리본의 각 아이콘 옆에 명령 이름을 표시합니다. 끄면 아이콘만 보이며, 마우스를 올리면 이름과 단축키가 나타납니다.",
+  "Single Line Ribbon": "한 줄 리본",
+  "Show ribbon commands as icons in one row, wrapped onto more rows when space is tight. Group names are hidden; hover a button to see its name and shortcut.":
+    "명령을 한 줄의 아이콘으로 표시하고 공간이 부족하면 여러 줄로 줄바꿈합니다. 그룹 이름은 숨겨지며, 마우스를 올리면 이름과 단축키가 나타납니다.",
   "Enable on Mobile": "모바일에서 사용",
   "Hides every bar on mobile without clearing its positions.":
     "모바일에서 모든 도구 모음을 숨기며, 각 위치 설정은 지워지지 않습니다.",

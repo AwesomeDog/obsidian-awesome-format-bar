@@ -270,9 +270,9 @@ export default {
   "Collapse the ribbon automatically": "Contraer la cinta automáticamente",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "Pliega la cinta tras un comando o un clic fuera. Haz doble clic en una pestaña para plegarla o haz clic en el espacio vacío de la barra de pestañas para desplegarla.",
-  "Show command labels": "Mostrar etiquetas de comandos",
-  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
-    "Muestra el nombre del comando junto a cada icono de la cinta. Desactívalo para ver solo iconos; al pasar el cursor aparecen el nombre y el atajo.",
+  "Single Line Ribbon": "Cinta de una sola línea",
+  "Show ribbon commands as icons in one row, wrapped onto more rows when space is tight. Group names are hidden; hover a button to see its name and shortcut.":
+    "Muestra los comandos como iconos en una línea y pasa a varias líneas cuando falta espacio. Los nombres de grupo se ocultan; al pasar el cursor aparecen el nombre y el atajo.",
   "Enable on Mobile": "Habilitar en móvil",
   "Hides every bar on mobile without clearing its positions.":
     "Oculta todas las barras en móvil sin borrar sus posiciones.",

@@ -270,9 +270,9 @@ export default {
   "Collapse the ribbon automatically": "Автоматически сворачивать ленту",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "Сворачивает ленту после команды или щелчка в другом месте. Двойной щелчок по вкладке сворачивает ленту, щелчок по пустой области строки вкладок разворачивает.",
-  "Show command labels": "Показывать названия команд",
-  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
-    "Показывает название команды рядом с каждым значком ленты. Если выключить, останутся только значки; при наведении видны название и горячие клавиши.",
+  "Single Line Ribbon": "Однострочная лента",
+  "Show ribbon commands as icons in one row, wrapped onto more rows when space is tight. Group names are hidden; hover a button to see its name and shortcut.":
+    "Показывает команды значками в одну строку, при нехватке места переносит на следующие строки. Названия групп скрыты; при наведении видны название и горячие клавиши.",
   "Enable on Mobile": "Включить на мобильных устройствах",
   "Hides every bar on mobile without clearing its positions.":
     "Скрывает все панели на мобильных устройствах, не сбрасывая их положение.",

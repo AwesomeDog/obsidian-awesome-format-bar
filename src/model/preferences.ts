@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS = {
   mobile: { top: true, following: false, fixed: false, editorMenu: true },
   enableOnMobile: true,
   autoCollapseRibbon: false,
-  showCommandLabels: true,
+  singleLineRibbon: false,
   tableKeyNavigation: true,
   padCellWidthWithSpaces: true,
   sortTableOnHeaderClick: true,
@@ -106,9 +106,9 @@ export function normalizeSettings(raw: unknown): Settings {
       source["autoCollapseRibbon"],
       "autoCollapseRibbon",
     ),
-    showCommandLabels: normalizeFlag(
-      source["showCommandLabels"],
-      "showCommandLabels",
+    singleLineRibbon: normalizeFlag(
+      source["singleLineRibbon"],
+      "singleLineRibbon",
     ),
     tableKeyNavigation: normalizeFlag(
       source["tableKeyNavigation"],

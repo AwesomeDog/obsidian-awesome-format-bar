@@ -230,7 +230,7 @@ Einstellungen → **Community-Plugins** → **Durchsuchen** → nach **„Awesom
 
 | Bereich         | Inhalt                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Symbolleiste** | Unabhängige Schalter für Oben / Mitlaufend / Unten / Editor-Menü — ein Satz für Desktop, einer für Mobilgeräte; Menüband automatisch einklappen; Befehlsbeschriftungen anzeigen                                                          |
+| **Symbolleiste** | Unabhängige Schalter für Oben / Mitlaufend / Unten / Editor-Menü — ein Satz für Desktop, einer für Mobilgeräte; Menüband automatisch einklappen; Einzeiliges Menüband                                                          |
 | **Angeheftet**  | Ihre angehefteten Befehle — hinzufügen, Symbol ändern, umordnen, löschen                                    |
 | **Tabelle**     | Eingabetaste wechselt zur nächsten Zeile; Tab / Shift+Tab wechseln zwischen Zellen, und Tab am rechten Rand fügt eine Spalte hinzu; Zellen mit Leerzeichen auffüllen; in der Leseansicht beim Klicken auf die Kopfzeile sortieren (ändert die Datei niemals) |
 

@@ -230,7 +230,7 @@ Paramètres → **Plugins communautaires** → **Parcourir** → recherchez **«
 
 | Section          | Contenu                                                                                                    |
 | ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Barre d'outils** | Interrupteurs indépendants pour Haut / Flottante / Bas / Menu de l'éditeur — un jeu pour Bureau, un pour Mobile; Réduire le ruban automatiquement; Afficher les libellés des commandes                                                    |
+| **Barre d'outils** | Interrupteurs indépendants pour Haut / Flottante / Bas / Menu de l'éditeur — un jeu pour Bureau, un pour Mobile; Réduire le ruban automatiquement; Ruban sur une seule ligne                                                    |
 | **Épinglé**      | Vos commandes épinglées —— ajouter, changer l'icône, réorganiser, supprimer                                |
 | **Tableau**      | Entrée passe à la ligne suivante ; Tab / Shift+Tab passent d'une cellule à l'autre et Tab au bord droit ajoute une colonne ; Remplir les cellules avec des espaces ; Trier au clic sur l'en-tête en mode lecture（ne modifie jamais le fichier） |
 

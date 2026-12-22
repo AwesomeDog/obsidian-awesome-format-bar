@@ -7,6 +7,8 @@ import {
 import {
   BUILT_IN_COMMAND_TABS,
   COMPACT_ORDER,
+  RIBBON_LARGE_COMMANDS,
+  ribbonRowOrder,
   RIBBON_TABS,
   type RibbonGroup,
 } from "../src/model/layout";
@@ -84,20 +86,20 @@ describe("normalizeSettings", () => {
     ).toBe(false);
   });
 
-  it("keeps explicit command labels and defaults them on", () => {
-    expect(DEFAULT_SETTINGS.showCommandLabels).toBe(true);
+  it("keeps an explicit single line ribbon and defaults it off", () => {
+    expect(DEFAULT_SETTINGS.singleLineRibbon).toBe(false);
     expect(
       normalizeSettings({
         version: CURRENT_SETTINGS_VERSION,
-        showCommandLabels: false,
-      }).showCommandLabels,
-    ).toBe(false);
-    expect(
-      normalizeSettings({
-        version: CURRENT_SETTINGS_VERSION,
-        showCommandLabels: "yes",
-      }).showCommandLabels,
+        singleLineRibbon: true,
+      }).singleLineRibbon,
     ).toBe(true);
+    expect(
+      normalizeSettings({
+        version: CURRENT_SETTINGS_VERSION,
+        singleLineRibbon: "yes",
+      }).singleLineRibbon,
+    ).toBe(false);
   });
 
   it("resets on a version mismatch or a wrong shape", () => {
@@ -297,7 +299,7 @@ describe("setting keys", () => {
       "mobile.editorMenu",
       "enableOnMobile",
       "autoCollapseRibbon",
-      "showCommandLabels",
+      "singleLineRibbon",
       "tableKeyNavigation",
       "padCellWidthWithSpaces",
       "sortTableOnHeaderClick",
@@ -389,6 +391,44 @@ describe("command table contract", () => {
       expect(spec.commandPalette).toBe(false);
       if (spec.popup in DROPDOWN_ITEMS)
         expect(DROPDOWN_ITEMS[spec.popup]?.length ?? 0).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("single line ribbon order", () => {
+  const font = () =>
+    allGroups().find((group) => group.name === "Font")?.commands ?? [];
+
+  it("reads Word's stacked columns row by row", () => {
+    expect(ribbonRowOrder(font())).toEqual([
+      "font-family",
+      "font-size",
+      "change-case",
+      "clear-formatting",
+      "inline-math",
+      "bold",
+      "italic",
+      "underline",
+      "strikethrough",
+      "subscript",
+      "superscript",
+      "inline-code",
+      "highlight",
+      "highlight-color",
+      "font-color",
+    ]);
+  });
+
+  it("keeps every command and leaves a large-button group alone", () => {
+    for (const group of allGroups()) {
+      const ordered = ribbonRowOrder(group.commands);
+      expect([...ordered].sort()).toEqual([...group.commands].sort());
+      if (ordered.join() !== group.commands.join())
+        expect(
+          group.commands.some((id) =>
+            (RIBBON_LARGE_COMMANDS as readonly string[]).includes(id),
+          ),
+        ).toBe(false);
     }
   });
 });

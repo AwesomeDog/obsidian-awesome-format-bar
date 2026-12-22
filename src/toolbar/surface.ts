@@ -6,6 +6,7 @@ import {
   COMPACT_GROUPS,
   PINNED_TAB,
   RIBBON_LARGE_COMMANDS,
+  ribbonRowOrder,
   RIBBON_TABS,
   type RibbonGroup,
   type RibbonIconColor,
@@ -45,6 +46,7 @@ interface TabState {
 }
 /** Collapse lives on `<body>` so every Ribbon shares it, and dies with the app. */
 const RIBBON_COLLAPSED = "awesome-format-bar-ribbon-collapsed";
+export const SINGLE_LINE_CLASS = "awesome-format-bar-single-line-ribbon";
 
 export class ToolbarSurface {
   readonly el: HTMLElement;
@@ -323,6 +325,13 @@ export class ToolbarSurface {
     return this.windowRibbon && this.host.autoCollapse && !this.collapsed;
   }
 
+  private get singleLine(): boolean {
+    return (
+      this.windowRibbon &&
+      this.el.ownerDocument.body.hasClass(SINGLE_LINE_CLASS)
+    );
+  }
+
   afterCommand(): void {
     if (this.autoCollapses() && !isFloatingOpen()) this.setCollapsed(true);
   }
@@ -467,7 +476,9 @@ export class ToolbarSurface {
         this.renderGroup(
           panel,
           group.name,
-          commands.map(commandById),
+          (this.singleLine ? ribbonRowOrder(commands) : commands).map(
+            commandById,
+          ),
           group.color,
           group.priority,
           group.iconOnly,

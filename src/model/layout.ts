@@ -338,6 +338,30 @@ export const RIBBON_LARGE_COMMANDS: readonly CommandId[] = [
   "zoom-reset",
 ];
 
+/** Word stacks three buttons per column; the single line ribbon reads those as rows. */
+export function ribbonRowOrder(ids: readonly CommandId[]): CommandId[] {
+  const large = RIBBON_LARGE_COMMANDS as readonly string[];
+  // A large button owns its column, so the group already reads left to right.
+  if (ids.some((id) => large.includes(id))) return [...ids];
+  const columns: CommandId[][] = [];
+  let column: CommandId[] = [];
+  for (const id of ids) {
+    column.push(id);
+    if (column.length === 3) {
+      columns.push(column);
+      column = [];
+    }
+  }
+  if (column.length) columns.push(column);
+  const ordered: CommandId[] = [];
+  for (let row = 0; row < 3; row++)
+    for (const items of columns) {
+      const id = items[row];
+      if (id) ordered.push(id);
+    }
+  return ordered;
+}
+
 export const COMPACT_GROUPS = [
   ["bold", "italic", "underline", "strikethrough", "highlight"],
   [

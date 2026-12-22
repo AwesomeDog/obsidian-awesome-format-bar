@@ -58,7 +58,7 @@ In a Canvas text card only Following renders: Top and Fixed would frame the whol
 
 **Ribbon** — seven tabs (Home, Insert, View, Table, Vault, Utilities, Pinned), each split into groups separated by a divider, with the group name below the buttons. A group's main action is a large button with its icon above the label; the rest are small buttons with an icon and label, stacked three high in columns. Pinned is always last; its groups are user-defined and it stays visible with a hint and edit button when empty.
 
-On desktop the tab row sits in the title bar area: Undo / Redo on the left, the seven tabs, an empty drag strip, then a search field and the collapse button on the right; frameless Windows, Linux and macOS leave room for their window buttons. As the window narrows, groups shrink one level at a time, the widest groups first: large buttons become small, then all buttons lose their labels, then a group folds into one drop-down, and finally groups move into **More** at the right end. Tab labels that no longer fit go into a drop-down at the end of the tab row, which keeps the active tab visible. The ribbon never shows a horizontal scroll bar. **Show command labels** (on) hides the button text when turned off: button sizes, group names and the shrink steps stay as they are, and each button's tooltip still carries its name and hotkey.
+On desktop the tab row sits in the title bar area: Undo / Redo on the left, the seven tabs, an empty drag strip, then a search field and the collapse button on the right; frameless Windows, Linux and macOS leave room for their window buttons. As the window narrows, groups shrink one level at a time, the widest groups first: large buttons become small, then all buttons lose their labels, then a group folds into one drop-down, and finally groups move into **More** at the right end. Tab labels that no longer fit go into a drop-down at the end of the tab row, which keeps the active tab visible. The ribbon never shows a horizontal scroll bar. **Single Line Ribbon** (off) shows the active tab's commands as uniform icons in one row, wrapping onto second and third rows when the window is narrow. Group names, button text and the four-level shrink give way to a wrapping row; group dividers stay, and each button's tooltip still carries its name and hotkey. Commands read row by row out of Word's three-high columns, so Font Family is followed by Font Size; a group with a large button keeps its left-to-right order.
 
 **Compact**
 
@@ -236,7 +236,7 @@ The character data ships with the plugin — emoji from `@emoji-mart/data`, kaom
 
 | Section | Contents |
 |---|---|
-| **Toolbar** | Independent toggles for Top / Following / Fixed / Editor menu; Collapse the ribbon automatically (off); Show command labels (on) |
+| **Toolbar** | Independent toggles for Top / Following / Fixed / Editor menu; Collapse the ribbon automatically (off); Single Line Ribbon (off) |
 | **Pinned** | Open the Pinned manager to add commands, choose icons, create or rename groups, drag to reorder, move commands, and delete |
 | **Table** | Keyboard navigation: Enter moves down a cell, Tab moves between cells, Tab at the right edge adds a column and Enter on the last row adds a row (on); pad cell width with spaces (on); sort by clicking a header in Reading view (on) |
 
