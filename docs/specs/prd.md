@@ -44,13 +44,13 @@ The three positions are not mutually exclusive: each can be toggled independentl
 
 | Position | Layout | Shown |
 |---|---|---|
-| **Top** | Ribbon | Always, across the top of the window on desktop; above the editor on mobile; highest information density |
+| **Top** | Ribbon | Across the top of the window on desktop while that window has a note in editing mode; above the editor on mobile; highest information density |
 | **Following** | Compact | Floats above the selection when text is selected; never covers it |
 | **Fixed** | Compact | Always, pinned to the bottom of the editor |
 
 Defaults: Top only. Turning every position off keeps it off.
 
-On desktop the Top ribbon is one bar per window, inserted above the workspace so it spans the whole window and is shared by every split pane. It follows the active view's state and hides on a Canvas board. On mobile it stays inside each editor view. Following, Fixed and Editor menu stay per-view on both platforms.
+On desktop the Top ribbon is one bar per window, inserted above the workspace so it spans the whole window and is shared by every split pane. It follows the active view's state and shows while that window holds a note in editing mode, either Source or Live Preview; Reading view, other view types and Canvas boards hide the bar and the title-bar clearance it needs. On mobile it stays inside each editor view. Following, Fixed and Editor menu stay per-view on both platforms.
 
 In a Canvas text card only Following renders: Top and Fixed would frame the whole board, not the card.
 

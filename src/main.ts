@@ -335,12 +335,12 @@ export default class AwesomeFormatBarPlugin extends Plugin {
           new ViewToolbar(this.createHost(view, view.contentEl)),
         );
     }
-    this.syncWindowRibbon();
+    this.syncWindowRibbon(views);
     for (const { toolbar } of this.windowRibbons.values())
       toolbar.queueRefresh();
   }
 
-  private syncWindowRibbon(): void {
+  private syncWindowRibbon(views: ReadonlySet<ItemView>): void {
     const wants =
       Platform.isDesktopApp &&
       enabledToolbarPositions(this.settings, Platform.isMobile).includes("top");
@@ -359,19 +359,23 @@ export default class AwesomeFormatBarPlugin extends Plugin {
       if (!mount || this.windowRibbons.has(doc)) continue;
       const el = mount.parent.createDiv({ cls: "awesome-format-bar-topbar" });
       mount.parent.insertBefore(el, mount.before);
-      doc.body.setAttribute("data-awesome-format-bar-has-topbar", "");
       this.windowRibbons.set(doc, {
         el,
         toolbar: new ViewToolbar(this.createHost(null, el), el),
       });
     }
-    // The window bar would frame the whole board, not the card being edited.
-    const canvas =
-      this.app.workspace.getActiveViewOfType(ItemView)?.getViewType() ===
-      "canvas";
-    for (const { el } of this.windowRibbons.values()) {
-      if (canvas) el.hide();
-      else el.show();
+    const editing = new Set<Document>();
+    for (const view of views)
+      if (view instanceof MarkdownView)
+        editing.add(view.contentEl.ownerDocument);
+    // A pop-out has its own document; the frameless clearance rules ride on this attribute.
+    for (const [doc, { el }] of this.windowRibbons) {
+      const shown = editing.has(doc);
+      if (shown) el.show();
+      else el.hide();
+      if (shown)
+        doc.body.setAttribute("data-awesome-format-bar-has-topbar", "");
+      else doc.body.removeAttribute("data-awesome-format-bar-has-topbar");
     }
   }
 
