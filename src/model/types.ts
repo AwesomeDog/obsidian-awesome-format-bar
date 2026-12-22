@@ -16,6 +16,8 @@ export interface Settings {
   enableOnMobile: boolean;
   /** Fold the window ribbon after a command or an outside click. */
   autoCollapseRibbon: boolean;
+  /** Word hides command labels per custom group; this covers the whole ribbon. */
+  showCommandLabels: boolean;
   tableKeyNavigation: boolean;
   padCellWidthWithSpaces: boolean;
   sortTableOnHeaderClick: boolean;

@@ -270,6 +270,9 @@ export default {
   "Collapse the ribbon automatically": "Réduire le ruban automatiquement",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "Replie le ruban après une commande ou un clic ailleurs. Double-cliquez sur un onglet pour le replier, ou cliquez sur la zone vide de la barre d'onglets pour le rouvrir.",
+  "Show command labels": "Afficher les libellés des commandes",
+  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
+    "Affiche le nom de la commande à côté de chaque icône du ruban. Désactivez pour ne garder que les icônes ; le nom et le raccourci apparaissent au survol.",
   "Enable on Mobile": "Activer sur mobile",
   "Hides every bar on mobile without clearing its positions.":
     "Masque toutes les barres sur mobile sans réinitialiser leurs positions.",

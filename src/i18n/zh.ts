@@ -268,6 +268,9 @@ export default {
   "Collapse the ribbon automatically": "自动折叠功能区",
   "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.":
     "执行命令或点击别处后折叠功能区。双击标签可手动折叠，点击标签栏空白处可重新展开。",
+  "Show command labels": "显示命令标签",
+  "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.":
+    "在功能区每个图标旁显示命令名称。关闭后只显示图标，悬停按钮可查看名称与快捷键。",
   "Enable on Mobile": "在移动端启用",
   "Hides every bar on mobile without clearing its positions.":
     "在移动端隐藏所有工具栏，但不会清空各位置的开关状态。",

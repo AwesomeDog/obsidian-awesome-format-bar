@@ -97,6 +97,7 @@ const PLACEHOLDER_SVG =
 /** On <body>: the Reading view sort arrow is drawn by CSS. */
 const SORTABLE_CLASS = "awesome-format-bar-sortable";
 const AUTO_COLLAPSE_CLASS = "awesome-format-bar-autocollapse";
+const NO_LABELS_CLASS = "awesome-format-bar-no-labels";
 
 /** On <body>: the Format Painter is armed, so the editor shows a crosshair. */
 const PAINTER_CLASS = "awesome-format-bar-painter";
@@ -259,6 +260,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     await this.saveData(this.settings);
     this.markSortable();
     this.markAutoCollapse();
+    this.markCommandLabels();
     await this.refreshToolbars();
   }
 
@@ -272,6 +274,10 @@ export default class AwesomeFormatBarPlugin extends Plugin {
 
   private markAutoCollapse(): void {
     this.markBodyClass(AUTO_COLLAPSE_CLASS, this.settings.autoCollapseRibbon);
+  }
+
+  private markCommandLabels(): void {
+    this.markBodyClass(NO_LABELS_CLASS, !this.settings.showCommandLabels);
   }
 
   private applyEditorExtensions(): void {
@@ -397,6 +403,7 @@ export default class AwesomeFormatBarPlugin extends Plugin {
     this.registerDomEvent(doc, "click", onClick, { signal });
     this.markSortable();
     this.markAutoCollapse();
+    this.markCommandLabels();
     this.markPainter();
     if (this.painter) this.listenForPaint();
 

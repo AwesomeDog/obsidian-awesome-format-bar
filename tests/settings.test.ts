@@ -84,6 +84,22 @@ describe("normalizeSettings", () => {
     ).toBe(false);
   });
 
+  it("keeps explicit command labels and defaults them on", () => {
+    expect(DEFAULT_SETTINGS.showCommandLabels).toBe(true);
+    expect(
+      normalizeSettings({
+        version: CURRENT_SETTINGS_VERSION,
+        showCommandLabels: false,
+      }).showCommandLabels,
+    ).toBe(false);
+    expect(
+      normalizeSettings({
+        version: CURRENT_SETTINGS_VERSION,
+        showCommandLabels: "yes",
+      }).showCommandLabels,
+    ).toBe(true);
+  });
+
   it("resets on a version mismatch or a wrong shape", () => {
     expect(normalizeSettings({ version: 0, desktop: { top: false } })).toEqual(
       DEFAULT_SETTINGS,
@@ -281,6 +297,7 @@ describe("setting keys", () => {
       "mobile.editorMenu",
       "enableOnMobile",
       "autoCollapseRibbon",
+      "showCommandLabels",
       "tableKeyNavigation",
       "padCellWidthWithSpaces",
       "sortTableOnHeaderClick",

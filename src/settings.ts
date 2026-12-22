@@ -23,6 +23,7 @@ type SettingKey =
   | `${PlatformKey}.${ToolbarToggle}`
   | "enableOnMobile"
   | "autoCollapseRibbon"
+  | "showCommandLabels"
   | TableKey;
 
 function isTableKey(key: string): key is TableKey {
@@ -68,6 +69,11 @@ export class FormatBarSettingTab extends PluginSettingTab {
             "autoCollapseRibbon",
             "Collapse the ribbon automatically",
             "Fold the ribbon after a command or a click elsewhere. Double-click a tab to fold it, or click the empty tab strip to open it again.",
+          ),
+          toggle(
+            "showCommandLabels",
+            "Show command labels",
+            "Show the command name next to each ribbon icon. Turn this off for icon-only buttons; hover a button to see its name and shortcut.",
           ),
         ],
         type: "group",
@@ -160,6 +166,7 @@ export class FormatBarSettingTab extends PluginSettingTab {
 export function readSettingKey(settings: Settings, key: SettingKey): boolean {
   if (key === "enableOnMobile") return settings.enableOnMobile;
   if (key === "autoCollapseRibbon") return settings.autoCollapseRibbon;
+  if (key === "showCommandLabels") return settings.showCommandLabels;
   if (isTableKey(key)) return settings[key];
   const [platform, toggle] = key.split(".") as [PlatformKey, ToolbarToggle];
   return settings[platform][toggle];
@@ -176,6 +183,10 @@ export function writeSettingKey(
   }
   if (key === "autoCollapseRibbon") {
     settings.autoCollapseRibbon = value;
+    return;
+  }
+  if (key === "showCommandLabels") {
+    settings.showCommandLabels = value;
     return;
   }
   if (isTableKey(key)) {
