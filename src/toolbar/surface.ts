@@ -849,7 +849,7 @@ export class ToolbarSurface {
     }
     // A Canvas card edits in an iframe, so the selection is the frame's own.
     const focused = doc.activeElement;
-    const frame = focused?.instanceOf(HTMLIFrameElement) ? focused : null;
+    const frame = focused instanceof HTMLIFrameElement ? focused : null;
     // Null for a cross-origin frame, such as a web page card.
     const selection = (frame ? frame.contentDocument : doc)?.getSelection();
     const range =
