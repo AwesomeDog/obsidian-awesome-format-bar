@@ -56,7 +56,7 @@ Obsidian es rápido **si** ya hablas Markdown. Para todos los demás ——estud
 - **Texto plano para siempre.** Nada de formato propietario, ni base de datos, ni cautividad: tus notas siguen siendo simples archivos `.md`.
 - **Sin conexión y privado.** Sin llamadas de red, sin cuentas, sin telemetría. La biblioteca de unos 2.140 emoji viaja dentro del plugin.
 - **Tu propio lanzador, si lo quieres.** La pestaña **Anclado** guarda cualquier comando que elijas ——del núcleo, de este plugin o de otro——, así que la barra se adapta a ti sin convertirse en un proyecto de configuración.
-- **También para el teclado.** Desactiva las cuatro posiciones de la barra y la interfaz desaparece por completo: los 192 comandos registrados en la paleta siguen disponibles y puedes asignarles tus propios atajos. Y cuando la barra **está activa**, al pasar el cursor por un botón su tooltip muestra el atajo asignado ahora mismo a ese comando ——el tuyo o el predeterminado de Obsidian. Si lo cambias en **Configuración → Atajos de teclado**, el tooltip lo sigue al instante, sin reiniciar.
+- **También para el teclado.** Desactiva las cuatro posiciones de la barra y la interfaz desaparece por completo: los 194 comandos registrados en la paleta siguen disponibles y puedes asignarles tus propios atajos. Y cuando la barra **está activa**, al pasar el cursor por un botón su tooltip muestra el atajo asignado ahora mismo a ese comando ——el tuyo o el predeterminado de Obsidian. Si lo cambias en **Configuración → Atajos de teclado**, el tooltip lo sigue al instante, sin reiniciar.
 
 ---
 
@@ -65,7 +65,7 @@ Obsidian es rápido **si** ya hablas Markdown. Para todos los demás ——estud
 |                     |                                                                          |
 | ------------------- | ------------------------------------------------------------------------ |
 | **Posiciones**      | Cinta superior para toda la ventana en escritorio, barra flotante sobre la selección, barra inferior fija, menú del editor (clic derecho) —— cuatro interruptores independientes, combinables libremente |
-| **Comandos**        | **209** integrados, **192** disponibles en la paleta de comandos para atajos propios |
+| **Comandos**        | **211** integrados, **194** disponibles en la paleta de comandos para atajos propios |
 | **Pestañas**        | Inicio · Insertar · Vista · Tabla · Bóveda · Utilidades · **Anclado**               |
 | **Recuadros**       | Los 12 tipos de recuadro de Obsidian en un solo desplegable               |
 | **Gráficos**        | 32 tipos de diagramas Mermaid — diagrama de flujo, diagrama de secuencia, diagrama de clases, diagrama de estados, diagrama entidad-relación, diagrama de Gantt, gráfico circular, mapa mental, línea de tiempo, gráfico de Git, tablero Kanban, diagrama de arquitectura, diagrama C4, diagrama de Sankey y más — insertados como un bloque de código editable al instante |
@@ -74,7 +74,7 @@ Obsidian es rápido **si** ya hablas Markdown. Para todos los demás ——estud
 | **Edición de imágenes** | alinear, tamaño (una sola imagen o **todas las imágenes de la nota a la vez**), texto alternativo, título, restablecer imagen, convertir `![[…]] ⇄ ![](…)` |
 | **Lectura y concentración** | Live Preview ⇄ Origen, modo de enfoque, modo zen, modo máquina de escribir, mostrar espacios, números de línea, zoom, dividir, contraer / expandir todo |
 | **Utilidades de líneas y texto** | Combinar / Dividir / Invertir líneas, Duplicar, Ordenar lista, Ordenar títulos, Puntuación inteligente, Espaciado CJK y **Limpiar** (espacios finales, líneas en blanco, URL desnudas, caracteres invisibles, énfasis y viñetas) |
-| **Además**          | Índice, Copiar formato, Letra capital, Nota al pie, Referencia de bloque, Bloque de fórmula, Fecha y hora |
+| **Además**          | Índice, Copiar formato, Letra capital, Nota al pie, Referencia de bloque, Bloque de fórmula, Fecha y hora, Insertar fecha, Insertar hora |
 | **Botones propios** | Pestaña **Anclado** —— ancla **cualquier** comando（del núcleo, de este plugin o de otro）con tus propios iconos y grupos |
 | **Configuración**   | Ninguna. Se adapta al tema, listo para usar                               |
 
@@ -91,7 +91,7 @@ Obsidian es rápido **si** ya hablas Markdown. Para todos los demás ——estud
 
 Cada una de las cuatro se activa de forma independiente; Escritorio y Móvil tienen su propio conjunto de interruptores.
 
-### 🅰️ 209 comandos de formato en una distribución conocida
+### 🅰️ 211 comandos de formato en una distribución conocida
 
 Negrita, cursiva, subrayado, tachado, código en línea, fórmula en línea, resaltar（con color）, color de fuente, **fuente**, **tamaño de fuente**, borrar formato, cambiar mayúsculas y minúsculas, títulos 1–6, viñetas / numeración / lista de tareas, cita, sangría, línea horizontal, deshacer / rehacer, buscar y reemplazar, alineación de párrafo —— agrupados exactamente donde un usuario de Word los espera.
 
@@ -141,7 +141,7 @@ Es una compensación deliberada, no una función que falta. Una barra que te dej
 
 ## Referencia completa de comandos
 
-192 de los 209 comandos están registrados en la **paleta de comandos**, así que puedes asignarles tus propios atajos de teclado. （Los contenedores desplegables y el panel de emoji y símbolos solo existen en la barra.）
+194 de los 211 comandos están registrados en la **paleta de comandos**, así que puedes asignarles tus propios atajos de teclado. （Los contenedores desplegables y el panel de emoji y símbolos solo existen en la barra.）
 
 ### Inicio
 
@@ -158,7 +158,7 @@ Es una compensación deliberada, no una función que falta. Una barra que te dej
 - **Medios** —— Grabar audio
 - **Vínculos** —— Vínculo interno, Vínculo externo, Incrustar, Etiqueta, Referencia de bloque
 - **Comentarios** —— Comentario
-- **Texto** —— Recuadro ▼（Nota, Resumen, Información, Sugerencia, Éxito, Pregunta, Advertencia, Fallo, Peligro, Error, Ejemplo, Cita）, Plegar recuadro, Bloque de código, Fecha y hora, Letra capital
+- **Texto** —— Recuadro ▼（Nota, Resumen, Información, Sugerencia, Éxito, Pregunta, Advertencia, Fallo, Peligro, Error, Ejemplo, Cita）, Plegar recuadro, Bloque de código, Fecha y hora, Insertar fecha, Insertar hora, Letra capital
 - **Símbolos** —— Bloque de fórmula, Emoji y símbolos
 - **Referencia** —— Índice, Nota al pie
 
@@ -222,7 +222,7 @@ Configuración → **Plugins de la comunidad** → **Explorar** → busca **“A
 2. La **cinta（Superior）** se sitúa en el área de la barra de título en escritorio y tiene siete pestañas; la última, **Anclado**, guarda los comandos que ancles tú. Mientras está vacía muestra un aviso para añadir; usa el botón de edición para gestionar los comandos y los grupos. Los grupos combinan botones grandes y pilas de tres botones pequeños; al estrecharse la ventana se reducen paso a paso, empezando por los grupos más anchos: de grande a pequeño, luego solo el icono, luego un desplegable por grupo y, por último, **Más comandos**. Los iconos toman su color de la paleta del tema.
 3. Las **barras compactas**（Flotante / Inferior）llevan un subconjunto fijo de comandos; los botones que no caben en el ancho disponible se recogen en el menú de desbordamiento `⋯`, que también enumera todos los demás comandos agrupados por pestaña, y los que tengas anclados.
 4. Abre el botón de edición de **Anclado** para añadir comandos, elegir iconos, crear un grupo nuevo o cambiar el nombre del grupo, arrastrar para reordenar, mover comandos o eliminarlos. Configuración conserva una entrada alternativa que abre ese mismo gestor. Los comandos anclados se comportan exactamente igual que sus equivalentes en la paleta de comandos.
-5. ¿Prefieres el teclado? Desactiva **los cuatro interruptores** y el plugin no añade nada a tu pantalla, mientras los **192 comandos registrados en la paleta** siguen funcionando y puedes asignarles tus propios atajos en **Configuración → Atajos de teclado**. Dicho de otro modo: puedes usarlo como un paquete puro de comandos y atajos sin pulsar un solo botón.
+5. ¿Prefieres el teclado? Desactiva **los cuatro interruptores** y el plugin no añade nada a tu pantalla, mientras los **194 comandos registrados en la paleta** siguen funcionando y puedes asignarles tus propios atajos en **Configuración → Atajos de teclado**. Dicho de otro modo: puedes usarlo como un paquete puro de comandos y atajos sin pulsar un solo botón.
 
 ---
 
@@ -260,10 +260,10 @@ Markdown estándar y Markdown con sabor a Obsidian. Seis de los 16 colores de re
 Las cinco familias genéricas sí: se resuelven en cualquier máquina. Una fuente con nombre solo se muestra donde está instalada, por lo que cada una se escribe con una alternativa: en un equipo que no la tenga, la nota seguirá leyéndose como serif, sans-serif o monoespaciada. En el escritorio el desplegable también lista las fuentes instaladas en el equipo y atenúa las que no tiene.  
 
 **¿Puedo seguir usando mis atajos de teclado?**  
-Sí. 192 de los 209 comandos aparecen en la paleta de comandos y se pueden asociar a cualquier atajo.
+Sí. 194 de los 211 comandos aparecen en la paleta de comandos y se pueden asociar a cualquier atajo.
 
 **Soy de teclado ——¿puedo ocultar la barra por completo?**  
-Sí, y no pierdes nada por hacerlo. Desactiva las cuatro posiciones（**Superior / Flotante / Inferior / Menú del editor**）en **Configuración → Awesome Format Bar** y el plugin no deja rastro en la pantalla: ni cinta, ni barra flotante, ni barra inferior, ni entrada en el menú contextual. Los **192 comandos registrados en la paleta** siguen funcionando todos, desde la paleta de comandos o desde un atajo que asignes en **Configuración → Atajos de teclado** ——incluidos comandos para los que Obsidian no tiene atajo propio, como el color de fuente, el color de resaltado, cambiar mayúsculas y minúsculas, los recuadros, ordenar tablas y las utilidades de líneas——. Piénsalo como una capa opcional solo de teclado que puedes activar cuando el ratón empiece a sentirse lento.
+Sí, y no pierdes nada por hacerlo. Desactiva las cuatro posiciones（**Superior / Flotante / Inferior / Menú del editor**）en **Configuración → Awesome Format Bar** y el plugin no deja rastro en la pantalla: ni cinta, ni barra flotante, ni barra inferior, ni entrada en el menú contextual. Los **194 comandos registrados en la paleta** siguen funcionando todos, desde la paleta de comandos o desde un atajo que asignes en **Configuración → Atajos de teclado** ——incluidos comandos para los que Obsidian no tiene atajo propio, como el color de fuente, el color de resaltado, cambiar mayúsculas y minúsculas, los recuadros, ordenar tablas y las utilidades de líneas——. Piénsalo como una capa opcional solo de teclado que puedes activar cuando el ratón empiece a sentirse lento.
 
 **¿Puedo añadir botones para comandos de otros plugins?**  
 Sí ——para eso está la pestaña **Anclado**——. Ancla cualquier comando de la paleta y elige un icono. Si el plugin propietario está desactivado, el botón se atenúa y el anclado se conserva.

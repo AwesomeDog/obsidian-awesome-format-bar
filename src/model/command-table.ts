@@ -849,6 +849,13 @@ export const COMMANDS = [
     icon: "calendar-clock",
     kind: "editor",
   },
+  {
+    id: "insert-date",
+    name: "Insert Date",
+    icon: "calendar-days",
+    kind: "editor",
+  },
+  { id: "insert-time", name: "Insert Time", icon: "clock", kind: "editor" },
   { id: "drop-cap", name: "Drop Cap", icon: "text-initial", kind: "editor" },
 
   // Insert - Symbols

@@ -68,7 +68,7 @@ import {
   setStyle,
   styleValue,
 } from "../src/editor-ops/spans";
-import { formatDate, formatDateTime } from "../src/editor-ops/text";
+import { formatDate, formatDateTime, formatTime } from "../src/editor-ops/text";
 import { CASE_OPTIONS } from "../src/model/palettes";
 
 function run(doc: string, plan: Plan): string {
@@ -1642,6 +1642,13 @@ describe("formatDate", () => {
   it("uses the same fixed pattern without a time", () => {
     expect(formatDate(new Date(2026, 8, 1, 4, 41))).toBe("2026-09-01");
     expect(formatDate(new Date(2026, 0, 9, 0, 5))).toBe("2026-01-09");
+  });
+});
+
+describe("formatTime", () => {
+  it("uses the time half of the 24-hour pattern", () => {
+    expect(formatTime(new Date(2026, 8, 1, 4, 41))).toBe("04:41");
+    expect(formatTime(new Date(2026, 0, 9, 0, 5))).toBe("00:05");
   });
 });
 

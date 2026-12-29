@@ -106,6 +106,8 @@ export default {
   "Record Audio": "Enregistrer un audio",
   "Emoji & Symbols": "Emoji et symboles",
   "Date and Time": "Date et heure",
+  "Insert Date": "Insérer la date",
+  "Insert Time": "Insérer l'heure",
   "Drop Cap": "Lettrine",
   "Table of Contents": "Table des matières",
   "Show Whitespace": "Afficher les espaces",

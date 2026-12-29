@@ -160,6 +160,8 @@ export const BUILT_IN_COMMAND_TABS = [
           "fold-callout",
           "code-block",
           "date-time",
+          "insert-date",
+          "insert-time",
           "drop-cap",
         ],
       },

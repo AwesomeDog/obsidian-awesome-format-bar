@@ -78,7 +78,7 @@ Picking a suggestion writes only the first token of the info string, so `title=d
 
 ## 5. Commands
 
-**209 built-in commands** across 6 tabs and 30 groups, plus the Pinned tab. Drop-down items stay under their parent buttons, while the other commands are registered in the command palette, so users can assign their own shortcuts. That leaves **192** palette entries: the 17 left out are the 16 drop-down parents and the emoji panel, which only open a menu instead of acting.
+**211 built-in commands** across 6 tabs and 30 groups, plus the Pinned tab. Drop-down items stay under their parent buttons, while the other commands are registered in the command palette, so users can assign their own shortcuts. That leaves **194** palette entries: the 17 left out are the 16 drop-down parents and the emoji panel, which only open a menu instead of acting.
 
 ### Tab 1 · Home
 
@@ -113,7 +113,7 @@ The window ribbon's tab row already carries Undo / Redo in its quick-access stri
 - **Media** — Record Audio
 - **Links** — Internal Link, External Link, Embed, Tag, Block Reference
 - **Comments** — Comment
-- **Text** — Callout ▼ (Note Callout, Abstract Callout, Info Callout, Tip Callout, Success Callout, Question Callout, Warning Callout, Failure Callout, Danger Callout, Bug Callout, Example Callout, Quote Callout), **Fold Callout**, Code Block, Date and Time, **Drop Cap** — floats the first character of the paragraph under the caret so the lines below wrap around it, and takes it off again on a second run. It needs no selection. It writes `<span style="float:left;font-size:3.4em;line-height:.85;padding-right:.06em">` around that one character, or `2.2em` for a full-width one, which reads far larger than a latin one at the same `em`. It adds nothing to a heading, a list item, a quote, a callout, a fenced line, front matter, a table row, or text opening on punctuation, but it does take a cap off any of them, so one written before a heading marker can still be removed. A paragraph already wrapped by **Align** gets its cap on the line below the wrapper. One run moves a whole multi-paragraph selection the same way, decided by its first paragraph: half added and half removed is never a result.
+- **Text** — Callout ▼ (Note Callout, Abstract Callout, Info Callout, Tip Callout, Success Callout, Question Callout, Warning Callout, Failure Callout, Danger Callout, Bug Callout, Example Callout, Quote Callout), **Fold Callout**, Code Block, Date and Time (`YYYY-MM-DD HH:mm`), **Insert Date** (`YYYY-MM-DD`), **Insert Time** (`HH:mm`), **Drop Cap** — floats the first character of the paragraph under the caret so the lines below wrap around it, and takes it off again on a second run. It needs no selection. It writes `<span style="float:left;font-size:3.4em;line-height:.85;padding-right:.06em">` around that one character, or `2.2em` for a full-width one, which reads far larger than a latin one at the same `em`. It adds nothing to a heading, a list item, a quote, a callout, a fenced line, front matter, a table row, or text opening on punctuation, but it does take a cap off any of them, so one written before a heading marker can still be removed. A paragraph already wrapped by **Align** gets its cap on the line below the wrapper. One run moves a whole multi-paragraph selection the same way, decided by its first paragraph: half added and half removed is never a result.
 - **Symbols** — Math Block, Emoji & Symbols
 - **Reference** — **Table of Contents** writes a snapshot after the paragraph at the caret: a bold title followed by one nested `- [[#Heading|Heading]]` link per heading; headings inside code fences, quoted into callouts or written inside front matter are ignored. **Footnote** forwards to Obsidian's footnote command.
 
@@ -172,7 +172,7 @@ Column-level names (*Align Column…*, *Sort Rows…*) distinguish these from th
 
 ### Tab 7 · Pinned
 
-Pin **any command from the command palette** — core commands, other plugins' commands, or this plugin's own 192 — to the toolbar with an icon of your choice. The built-in set is the intersection of what most people use often; the one or two commands a given user can't live without usually fall outside it.
+Pin **any command from the command palette** — core commands, other plugins' commands, or this plugin's own 194 — to the toolbar with an icon of your choice. The built-in set is the intersection of what most people use often; the one or two commands a given user can't live without usually fall outside it.
 
 | Item | Convention |
 |---|---|
@@ -266,7 +266,7 @@ The Table options govern editing behavior and text output, not toolbar layout, s
 - User-created commands — Pinned surfaces existing commands, it doesn't create new ones.
 - Emoji shortcodes: no `:smile:` expansion, no autocomplete while typing; the panel inserts raw characters.
 - Custom emoji sets, user-editable character lists.
-- Reordering, hiding or showing the 209 built-in commands.
+- Reordering, hiding or showing the 211 built-in commands.
 - Toolbar appearance customization: background or icon color pickers, theme variants.
 
 ---
@@ -278,7 +278,7 @@ The Table options govern editing behavior and text output, not toolbar layout, s
 | **Position** | Where a toolbar renders: **Top**, **Following**, **Fixed**. Three independent toggles. |
 | **Layout** | How a position renders: **Ribbon** (Top) or **Compact** (Following / Fixed). |
 | **Tab · Group · Button** | Ribbon structure. A **drop-down** button holds several commands; a Compact **overflow menu** (`⋯`) holds the buttons that don't fit. |
-| **Command** | An action the toolbar runs. **209 built-in commands** plus any **pinned command**. |
+| **Command** | An action the toolbar runs. **211 built-in commands** plus any **pinned command**. |
 | **Section** | A heading, the text under it and every section nested in it, up to the next heading of the same or a higher level. Word's *section* is a section break, which Markdown has no equivalent of. |
 | **Source · Group · Entry** | Emoji & Symbols panel structure: three sources (Emoji, Kaomoji, Symbols) → groups → entries. Picking an entry inserts a character. |
 | **Word terminology** | Display names follow Microsoft Word (*Bold*, *Clear Formatting*), initial capitals, no `Toggle` prefix. |

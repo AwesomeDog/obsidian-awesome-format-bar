@@ -88,6 +88,7 @@ import {
   deleteRanges,
   formatDate,
   formatDateTime,
+  formatTime,
   insertText,
 } from "../editor-ops/text";
 import { cjkSpacing, cleanUp, smartPunctuation } from "../editor-ops/normalize";
@@ -464,6 +465,10 @@ export function planFor(context: CommandContext, id: string): Plan | null {
       );
     case "date-time":
       return insertText(doc, ranges, formatDateTime(new Date()));
+    case "insert-date":
+      return insertText(doc, ranges, formatDate(new Date()));
+    case "insert-time":
+      return insertText(doc, ranges, formatTime(new Date()));
     case "image-caption":
       return insertImageCaption(doc, ranges, t("Caption"));
     case "image-alt":

@@ -105,6 +105,8 @@ export default {
   "Record Audio": "音声を録音",
   "Emoji & Symbols": "絵文字と記号",
   "Date and Time": "日付と時刻",
+  "Insert Date": "日付を挿入",
+  "Insert Time": "時刻を挿入",
   "Drop Cap": "ドロップキャップ",
   "Table of Contents": "目次",
   "Show Whitespace": "空白を表示",

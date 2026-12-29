@@ -105,6 +105,8 @@ export default {
   "Record Audio": "錄製音訊",
   "Emoji & Symbols": "表情符號與符號",
   "Date and Time": "日期與時間",
+  "Insert Date": "插入日期",
+  "Insert Time": "插入時間",
   "Drop Cap": "首字下沉",
   "Table of Contents": "目錄",
   "Show Whitespace": "顯示空格",

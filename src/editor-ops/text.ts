@@ -57,3 +57,14 @@ export function formatDate(date: Date): string {
   });
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
+
+/** `HH:mm` */
+export function formatTime(date: Date): string {
+  const get = parts(date, {
+    hour: "2-digit",
+    hour12: false,
+    minute: "2-digit",
+  });
+  const hour = get("hour") === "24" ? "00" : get("hour");
+  return `${hour}:${get("minute")}`;
+}

@@ -106,6 +106,8 @@ export default {
   "Record Audio": "Записать аудио",
   "Emoji & Symbols": "Эмодзи и символы",
   "Date and Time": "Дата и время",
+  "Insert Date": "Вставить дату",
+  "Insert Time": "Вставить время",
   "Drop Cap": "Буквица",
   "Table of Contents": "Оглавление",
   "Show Whitespace": "Показывать пробелы",

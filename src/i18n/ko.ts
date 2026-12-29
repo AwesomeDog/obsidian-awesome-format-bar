@@ -105,6 +105,8 @@ export default {
   "Record Audio": "오디오 녹음",
   "Emoji & Symbols": "이모지 및 기호",
   "Date and Time": "날짜 및 시간",
+  "Insert Date": "날짜 삽입",
+  "Insert Time": "시간 삽입",
   "Drop Cap": "첫 글자 확대",
   "Table of Contents": "목차",
   "Show Whitespace": "공백 표시",
