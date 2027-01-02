@@ -19,7 +19,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: package.json
           cache: npm
 
       - name: Check version
@@ -32,6 +32,7 @@ jobs:
 
       - name: Build plugin
         run: |
+          npm i -g npm@12.2.3
           npm ci
           npm run build
 

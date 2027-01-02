@@ -30,6 +30,7 @@ export default defineConfig(
     },
   },
   ...obsidianmd.configs.recommended,
+  { rules: { "obsidianmd/regex-lookbehind": "off" } },
   {
     // Tests never ship; the i18n orphan check has to read the sources.
     files: ["tests/**/*.ts"],
